@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "settings": {},
+      "type": "karthika-all-brands"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

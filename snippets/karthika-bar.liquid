@@ -1,0 +1,7 @@
+{%- doc -%}
+  Small bar of the inner pages: back button, title, and a cart button if asked.
+  @param {string} title
+  @param {string} [back] - address if there is no page to go back to
+  @param {boolean} [cart_button]
+{%- enddoc -%}
+<div class="tb2"><a class="gb gl" href="{{ back | default: routes.root_url }}" aria-label="Back" data-k-back>{% render 'karthika-icon', name: 'caret-left' %}</a><h1>{{ title | escape }}</h1>{%- if cart_button -%}<a class="gb gl" href="{{ routes.cart_url }}" aria-label="Cart">{% render 'karthika-icon', name: 'basket' %}<span class="cnt{% if cart.item_count > 0 %} show{% endif %}" data-k-count>{{ cart.item_count }}</span></a>{%- else -%}<span class="sp0"></span>{%- endif -%}</div>

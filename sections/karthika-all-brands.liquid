@@ -1,0 +1,42 @@
+<div class="pt" style="padding-bottom: 18px;"><h1>{{ page.title | default: 'Brands' | escape }}</h1><p>Pick a brand to see its products</p></div><div class="brg">
+{%- if section.blocks.size > 0 -%}{%- for block in section.blocks -%}<a href="{{ block.settings.collection.url | default: block.settings.link | default: routes.collections_url }}" {{ block.shopify_attributes }}><div class="slot" data-picture-slot="contain" style="width: 88px; height: 88px;">{%- if block.settings.logo -%}{{ block.settings.logo | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}Logo{%- endif -%}</div>{{ block.settings.title | default: block.settings.collection.title | escape }}</a>{%- endfor -%}
+{%- else -%}{%- for vendor in shop.vendors -%}<a href="{{ vendor | url_for_vendor }}"><div class="slot" data-picture-slot="contain" style="width: 88px; height: 88px;">Logo</div>{{ vendor | escape }}</a>{%- endfor -%}{%- endif -%}</div>
+{% schema %}
+{
+  "name": "Karthika all brands",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Other link"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika all brands"
+    }
+  ]
+}
+{% endschema %}

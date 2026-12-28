@@ -1,10 +1,51 @@
 {
   "sections": {
+    "shop": {
+      "type": "karthika-shop",
+      "settings": {
+        "product": "kerala-matta-rice",
+        "link": "/collections/types?q=Rice%20%26%20Grains"
+      },
+      "blocks": {
+        "b1": {
+          "type": "group",
+          "settings": {
+            "title": "Fresh & Dairy",
+            "types": "Fresh Fruits, Fresh Produce, Dairy"
+          }
+        },
+        "b2": {
+          "type": "group",
+          "settings": {
+            "title": "Grocery & Kitchen Essentials",
+            "types": "Rice & Grains, Spices, Pickles & Oils"
+          }
+        },
+        "b3": {
+          "type": "group",
+          "settings": {
+            "title": "Snacks & Drinks",
+            "types": "Snacks, Beverages"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "brand": {
+      "type": "karthika-brand",
+      "settings": {}
+    },
     "main": {
       "type": "karthika-collection"
     }
   },
   "order": [
+    "shop",
+    "brand",
     "main"
   ]
 }

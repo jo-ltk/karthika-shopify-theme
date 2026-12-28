@@ -1,0 +1,124 @@
+{%- comment -%} "All products". Shows on /collections/all only; every other collection uses the category page. {%- endcomment -%}
+{%- if collection.handle == 'all' and current_tags == blank -%}
+{%- liquid
+  assign tints = '#dff0d5,#ffedbf,#d3ecd9,#ffe3d8' | split: ','
+  assign p = section.settings.product
+-%}
+<div class="cpg"><div class="zone"><h1>{{ section.settings.heading | escape }}</h1><p class="sub">{{ section.settings.sub | escape }}</p></div>
+{%- if current_page == 1 -%}
+{%- if section.settings.line_2 != blank -%}<div class="one1"><a class="bn one" href="{{ section.settings.link | default: p.url | default: routes.collections_url }}" style="background: linear-gradient(115deg, rgb(255, 214, 118), rgb(255, 194, 60));"><h3 class="s">{{ section.settings.line_1 | escape | newline_to_br }}<b>{{ section.settings.line_2 | escape }}</b></h3>{%- unless p.featured_image -%}<div class="slot pk two" data-picture-slot="contain" style="--c: #f7e3c8; width: 72px; aspect-ratio: 72 / 88;"></div>{%- endunless -%}<div class="slot pk{% unless p.featured_image %} jar{% endunless %}" data-picture-slot="contain" style="--c: #8a3d1c; width: 104px; aspect-ratio: 104 / 128;">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 320 | image_tag: loading: 'eager', alt: '' }}{%- else -%}Banner<br>photo{%- endif -%}</div><span class="gp gl">{{ section.settings.cta | escape }}<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></span></a></div>{%- endif -%}
+<section class="gsec"><div class="cw4">
+{%- if section.settings.menu != blank -%}{%- assign icons = section.settings.icons | split: ',' -%}
+{%- for link in section.settings.menu.links -%}{%- assign n = forloop.index0 | modulo: 4 -%}{%- assign glyph = icons[forloop.index0] | default: 'basket' | strip -%}<a class="ct" href="{{ link.url }}" style="--a: {{ tints[n] }};"><span class="bx gl"><span class="slot" data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1;">{% render 'karthika-icon', name: glyph, bare: true %}</span></span>{{ link.title | escape }}</a>{%- endfor -%}
+{%- else -%}{%- assign n0 = 0 -%}
+{%- for type in shop.types -%}{%- if type == blank -%}{%- continue -%}{%- endif -%}{%- assign n = n0 | modulo: 4 -%}{%- assign n0 = n0 | plus: 1 -%}{%- capture glyph -%}{% render 'karthika-type-icon', type: type %}{%- endcapture -%}{%- assign glyph = glyph | strip -%}<a class="ct" href="{{ type | url_for_type }}" style="--a: {{ tints[n] }};"><span class="bx gl"><span class="slot" data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1;">{% render 'karthika-icon', name: glyph, bare: true %}</span></span>{{ type | escape }}</a>{%- endfor -%}
+{%- endif -%}
+</div></section>
+{%- for block in section.blocks -%}{%- liquid
+  assign types = block.settings.types | split: ','
+  assign more = block.settings.link
+  assign shown = 0
+-%}{%- capture cards -%}{%- for type_name in types -%}{%- assign type = type_name | strip -%}{%- if more == blank -%}{%- assign more = type | url_for_type -%}{%- endif -%}{%- for product in collections.all.products -%}{%- if product.type == type and shown < 6 -%}{%- assign shown = shown | plus: 1 -%}{% render 'karthika-card', product: product %}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- if shown > 0 -%}<section class="st1" {{ block.shopify_attributes }}><div class="ch"><div><h2>{{ block.settings.title | escape }}</h2></div><a class="sa" href="{{ more }}" aria-label="See all {{ block.settings.title | escape }}">See all{% render 'karthika-icon', name: 'arrow-right' %}</a></div><div class="rl sm">{{ cards }}</div></section>{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="st1"><div class="ch"><h2>More products</h2></div><div class="gr" data-k-grid>{%- for product in collection.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}</section>
+{%- endpaginate -%}
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika all products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "All products"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text",
+      "default": "All groceries, in one place"
+    },
+    {
+      "type": "textarea",
+      "id": "line_1",
+      "label": "Banner: first lines",
+      "default": "Kerala\nMatta"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Banner: bold line",
+      "default": "Rice"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Banner: button",
+      "default": "Shop rice"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Banner: product for the photo"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Banner: link"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Categories menu",
+      "info": "Empty: the product types of the store."
+    },
+    {
+      "type": "text",
+      "id": "icons",
+      "label": "Icons, in the order of the menu, separated by commas"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products in \"More products\"",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "types",
+          "label": "Product types, separated by commas"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "See all link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika all products"
+    }
+  ]
+}
+{% endschema %}

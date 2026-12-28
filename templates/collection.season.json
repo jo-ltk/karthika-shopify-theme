@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "link": "/collections/all?view=season",
+        "inside": true
+      },
+      "type": "karthika-season",
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Rice",
+            "icon": "bowl-food",
+            "link": "/collections/types?q=Rice%20%26%20Grains"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Coconut",
+            "icon": "tree-palm",
+            "link": "/search?type=product&q=coconut"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Banana",
+            "icon": "plant",
+            "link": "/search?type=product&q=banana"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "title": "Turmeric",
+            "icon": "grains",
+            "link": "/search?type=product&q=turmeric"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "part_2": {
+      "settings": {},
+      "type": "karthika-season-list"
+    }
+  },
+  "order": [
+    "main",
+    "part_2"
+  ]
+}

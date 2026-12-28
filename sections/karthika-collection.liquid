@@ -1,6 +1,7 @@
 {%- comment -%} Category page. Left bar = the categories menu. Chips on top = the links under the open category.
   While the store has no categories menu, the left bar shows the product types of the store. "All products" is shown by karthika-shop. {%- endcomment -%}
-{%- unless collection.handle == 'all' and current_tags == blank and template.suffix == blank -%}
+{%- assign own_page = false -%}{%- if collection.handle == 'vendors' -%}{%- assign own_page = true -%}{%- elsif collection.handle == 'all' and current_tags == blank and template.suffix == blank -%}{%- assign own_page = true -%}{%- endif -%}
+{%- unless own_page -%}
 {%- liquid
   assign menu = section.settings.menu
   assign open = nil
