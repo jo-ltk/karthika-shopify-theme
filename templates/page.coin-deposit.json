@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "title_1": "Coin deposit",
+        "title_2": "and exchange",
+        "intro": "Bring your coins to the store on Buffalo Road.",
+        "button": "Visit the store",
+        "show_help": false
+      },
+      "type": "karthika-info",
+      "blocks": {
+        "b1": {
+          "type": "part",
+          "settings": {
+            "title": "How it works",
+            "note": "Text needed from Karthika: the steps."
+          }
+        },
+        "b2": {
+          "type": "part",
+          "settings": {
+            "title": "Limits and fees",
+            "note": "Text needed from Karthika: any limits or fees."
+          }
+        },
+        "b3": {
+          "type": "part",
+          "settings": {
+            "title": "Where",
+            "note": "Opening hours needed from Karthika.",
+            "text": "<p>Karthika Supermarket<br/>34 Buffalo Road, Singapore 219796</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

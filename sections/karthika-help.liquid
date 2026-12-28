@@ -1,0 +1,46 @@
+{%- comment -%} Links to pages that do not exist in the store are left out. {%- endcomment -%}
+{% render 'karthika-bar', title: page.title %}<div style="height: 6px;"></div><div class="ls"><a class="rw0 " href="tel:+{{ section.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '+' }}"><span class="ci">{% render 'karthika-icon', name: 'phone' %}</span><span class="tx">Call us<small>{{ section.settings.phone | escape }}</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a><a class="rw0 " href="mailto:{{ section.settings.email }}"><span class="ci">{% render 'karthika-icon', name: 'envelope-simple' %}</span><span class="tx">Email us<small>{{ section.settings.email | escape }}</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a><a class="rw0 " href="{{ pages.contact.url | default: '/pages/contact' }}"><span class="ci">{% render 'karthika-icon', name: 'chat-circle' %}</span><span class="tx">Send a message<small>Contact form</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a></div>
+{%- capture links -%}{%- assign news = blogs.news -%}{%- if pages.faqs.url != blank -%}<a class="rw0 " href="{{ pages.faqs.url }}"><span class="ci">{% render 'karthika-icon', name: 'question' %}</span><span class="tx">FAQs</span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- endif -%}{%- if pages.delivery.url != blank -%}<a class="rw0 " href="{{ pages.delivery.url }}"><span class="ci">{% render 'karthika-icon', name: 'truck' %}</span><span class="tx">Delivery and returns</span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- elsif shop.shipping_policy.url != blank -%}<a class="rw0 " href="{{ shop.shipping_policy.url }}"><span class="ci">{% render 'karthika-icon', name: 'truck' %}</span><span class="tx">Delivery</span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- endif -%}{%- if news.articles_count > 0 -%}<a class="rw0 " href="{{ news.url }}"><span class="ci">{% render 'karthika-icon', name: 'article' %}</span><span class="tx">News<small>Recipes and store news</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- endif -%}{%- if pages.points.url != blank -%}<a class="rw0 " href="{{ pages.points.url }}"><span class="ci">{% render 'karthika-icon', name: 'coins' %}</span><span class="tx">Points and membership</span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- endif -%}{%- endcapture -%}
+{%- if links contains 'rw0' -%}<h2 class="st2">Quick answers</h2><div class="ls">{{ links }}</div>{%- endif -%}
+<h2 class="st2">Visit the store</h2><section class="bk"><p><b>Karthika Supermarket</b><br>{{ section.settings.address | escape }}, {{ section.settings.city | escape }}</p>{%- if section.settings.hours != blank -%}<p>{{ section.settings.hours | escape | newline_to_br }}</p>{%- else -%}{% render 'karthika-needed', text: 'Opening hours needed from Karthika.' %}{%- endif -%}</section>
+{% schema %}
+{
+  "name": "Karthika help",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "(65) 6297 7533"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "grocery@karthika.sg"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Street",
+      "default": "34 Buffalo Road"
+    },
+    {
+      "type": "text",
+      "id": "city",
+      "label": "Town and post code",
+      "default": "Singapore 219796"
+    },
+    {
+      "type": "textarea",
+      "id": "hours",
+      "label": "Opening hours"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika help"
+    }
+  ]
+}
+{% endschema %}

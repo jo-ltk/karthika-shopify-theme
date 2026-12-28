@@ -1,0 +1,42 @@
+<div class="gt" style="margin: 6px 0px 0px; border-radius: 36px 36px 0px 0px; padding: 28px 20px 96px;"><h1 class="big" style="margin: 0px;">About<b>Karthika</b></h1><p class="in0">{{ section.settings.intro | escape }}</p></div><div class="shp z" style="padding-left: 0px; padding-right: 0px;"><div style="padding: 0px 16px;"><div class="ps" data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3;">{%- if section.settings.photo -%}{{ section.settings.photo | image_url: width: 860 | image_tag: loading: 'eager', alt: 'Karthika Supermarket' }}{%- else -%}Store photo{%- endif -%}</div></div><div class="ptx k-rte"><h2>Our story</h2>{%- if page.content != blank -%}{{ page.content }}{%- else -%}<p>{{ section.settings.story | escape }}</p>{%- endif -%}</div><div style="padding: 12px 16px 0px;">{% render 'karthika-needed', text: 'Text needed from Karthika: when the store started and who runs it.' %}</div><div class="ptx"><h2 style="margin-bottom: 14px;">What we care about</h2></div><div class="vals"><div style="--a: #dff0d5;">{% render 'karthika-icon', name: 'leaf' %}Freshness</div><div style="--a: #ffe7ae;">{% render 'karthika-icon', name: 'shield-check' %}Quality</div><div style="--a: #d3ecd9;">{% render 'karthika-icon', name: 'basket' %}Convenience</div><div style="--a: #ffe3d8;">{% render 'karthika-icon', name: 'pepper' %}Local Flavour</div></div><div class="ptx"><h2>Why Karthika</h2><p>{{ section.settings.why | escape }}</p></div>{%- if section.settings.banner or request.design_mode -%}<div style="padding: 20px 16px 0px;"><div class="ps" data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 9;">{%- if section.settings.banner -%}{{ section.settings.banner | image_url: width: 860 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}Photo banner{%- endif -%}</div></div>{%- endif -%}<section class="bk" style="background: var(--mango); margin-top: 20px;"><h2 style="font-size: 24px;">Ready to shop?</h2><a class="kp w bt0" href="{{ routes.collections_url }}">Shop groceries<i>{% render 'karthika-icon', name: 'basket' %}</i></a></section><div style="height: 20px;"></div></div>
+{% schema %}
+{
+  "name": "Karthika about",
+  "settings": [
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Text under the title",
+      "default": "An Indian supermarket at 34 Buffalo Road, in Little India."
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Store photo"
+    },
+    {
+      "type": "text",
+      "id": "story",
+      "label": "Our story",
+      "default": "Quality groceries, snacks, beverages and household essentials for everyday life.",
+      "info": "Used while the page itself has no text."
+    },
+    {
+      "type": "text",
+      "id": "why",
+      "label": "Why Karthika",
+      "default": "Kerala favourites, rice, spices, fresh fruits and vegetables, dairy and snacks, all in one store."
+    },
+    {
+      "type": "image_picker",
+      "id": "banner",
+      "label": "Photo banner"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika about"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{%- comment -%} A question without an answer is only seen in the theme editor. {%- endcomment -%}
+<div class="gt" style="margin: 6px 0px 0px; border-radius: 36px 36px 0px 0px; padding: 28px 20px 96px;"><h1 class="big" style="margin: 0px;">Common<b>questions</b></h1><p class="in0">{{ section.settings.intro | escape }}</p></div><div class="shp z" style="padding-left: 0px; padding-right: 0px;">{%- capture qs -%}{%- assign n = 0 -%}{%- for block in section.blocks -%}{%- if block.settings.answer != blank or request.design_mode -%}{%- assign n = n | plus: 1 -%}<details{% if n == 1 %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}{% render 'karthika-icon', name: 'caret-down' %}</summary>{%- if block.settings.answer != blank -%}<div class="k-rte k-ans">{{ block.settings.answer }}</div>{%- else -%}{% render 'karthika-needed', text: block.settings.note %}{%- endif -%}</details>{%- endif -%}{%- endfor -%}{%- endcapture -%}{%- if qs contains '<details' -%}<div class="ls">{{ qs }}</div>{%- endif -%}{%- if page.content != blank -%}<div class="ptx k-rte">{{ page.content }}</div>{%- endif -%}<section class="bk" style="background: var(--mango); margin-top: 26px;"><h2 style="font-size: 22px;">Need help?</h2><p style="margin-bottom: 16px;">Call <a href="tel:+{{ section.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '+' }}">{{ section.settings.phone | escape }}</a> or send us a message.</p><a class="kp w bt0" href="{{ pages.contact.url | default: '/pages/contact' }}">Contact us<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a></section><div style="height: 20px;"></div></div>
+{% schema %}
+{
+  "name": "Karthika questions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Text under the title",
+      "default": "Quick answers about orders and delivery."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "(65) 6297 7533"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note for the store",
+          "default": "Answer needed from Karthika."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika questions"
+    }
+  ]
+}
+{% endschema %}

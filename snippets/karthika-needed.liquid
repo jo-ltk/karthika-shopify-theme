@@ -1,0 +1,5 @@
+{%- doc -%}
+  A yellow note for the store: text that Karthika still has to write. Customers never see it, only the theme editor does.
+  @param {string} text
+{%- enddoc -%}
+{%- if request.design_mode -%}<div class="tbc">{% render 'karthika-icon', name: 'article' %}<span>{{ text | escape }}</span></div>{%- endif -%}

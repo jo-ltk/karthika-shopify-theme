@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "settings": {},
+      "type": "karthika-points",
+      "blocks": {
+        "b1": {
+          "type": "part",
+          "settings": {
+            "title": "How to earn points",
+            "note": "Text needed from Karthika: how points are earned."
+          }
+        },
+        "b2": {
+          "type": "part",
+          "settings": {
+            "title": "How to redeem",
+            "note": "Text needed from Karthika: how and where points are used."
+          }
+        },
+        "b3": {
+          "type": "part",
+          "settings": {
+            "title": "Membership",
+            "note": "Text needed from Karthika: membership levels and benefits."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

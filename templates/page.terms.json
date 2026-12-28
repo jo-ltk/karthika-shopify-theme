@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "title_1": "Terms and",
+        "title_2": "conditions",
+        "intro": "The rules for shopping with us.",
+        "show_help": false
+      },
+      "type": "karthika-info"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

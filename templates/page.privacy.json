@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "title_1": "Privacy",
+        "title_2": "policy",
+        "intro": "How we look after your details.",
+        "button": "Your privacy choices",
+        "button_link": "/pages/data-sharing-opt-out",
+        "show_help": false
+      },
+      "type": "karthika-info"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

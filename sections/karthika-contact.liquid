@@ -1,0 +1,51 @@
+<div class="gt" style="margin: 6px 0px 0px; border-radius: 36px 36px 0px 0px; padding: 28px 20px 96px;"><h1 class="big" style="margin: 0px;">Contact<b>us</b></h1><p class="in0">Call, email, or come and see us in Little India.</p></div><div class="shp z" style="padding-left: 0px; padding-right: 0px;"><div class="ls"><a class="rw0 " href="https://www.google.com/maps/search/?api=1&query={{ section.settings.address | append: ', ' | append: section.settings.city | prepend: 'Karthika Supermarket, ' | url_encode }}" target="_blank" rel="noopener"><span class="ci">{% render 'karthika-icon', name: 'map-pin' %}</span><span class="tx">{{ section.settings.address | escape }}<small>{{ section.settings.city | escape }}</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a><a class="rw0 " href="tel:+{{ section.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '+' }}"><span class="ci">{% render 'karthika-icon', name: 'phone' %}</span><span class="tx">{{ section.settings.phone | escape }}<small>Phone</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- if section.settings.fax != blank -%}<div class="rw0 "><span class="ci">{% render 'karthika-icon', name: 'printer' %}</span><span class="tx">{{ section.settings.fax | escape }}<small>Fax</small></span></div>{%- endif -%}<a class="rw0 " href="mailto:{{ section.settings.email }}"><span class="ci">{% render 'karthika-icon', name: 'envelope-simple' %}</span><span class="tx">{{ section.settings.email | escape }}<small>Email</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a></div><div style="margin: 0px 16px 14px; border-radius: 28px; overflow: hidden;"><div class="map in1 k-map" style="height: 210px;"><i style="left: -10%; top: 30%; width: 120%; height: 18px; transform: rotate(-9deg);"></i><i style="left: 24%; top: -10%; width: 14px; height: 130%; transform: rotate(12deg);"></i><i style="left: 70%; top: -10%; width: 22px; height: 130%; transform: rotate(-6deg);"></i><i style="left: -10%; top: 74%; width: 120%; height: 12px; transform: rotate(5deg);"></i><span class="pn0">{% render 'karthika-icon', name: 'storefront' %}</span>{%- if section.settings.show_map -%}<iframe title="Map to the store" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ section.settings.address | append: ', ' | append: section.settings.city | prepend: 'Karthika Supermarket, ' | url_encode }}&z=16&output=embed"></iframe>{%- endif -%}</div></div><div style="padding: 0px 16px;"><a class="kp w bt0" href="https://www.google.com/maps/search/?api=1&query={{ section.settings.address | append: ', ' | append: section.settings.city | prepend: 'Karthika Supermarket, ' | url_encode }}" target="_blank" rel="noopener">Get directions<i>{% render 'karthika-icon', name: 'navigation-arrow' %}</i></a></div>
+{%- if page.content != blank -%}<div class="ptx k-rte">{{ page.content }}</div>{%- endif -%}
+<h2 class="st2" style="padding: 28px 16px 12px;" id="message">Send a message</h2>{%- form 'contact', id: 'ContactForm', class: 'fgr', style: 'padding: 0px 16px 24px;' -%}{%- if form.posted_successfully? -%}<div class="toast" role="status" style="margin-bottom: 14px;"><i>{% render 'karthika-icon', name: 'paper-plane-tilt' %}</i>Message sent. We will reply by email.</div>{%- elsif form.errors -%}<div class="toast bad" role="alert" style="margin-bottom: 14px;"><i>{% render 'karthika-icon', name: 'warning-circle' %}</i>{{ form.errors.translated_fields.email | default: 'Form' | capitalize }} {{ form.errors.messages.email | default: form.errors.messages.form }}</div>{%- endif -%}<label class="fi">{{ 'templates.contact.form.name' | t }}<span class="bx0"><input type="text" name="contact[{{ 'templates.contact.form.name' | t }}]" autocomplete="name" placeholder="Your name" value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"></span></label><label class="fi{% if form.errors contains 'email' %} er{% endif %}">Email (required)<span class="bx0"><input type="email" name="contact[email]" autocomplete="email" required placeholder="you@email.com" value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"></span></label><label class="fi">Phone<span class="bx0"><input type="tel" name="contact[{{ 'templates.contact.form.phone' | t }}]" autocomplete="tel" placeholder="Phone number" value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"></span></label><label class="fi ta">{{ 'templates.contact.form.comment' | t }}<span class="bx0"><textarea name="contact[{{ 'templates.contact.form.comment' | t }}]" placeholder="How can we help?">{{ form.body | escape }}</textarea></span></label><button class="kp w bt0" type="submit">{{ 'templates.contact.form.send' | t }}<i>{% render 'karthika-icon', name: 'paper-plane-tilt' %}</i></button>{%- endform -%}</div>
+{% schema %}
+{
+  "name": "Karthika contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "(65) 6297 7533"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "grocery@karthika.sg"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Street",
+      "default": "34 Buffalo Road"
+    },
+    {
+      "type": "text",
+      "id": "city",
+      "label": "Town and post code",
+      "default": "Singapore 219796"
+    },
+    {
+      "type": "text",
+      "id": "fax",
+      "label": "Fax",
+      "default": "(65) 62977511"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "Show the Google map",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika contact"
+    }
+  ]
+}
+{% endschema %}

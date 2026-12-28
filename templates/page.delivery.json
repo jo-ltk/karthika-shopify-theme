@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "title_1": "Delivery",
+        "title_2": "and returns",
+        "intro": "What to know before you order."
+      },
+      "type": "karthika-info",
+      "blocks": {
+        "b1": {
+          "type": "part",
+          "settings": {
+            "title": "Delivery areas",
+            "note": "Policy needed from Karthika: areas covered."
+          }
+        },
+        "b2": {
+          "type": "part",
+          "settings": {
+            "title": "Fees and minimum order",
+            "note": "Policy needed from Karthika: fees and minimum order."
+          }
+        },
+        "b3": {
+          "type": "part",
+          "settings": {
+            "title": "Delivery times",
+            "note": "Policy needed from Karthika: days and times."
+          }
+        },
+        "b4": {
+          "type": "part",
+          "settings": {
+            "title": "Returns and refunds",
+            "note": "Policy needed from Karthika: return and refund rules."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

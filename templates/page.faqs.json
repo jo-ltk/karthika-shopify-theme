@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "settings": {},
+      "type": "karthika-faqs",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you deliver?",
+            "note": "Answer needed from Karthika: delivery areas and fees."
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a minimum order?",
+            "note": "Answer needed from Karthika: minimum order."
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "How can I pay?",
+            "note": "Answer needed from Karthika: payment methods."
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return an item?",
+            "note": "Answer needed from Karthika: returns and refunds."
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "How do points work?",
+            "note": "Answer needed from Karthika: points rules."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
