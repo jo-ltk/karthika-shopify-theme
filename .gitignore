@@ -57,3 +57,7 @@ karthika_image_test_random50_report.txt
 match_karthika_livesite_images.py
 recover_karthika_cache_images.py
 assets/product-placeholders/
+
+# Design kit (kept next to the theme, never part of it)
+karthika-design-kit/
+karthika-design-kit*.zip

@@ -1,0 +1,5 @@
+# Never send these to Shopify
+karthika-design-kit/*
+karthika-design-kit*.zip
+design-screenshots/*
+assets/_generate_and_assign.py
