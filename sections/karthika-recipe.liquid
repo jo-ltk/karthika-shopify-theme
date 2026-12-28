@@ -1,0 +1,38 @@
+{%- liquid
+  assign words = page.title | split: ' '
+  assign last = words.last
+  assign first = page.title | remove_last: last | strip
+-%}
+<div data-k-list><div style="position: relative;"><div class="ps" data-picture-slot="" style="width: 100%; height: 300px; border-radius: 0px; background: rgb(255, 227, 216);">{%- if section.settings.photo -%}{{ section.settings.photo | image_url: width: 860 | image_tag: loading: 'eager', alt: page.title }}{%- else -%}Dish photo{%- endif -%}</div><div style="position: absolute; left: 16px; top: 14px;"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back>{% render 'karthika-icon', name: 'caret-left' %}</a></div></div><div class="shp z" style="margin-top: -34px; padding: 32px 0px 20px;"><div style="padding: 0px 16px 16px;"><h1 style="margin: 0px; font-size: 34px; line-height: 1.05; font-weight: 350; letter-spacing: -0.045em;">{{ first | escape }} <b style="font-weight: 750;">{{ last | escape }}</b></h1><p style="margin-top: 6px; color: var(--muted);">{{ section.settings.sub | escape }}</p></div>
+{%- if section.settings.products != blank -%}<div class="grp gl" style="margin: 0px 16px 14px; border-radius: 28px; overflow: hidden;">{%- for product in section.settings.products -%}{% render 'karthika-tick', product: product %}{%- endfor -%}</div>{%- endif -%}
+{%- if page.content != blank or request.design_mode -%}<section class="bk"><h2>How to cook</h2><div class="k-rte">{{ page.content }}</div>{%- if page.content == blank -%}{% render 'karthika-needed', text: 'Recipe steps needed from Karthika.' %}{%- endif -%}</section>{%- endif -%}</div>
+{%- if section.settings.products != blank -%}<div class="stb"><span class="tx"><b data-k-sum>{{ 0 | money }}</b><span data-k-items></span></span><button class="cta" type="button" data-k-add-list>Add all to cart</button></div>{%- endif -%}</div>
+{% schema %}
+{
+  "name": "Karthika recipe",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text",
+      "default": "Untick what you have at home."
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Dish photo"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Ingredients",
+      "limit": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika recipe"
+    }
+  ]
+}
+{% endschema %}

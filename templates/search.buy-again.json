@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "settings": {},
+      "type": "karthika-buy-again"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -72,3 +72,28 @@ body{margin:0;overflow-x:clip}
 
 /* the no-JavaScript case: nothing important may stay hidden */
 .no-js .app .lch{display:none}
+
+/* ---------- store pages: text written in Shopify, in the look of the design ---------- */
+.k .k-rte h2,.k .k-rte h3,.k .k-rte h4{margin:26px 0 8px;font-size:21px;font-weight:700;letter-spacing:-.025em}
+.k .k-rte h3,.k .k-rte h4{font-size:17px}
+.k .k-rte p{margin:0 0 12px;line-height:1.55}.k .k-rte>:last-child{margin-bottom:0}.k .k-rte>:first-child{margin-top:0}
+.k .k-rte ul,.k .k-rte ol{margin:0 0 12px;padding-left:22px;line-height:1.55}.k .k-rte ul{list-style:disc}.k .k-rte ol{list-style:decimal}
+.k .k-rte a:not(.kp){font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.k .k-rte img,.k .k-rte iframe,.k .k-rte video{max-width:100%;height:auto;border-radius:22px}
+.k .k-rte table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.k .k-rte td,.k .k-rte th{padding:8px 12px 8px 0;border-bottom:1px solid #e9f0e5;text-align:left;vertical-align:top}
+.k .ptx.k-rte{padding-left:16px;padding-right:16px}.k .ptx.k-rte p,.k .ptx.k-rte h2{margin-left:0;margin-right:0}
+.k .ptx.k-rte>h2:first-child{margin-top:26px}
+.k .k-ans{padding:0 18px 18px}
+.k .k-ava{overflow:hidden}.k .k-ava img{width:86%;height:auto}
+.k .k-logo118 .logo{width:118px;height:auto}
+.k .k-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.k .k-soon,.k .k-soon>.shopify-section{display:flex;flex-direction:column;flex:1;min-height:100vh;min-height:100dvh}
+.k .k-pass summary{justify-content:center;min-height:48px;padding:8px 0}.k .k-pass{margin-top:6px;font-size:15px}
+.k .shopify-policy__body :is(p,ul,ol,table){margin:0 0 12px;line-height:1.55}.k .shopify-policy__body :is(ul,ol){padding-left:22px;list-style:disc}
+.k .shopify-policy__body :is(h2,h3,h4){margin:26px 0 8px;font-size:21px;font-weight:700;letter-spacing:-.025em}.k .shopify-policy__body :is(h3,h4){font-size:17px}
+.k .shopify-policy__body a{font-weight:700;color:var(--leaf);text-decoration:underline;overflow-wrap:anywhere}
+/* policy pages are written by Shopify, only their look can be set */
+.k main>.shopify-policy__container{max-width:none;margin:6px 0 0;padding:0 0 26px}
+.k .shopify-policy__title{margin:0;padding:28px 20px 96px;border-radius:36px 36px 0 0;background:var(--leaf);color:#fff;text-align:left}
+.k .shopify-policy__title h1{margin:0;font-size:44px;line-height:.98;font-weight:750;letter-spacing:-.05em;color:var(--mango)}
+.k .shopify-policy__body{position:relative;margin-top:-58px;padding:34px 16px 28px;border-radius:32px 32px 0 0;background:var(--page)}

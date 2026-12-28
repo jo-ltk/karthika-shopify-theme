@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "name": "Pongal box",
+        "products": [
+          "tender-coconut",
+          "fresh-oranges",
+          "fresh-green-grapes",
+          "fresh-curd",
+          "turmeric-powder",
+          "coconut-fresh"
+        ]
+      },
+      "type": "karthika-festival-box"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -363,7 +363,7 @@
     if (!yes.length) $('.stb', box).remove();
     const write = $('[data-k-write]');
     write.hidden = true; write.after(box); tally(box); scrollTo(0, 0);
-    $('[data-k-rewrite]', box).addEventListener('click', () => { box.remove(); write.hidden = false; $('textarea', write).focus(); });
+    $$('[data-k-rewrite]', box).forEach((b) => b.addEventListener('click', () => { box.remove(); write.hidden = false; $('textarea', write).focus(); }));
     $('[data-k-rewrite]', box).focus({ preventScroll: true });
   };
 

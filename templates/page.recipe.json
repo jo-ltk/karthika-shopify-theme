@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "settings": {
+        "products": [
+          "coconut-oil",
+          "turmeric-powder",
+          "black-pepper",
+          "fresh-red-vine-tomatoes",
+          "coconut-fresh",
+          "fresh-curd"
+        ]
+      },
+      "type": "karthika-recipe"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,6 @@
+{%- doc -%}
+  One product in a list to tick (recipe, festival box). karthika.js counts and adds the ticked ones.
+  @param {product} product
+{%- enddoc -%}
+{%- assign v = product.selected_or_first_available_variant -%}{%- capture size -%}{% render 'karthika-size', product: product, variant: v %}{%- endcapture -%}{%- assign size = size | strip -%}
+<button class="it" type="button" role="checkbox" aria-checked="{% if v.available %}true{% else %}false{% endif %}"{% unless v.available %} aria-disabled="true"{% endunless %} data-variant="{{ v.id }}" data-price="{{ v.price }}"><span class="ck"></span><span class="th2">{% render 'karthika-pic', image: product.featured_image, width: '34px', height: '42px', px: 120, tag: 'span', seed: product.id, alt: '' %}</span><span class="nn">{{ product.title | escape }}<small>{% if size != blank %}{{ size }}, {% endif %}{% if v.available %}in stock{% else %}sold out{% endif %}</small></span><span class="pc1">{{ v.price | money }}</span></button>
