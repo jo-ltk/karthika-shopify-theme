@@ -5,6 +5,15 @@
       assign tab = 0
     when 'list-collections', 'collection'
       assign tab = 1
+      if template.suffix == 'specials' or template.suffix == 'season'
+        assign tab = 0
+      endif
+    when 'page'
+      if template.suffix == 'help' or template.suffix == 'points'
+        assign tab = 4
+      elsif template.suffix == 'brands'
+        assign tab = 1
+      endif
     when 'search'
       if template.suffix == blank
         assign tab = 2

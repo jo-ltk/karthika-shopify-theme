@@ -106,6 +106,10 @@
     if collection.handle == 'all' and current_tags == blank and template.suffix == blank
       assign full_header = true
     endif
+    if collection.handle == 'vendors'
+      assign full_header = true
+      assign with_footer = true
+    endif
     case template.suffix
       when 'all'
         assign full_header = true
@@ -116,9 +120,11 @@
   endif
   if template.name == 'page'
     case template.suffix
-      when 'wishlist', 'points', 'help', 'recipe', 'list', 'festival-box', 'buy-again', 'pickup', 'location', 'language', 'restaurant', 'season', 'back-in-stock'
+      when 'wishlist', 'help', 'recipe', 'list', 'festival-box', 'buy-again', 'pickup', 'location', 'language', 'restaurant', 'season', 'back-in-stock'
         assign full_header = false
         assign with_footer = false
+      when 'points'
+        assign full_header = false
       when 'brands'
         assign with_footer = false
     endcase
@@ -128,7 +134,7 @@
 {%- if template.name == 'index' -%}{% render 'karthika-opening' %}{%- endif -%}
 <div class="{% if template.name == 'list-collections' %}scrn fx catx{% else %}scroll scrn{% endif %} still">
 {%- if full_header -%}{% section 'karthika-header' %}{%- endif -%}
-<main id="MainContent" tabindex="-1" data-template="{{ template.name }}">{{ content_for_layout }}</main>
+<main id="MainContent" tabindex="-1" data-template="{{ template.name | default: 'policy' }}">{{ content_for_layout }}</main>
 {%- if with_footer -%}{% section 'karthika-footer' %}{%- endif -%}
 {%- unless template.name == 'list-collections' -%}<div class="sp2 k-sp"></div>{%- endunless -%}
 </div>
