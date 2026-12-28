@@ -1,0 +1,74 @@
+/* Bridge between the locked design (karthika.css) and a real Shopify page.
+   The design file scrolls inside a phone frame. A real page scrolls the window.
+   Load this AFTER karthika.css. Add your own small Shopify fixes at the end of this file. */
+html{background:#dfe9d8;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+.app [hidden]{display:none!important}
+
+/* the page: same phone layout, centred on wide screens until a laptop design exists */
+.app.k.phone{--kw:430px;width:100%;max-width:var(--kw);height:auto;min-height:100vh;min-height:100dvh;margin:0 auto;overflow:visible;overflow-x:clip;border-radius:0}
+.app.k.phone>.scroll{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;animation:none}
+
+/* Shopify wraps every section in a div. The wrapper must not change the layout. */
+.app .shopify-section-group-header-group,.app #shopify-section-karthika-header,.app .k-bare{display:contents}
+.app main>.shopify-section{flex:none}
+.app main>.shopify-section:has(>.brw,>.shp,>.crd:last-child){flex:1 0 auto;display:flex;flex-direction:column}
+.app main>.shopify-section>:is(.brw,.shp,.crd:last-child){flex:1 0 auto}
+.app .shopify-section:has(>.pn)+.shopify-section>.hz{margin-top:4px;padding-top:26px}
+.app .shopify-section:has(>.st1)+.shopify-section>.hz{padding-top:28px}
+
+.app main>.shopify-section:has(>.k-bare>.crd:last-child){flex:1 0 auto;display:flex;flex-direction:column}
+.app main>.shopify-section>.k-bare>.crd:last-child{flex:1 0 auto}
+
+/* all categories: the page itself stays still, the two lists scroll */
+.app.k.phone:has(>.scrn.fx){height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.app>.scrn.fx>main,.app>.scrn.fx>main>.shopify-section{display:contents}
+
+/* fixed parts: they were "absolute" inside the phone frame */
+.app{--kx:max(0px,calc(50% - var(--kw) / 2))}
+.app #karthika-dock .dk2{position:fixed;left:var(--kx);right:var(--kx)}
+.k.app .stb{position:fixed;left:calc(var(--kx) + 12px);right:calc(var(--kx) + 12px)}
+.app .tst{position:fixed;left:calc(var(--kx) + 16px);right:calc(var(--kx) + 16px)}
+.app .lch,.app .ais{position:fixed;left:var(--kx);right:var(--kx)}
+.app .fly{position:fixed}
+
+/* the dark cart bar hides on pages that have their own action bar */
+.app:has(.stb) .dk2 .ca{display:none}
+.app .sp2.k-sp{height:120px}.app.has-cart .sp2.k-sp,.app:has(.stb) .sp2.k-sp{height:190px}
+
+/* real photos: a white photo background melts into the soft well */
+.k .slot>img,.k .ps>img{display:block;width:100%;height:100%;object-fit:contain}
+.k .slot.pk:has(>img){mix-blend-mode:multiply}.k .dkg .slot.pk:has(>img),.k .fly .slot.pk{mix-blend-mode:normal}.k .dkg .th:has(img){background:#fff}
+.k .slot[data-picture-slot=""]>img,.k .slot.k-cover>img,.k .ps>img{object-fit:cover}
+.k .slot:has(>img){overflow:hidden}
+.k .slot.pk:has(>img){padding:0}
+.k .ct .slot,.k .br .slot{border-radius:inherit}
+
+/* parts that are buttons or rich text in Shopify and links in the design */
+.k .lgc button{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:23px;background:#fff;font-size:16px;font-weight:600}
+.k .lgc button.on{background:var(--leaf);color:#fff}
+.k .ft .ad p{margin:0}
+.k .ths0>button{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#fff}
+
+/* search opens in a circle from the green button */
+@media (prefers-reduced-motion:no-preference){
+.app.cirb>.scroll{animation:k-cir .56s cubic-bezier(.4,0,.2,1)}
+@keyframes k-cir{from{clip-path:circle(31px at 50% calc(100dvh - 75px))}to{clip-path:circle(150dvh at 50% calc(100dvh - 75px))}}
+}
+/* page to page: a short soft change, the navbar stays still */
+@view-transition{navigation:auto}
+.app #karthika-dock .dk2{view-transition-name:k-dock}
+::view-transition-group(root){animation-duration:.22s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* filter sheet and large photo */
+.k-sheet,.k-over{position:fixed;top:0;bottom:0;left:var(--kx);right:var(--kx);z-index:30;overflow:hidden}
+.k-over{background:var(--page)}.k-over .zmp{height:100%}.k .zmp .zbx{overflow:auto}
+.k .sht .fi,.k .sht .bx0,.k .sht input[type=number]{min-width:0;width:100%}
+.k button.fp,.k .ths0 button,.k button.lm{cursor:pointer}
+
+/* loading screen, shown over the page while the next one comes */
+.k-load{position:fixed;top:0;bottom:0;left:var(--kx);right:var(--kx);z-index:8;background:var(--page);overflow:hidden}
+
+/* the no-JavaScript case: nothing important may stay hidden */
+.no-js .app .lch{display:none}
