@@ -72,7 +72,8 @@
       "load_error": "We couldn't load your saved products. Check your connection and try again.",
       "proceed_to_checkout": "Proceed to checkout",
       "checkout_unavailable": "Sold-out items cannot be added. Choose available items to continue.",
-      "checkout_partial": "Sold-out items will be skipped."    },
+      "checkout_partial": "Sold-out items will be skipped."
+    },
     "cart": {
       "view": "Xem giỏ hàng ({{ count }})",
       "item_added": "Mặt hàng đã thêm vào giỏ hàng",
@@ -213,7 +214,9 @@
       },
       "taxes_included": "Đã bao gồm thuế.",
       "duties_included": "Đã bao gồm thuế nhập khẩu.",
-      "duties_and_taxes_included": "Đã bao gồm thuế và thuế nhập khẩu."
+      "duties_and_taxes_included": "Đã bao gồm thuế và thuế nhập khẩu.",
+      "go_to_cart": "Xem giỏ hàng",
+      "adding": "Đang thêm..."
     },
     "modal": {
       "label": "Thư viện phương tiện"

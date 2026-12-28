@@ -72,7 +72,8 @@
       "load_error": "We couldn't load your saved products. Check your connection and try again.",
       "proceed_to_checkout": "Proceed to checkout",
       "checkout_unavailable": "Sold-out items cannot be added. Choose available items to continue.",
-      "checkout_partial": "Sold-out items will be skipped."    },
+      "checkout_partial": "Sold-out items will be skipped."
+    },
     "cart": {
       "view": "Warenkorb ansehen ({{ count }})",
       "item_added": "Artikel wurde in den Warenkorb gelegt",
@@ -213,7 +214,9 @@
       "product_variants": "Produktvarianten",
       "taxes_included": "Inkl. Steuern.",
       "duties_included": "Inkl. Zollgebühren.",
-      "duties_and_taxes_included": "Inkl. Zollgebühren und Steuern."
+      "duties_and_taxes_included": "Inkl. Zollgebühren und Steuern.",
+      "go_to_cart": "Warenkorb ansehen",
+      "adding": "Wird hinzugefügt..."
     },
     "modal": {
       "label": "Medien-Galerie"

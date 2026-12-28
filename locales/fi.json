@@ -72,7 +72,8 @@
       "load_error": "We couldn't load your saved products. Check your connection and try again.",
       "proceed_to_checkout": "Proceed to checkout",
       "checkout_unavailable": "Sold-out items cannot be added. Choose available items to continue.",
-      "checkout_partial": "Sold-out items will be skipped."    },
+      "checkout_partial": "Sold-out items will be skipped."
+    },
     "cart": {
       "view": "Näytä ostoskori ({{ count }})",
       "item_added": "Tuote lisätty ostoskoriisi",
@@ -213,7 +214,9 @@
       "product_variants": "Tuoteversiot",
       "taxes_included": "Sisältää verot.",
       "duties_included": "Sisältää tullit.",
-      "duties_and_taxes_included": "Sisältää tullit ja verot."
+      "duties_and_taxes_included": "Sisältää tullit ja verot.",
+      "go_to_cart": "Katso ostoskori",
+      "adding": "Lisätään..."
     },
     "modal": {
       "label": "Mediagalleria"

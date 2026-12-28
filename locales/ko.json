@@ -72,7 +72,8 @@
       "load_error": "We couldn't load your saved products. Check your connection and try again.",
       "proceed_to_checkout": "Proceed to checkout",
       "checkout_unavailable": "Sold-out items cannot be added. Choose available items to continue.",
-      "checkout_partial": "Sold-out items will be skipped."    },
+      "checkout_partial": "Sold-out items will be skipped."
+    },
     "cart": {
       "view": "카트 보기({{ count }})",
       "item_added": "카트에 추가된 품목",
@@ -213,7 +214,9 @@
       },
       "taxes_included": "세금이 포함된 가격입니다.",
       "duties_included": "관세가 포함된 가격입니다.",
-      "duties_and_taxes_included": "관세 및 세금이 포함된 가격입니다."
+      "duties_and_taxes_included": "관세 및 세금이 포함된 가격입니다.",
+      "go_to_cart": "카트 보기",
+      "adding": "추가 중..."
     },
     "modal": {
       "label": "미디어 갤러리"

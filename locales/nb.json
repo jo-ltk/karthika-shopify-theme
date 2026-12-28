@@ -72,7 +72,8 @@
       "load_error": "We couldn't load your saved products. Check your connection and try again.",
       "proceed_to_checkout": "Proceed to checkout",
       "checkout_unavailable": "Sold-out items cannot be added. Choose available items to continue.",
-      "checkout_partial": "Sold-out items will be skipped."    },
+      "checkout_partial": "Sold-out items will be skipped."
+    },
     "cart": {
       "view": "Vis handlekurv ({{ count }})",
       "item_added": "Vare lagt i handlekurven",
@@ -213,7 +214,9 @@
       "product_variants": "Produktvarianter",
       "taxes_included": "Inkludert avgifter.",
       "duties_included": "Inkluder tollplikter.",
-      "duties_and_taxes_included": "Inkludert tollplikter og avgifter."
+      "duties_and_taxes_included": "Inkludert tollplikter og avgifter.",
+      "go_to_cart": "Vis handlekurv",
+      "adding": "Legger til..."
     },
     "modal": {
       "label": "Mediegalleri"

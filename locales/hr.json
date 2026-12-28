@@ -72,7 +72,8 @@
       "load_error": "We couldn't load your saved products. Check your connection and try again.",
       "proceed_to_checkout": "Proceed to checkout",
       "checkout_unavailable": "Sold-out items cannot be added. Choose available items to continue.",
-      "checkout_partial": "Sold-out items will be skipped."    },
+      "checkout_partial": "Sold-out items will be skipped."
+    },
     "cart": {
       "view": "Prikaži košaricu ({{ count }})",
       "item_added": "Artikl je dodan u vašu košaricu",
@@ -214,7 +215,9 @@
       },
       "taxes_included": "Porezi su uključeni.",
       "duties_included": "Carina je uključena.",
-      "duties_and_taxes_included": "Carina i porezi su uključeni."
+      "duties_and_taxes_included": "Carina i porezi su uključeni.",
+      "go_to_cart": "Prikaži košaricu",
+      "adding": "Dodavanje..."
     },
     "modal": {
       "label": "Galerija medijskih zapisa"
