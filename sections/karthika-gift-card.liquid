@@ -1,0 +1,16 @@
+{%- comment -%} Shows on its own when the product is a gift card. {%- endcomment -%}
+{%- if product.gift_card? -%}{%- assign v = product.selected_or_first_available_variant -%}
+{% render 'karthika-bar', title: product.title %}<div class="gc0"><span class="k-bare">{% render 'karthika-logo' %}</span><b>{{ v.price | money_without_trailing_zeros }}</b>{% render 'karthika-ball', icon: 'gift' %}</div><div style="padding: 0px 16px;">
+{%- form 'product', product, id: 'karthika-buy', data-k-product: '' -%}<input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1"><input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on"><h2 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Amount</h2><div class="chs">{%- for x in product.variants -%}<label><input type="radio" name="k-1" value="{{ x.options.first | escape }}" data-k-option{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %}><span>{{ x.price | money_without_trailing_zeros }}</span></label>{%- endfor -%}</div><script type="application/json" data-k-variants>[{%- for x in product.variants -%}{%- unless forloop.first -%},{%- endunless -%}{"id":{{ x.id }},"options":{{ x.options | json }}}{%- endfor -%}]</script>
+<div class="fgr" style="margin: 20px 0px 24px;"><label class="fi">Their email<span class="bx0"><input type="email" name="properties[Recipient email]" required placeholder="name@email.com"></span></label><label class="fi">Their name<span class="bx0"><input type="text" name="properties[Recipient name]" maxlength="255" placeholder="Full name"></span></label><label class="fi ta">Message<span class="bx0"><textarea name="properties[Message]" maxlength="200" placeholder="Write a short message"></textarea></span></label><label class="fi">Send on<span class="bx0"><input type="date" name="properties[Send on]" min="{{ 'now' | date: '%Y-%m-%d' }}"></span></label><button class="kp w bt0" type="submit" data-k-buy{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to cart{% else %}Sold out{% endif %}<i>{% render 'karthika-icon', name: 'basket' %}</i></button></div>{%- endform -%}</div>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika gift card",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Karthika gift card"
+    }
+  ]
+}
+{% endschema %}

@@ -2,9 +2,14 @@
   "sections": {
     "main": {
       "type": "karthika-product"
+    },
+    "gift": {
+      "type": "karthika-gift-card",
+      "settings": {}
     }
   },
   "order": [
+    "gift",
     "main"
   ]
 }

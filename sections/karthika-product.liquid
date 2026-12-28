@@ -1,3 +1,4 @@
+{%- unless product.gift_card? -%}
 {%- liquid
   assign v = product.selected_or_first_available_variant
   assign cut = 0
@@ -19,12 +20,16 @@
 {%- endunless -%}
 <div class="buy"><div class="qt"><button type="button" aria-label="One less" data-k-step="-1"><span class="ic" aria-hidden="true">&#xe32a;</span></button><b>1</b><button type="button" aria-label="One more" data-k-step="1"><span class="ic" aria-hidden="true">&#xe3d4;</span></button></div><button class="kp w bt0" type="submit" data-k-buy data-price="{{ v.price }}">Add to cart, {{ v.price | money }}<i><span class="ic" aria-hidden="true">&#xe964;</span></i></button></div>
 {%- endform -%}
-{%- else -%}<div class="buy">{%- if section.settings.back_in_stock != blank -%}<a class="kp w bt0" href="{{ section.settings.back_in_stock }}?product={{ product.handle | url_encode }}">Tell me when it is back<i><span class="ic" aria-hidden="true">&#xe5e8;</span></i></a>{%- else -%}<span class="kp w bt0" aria-disabled="true" style="justify-content: center">Sold out</span>{%- endif -%}</div>{%- endif -%}
+{%- else -%}<div class="buy"><a class="kp w bt0" href="{{ section.settings.back_in_stock | default: pages.contact.url | default: '/pages/contact' }}?product={{ product.handle | url_encode }}"{% if section.settings.back_in_stock == blank %} data-k-sheet="k-alert"{% endif %}>Tell me when it is back<i>{% render 'karthika-icon', name: 'bell-ringing' %}</i></a></div>{%- endif -%}
 {%- capture size -%}{% render 'karthika-size', product: product, variant: v %}{%- endcapture -%}
 <dl class="spec"><dt>Availability</dt><dd style="color: {% if v.available %}var(--stock){% else %}#b92a18{% endif %}">{% if v.available %}In stock{% else %}Sold out{% endif %}</dd>{%- if size != blank -%}<dt>Pack size</dt><dd>{{ size }}</dd>{%- endif -%}{%- if v.sku != blank -%}<dt>Product code</dt><dd>{{ v.sku | escape }}</dd>{%- endif -%}</dl></section>
 {%- for block in section.blocks -%}{%- if block.type == '@app' -%}<div style="padding: 0 16px">{% render block %}</div>{%- endif -%}{%- endfor -%}
+{%- capture notices -%}{% render 'karthika-disclosures', product: product %}{%- endcapture -%}{%- if notices contains 'k-notice' -%}{{ notices }}{%- endif -%}
 {%- if product.description != blank -%}<section class="bk" style="margin: 12px 8px 0; border-radius: 32px"><h2>Description</h2><div style="color: var(--muted)">{{ product.description }}</div></section>{%- endif -%}
 <div data-k-related="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=6&section_id=karthika-related"></div>
+{%- unless v.available -%}<div class="k-sheet" id="k-alert" hidden><div class="dim" data-k-sheet-close></div><section class="sht" role="dialog" aria-label="Tell me when it is back"><div class="shh"><h2>Tell me when it is back</h2><button class="gb gl" type="button" aria-label="Close" data-k-sheet-close>{% render 'karthika-icon', name: 'x' %}</button></div><div class="ls" style="margin: 0px 0px 16px;"><div class="rw0"><span style="display: grid; place-items: center; width: 52px; height: 56px; border-radius: 16px; background: var(--well);">{% render 'karthika-pic', image: photo, width: '34px', height: '42px', px: 120, tag: 'span', seed: product.id, alt: '' %}</span><span class="tx">{{ product.title | escape }}<small>{% if size != blank %}{{ size }}, {% endif %}sold out</small></span><b>{{ v.price | money }}</b></div></div>{%- form 'contact', id: 'k-alert-form' -%}{%- if form.posted_successfully? -%}{%- assign alert_sent = true -%}{%- endif -%}<input type="hidden" name="contact[Subject]" value="Back in stock request"><input type="hidden" name="contact[Product]" value="{{ product.title | escape }}{% if v.sku != blank %} ({{ v.sku | escape }}){% endif %}"><input type="hidden" name="contact[Link]" value="{{ shop.url }}{{ product.url }}"><label class="fi">Email<span class="bx0"><input type="email" name="contact[email]" autocomplete="email" required placeholder="you@email.com" value="{{ customer.email | escape }}"></span></label><div style="height: 14px;"></div><button class="kp w bt0" type="submit">Tell me<i>{% render 'karthika-icon', name: 'bell-ringing' %}</i></button>{%- endform -%}<p class="cn s">We send one email when it is in stock.</p></section></div>{%- if alert_sent -%}<div class="tst toast" role="status"><i>{% render 'karthika-icon', name: 'check' %}</i>Saved. We will email you when it is back.</div>{%- endif -%}{%- endunless -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{%- endunless -%}
 {% schema %}
 {
   "name": "Karthika product",
