@@ -33,7 +33,7 @@
   data-default-location-id="kdm-default"
 >
 
-  {{- /* ── Backdrop ──────────────────────────────────────────── */ -}}
+  {%- comment -%} ── Backdrop ──────────────────────────────────────────── {%- endcomment -%}
   <button
     type="button"
     class="karthika-delivery-modal-backdrop"
@@ -42,10 +42,10 @@
     aria-label="{{ 'general.location.close' | t }}"
   ></button>
 
-  {{- /* ── Modal box ───────────────────────────────────────────── */ -}}
+  {%- comment -%} ── Modal box ───────────────────────────────────────────── {%- endcomment -%}
   <div class="karthika-delivery-modal-box" role="document">
 
-    {{- /* ── Shared header row ─────────────────────────────────── */ -}}
+    {%- comment -%} ── Shared header row ─────────────────────────────────── {%- endcomment -%}
     <div class="kdm-header">
       <button
         type="button"
@@ -74,12 +74,12 @@
       </button>
     </div>
 
-    {{- /* ═══════════════════════════════════════════════════════
+    {%- comment -%} ═══════════════════════════════════════════════════════
           PANEL 1 — SEARCH
-         ═══════════════════════════════════════════════════════ */ -}}
+         ═══════════════════════════════════════════════════════ {%- endcomment -%}
     <div class="kdm-panel kdm-panel--search" data-kdm-panel="search">
 
-      {{- /* Search input */ -}}
+      {%- comment -%} Search input {%- endcomment -%}
       <form
         class="kdm-search-shell"
         role="search"
@@ -124,7 +124,7 @@
         </button>
       </form>
 
-      {{- /* Search result list (populated by JS after Nominatim call) */ -}}
+      {%- comment -%} Search result list (populated by JS after Nominatim call) {%- endcomment -%}
       <ul
         id="KdmSearchResults"
         class="kdm-search-results"
@@ -133,10 +133,10 @@
         hidden
       ></ul>
 
-      {{- /* Search status / spinner */ -}}
+      {%- comment -%} Search status / spinner {%- endcomment -%}
       <p class="kdm-search-status" id="KdmSearchStatus" role="status" aria-live="polite" hidden></p>
 
-      {{- /* Use current location row */ -}}
+      {%- comment -%} Use current location row {%- endcomment -%}
       <button
         type="button"
         class="kdm-current-location-btn"
@@ -154,7 +154,7 @@
         </span>
       </button>
 
-      {{- /* Recent addresses — hidden until populated by JS */ -}}
+      {%- comment -%} Recent addresses — hidden until populated by JS {%- endcomment -%}
       <div class="kdm-recents" id="KdmRecents" hidden>
         <div class="kdm-recents-header">
           <span class="kdm-recents-title">Recent addresses</span>
@@ -163,17 +163,17 @@
         <ul class="kdm-recents-list" id="KdmRecentsList" role="list"></ul>
       </div>
 
-    </div>{{- /* /panel--search */ -}}
+    </div>{%- comment -%} /panel--search {%- endcomment -%}
 
-    {{- /* ═══════════════════════════════════════════════════════
+    {%- comment -%} ═══════════════════════════════════════════════════════
           PANEL 2 — MAP (Leaflet)
-         ═══════════════════════════════════════════════════════ */ -}}
+         ═══════════════════════════════════════════════════════ {%- endcomment -%}
     <div class="kdm-panel kdm-panel--map" data-kdm-panel="map" hidden>
 
       <p class="kdm-map-hint">Move the pin to your exact delivery spot</p>
 
       <div class="kdm-map-wrap" id="KdmMapWrap">
-        {{- /* Leaflet renders inside this div */ -}}
+        {%- comment -%} Leaflet renders inside this div {%- endcomment -%}
         <div id="KdmMap" class="kdm-map" aria-label="Interactive delivery location map" role="application"></div>
       </div>
 
@@ -193,14 +193,14 @@
         Add delivery address
       </button>
 
-    </div>{{- /* /panel--map */ -}}
+    </div>{%- comment -%} /panel--map {%- endcomment -%}
 
-    {{- /* ═══════════════════════════════════════════════════════
+    {%- comment -%} ═══════════════════════════════════════════════════════
           PANEL 3 — ADDRESS FORM
-         ═══════════════════════════════════════════════════════ */ -}}
+         ═══════════════════════════════════════════════════════ {%- endcomment -%}
     <div class="kdm-panel kdm-panel--form" data-kdm-panel="form" hidden>
 
-      {{- /* Resolved address pill */ -}}
+      {%- comment -%} Resolved address pill {%- endcomment -%}
       <div class="kdm-form-address-pill" id="KdmFormAddressPill" aria-live="polite" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true" class="kdm-form-address-pill__icon">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
@@ -210,7 +210,7 @@
 
       <form class="kdm-address-form" data-kdm-address-form novalidate>
 
-        {{- /* Two-column row: House/Unit + Postal */ -}}
+        {%- comment -%} Two-column row: House/Unit + Postal {%- endcomment -%}
         <div class="kdm-field-row">
           <div class="kdm-field">
             <label class="kdm-label" for="KdmFieldUnit">
@@ -293,7 +293,7 @@
           </div>
         </div>
 
-        {{- /* Address label chips */ -}}
+        {%- comment -%} Address label chips {%- endcomment -%}
         <div class="kdm-field kdm-field--label-chips">
           <span class="kdm-label" id="KdmLabelGroupLabel">Save as</span>
           <div class="kdm-label-group" role="group" aria-labelledby="KdmLabelGroupLabel">
@@ -354,7 +354,7 @@
 
       </form>
 
-    </div>{{- /* /panel--form */ -}}
+    </div>{%- comment -%} /panel--form {%- endcomment -%}
 
-  </div>{{- /* /.karthika-delivery-modal-box */ -}}
-</div>{{- /* /#KarthikaDeliveryModal */ -}}
+  </div>{%- comment -%} /.karthika-delivery-modal-box {%- endcomment -%}
+</div>{%- comment -%} /#KarthikaDeliveryModal {%- endcomment -%}

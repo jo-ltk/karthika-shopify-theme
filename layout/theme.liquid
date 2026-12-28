@@ -306,12 +306,12 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
-    {{- /* Leaflet CSS must load before our stylesheet so its map widget rules are available */ -}}
+    {%- comment -%} Leaflet CSS must load before our stylesheet so its map widget rules are available {%- endcomment -%}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
     {{ 'karthika-grocery.css' | asset_url | stylesheet_tag }}
 
-    {{- /* Leaflet JS — defer keeps parsing non-blocking; correct SRI hash ensures the script is not silently dropped */ -}}
+    {%- comment -%} Leaflet JS — defer keeps parsing non-blocking; correct SRI hash ensures the script is not silently dropped {%- endcomment -%}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 
     <script src="{{ 'karthika-grocery.js' | asset_url }}" defer="defer"></script>

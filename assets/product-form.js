@@ -46,8 +46,19 @@ if (!customElements.get('product-form')) {
         const quantity = parseInt(formData.get('quantity')) || 1;
         const linesUpdateDeferred = this.createCartLinesUpdateEvent(variantId, quantity);
 
-        fetch(`${routes.cart_add_url}`, config)
-          .then((response) => response.json())
+        // Use the explicit .js endpoint to guarantee a JSON response on all environments,
+        // including the Shopify CLI local dev server where /cart/add (without .js)
+        // may return an empty body instead of JSON.
+        const cartAddUrl = (routes.cart_add_url || '/cart/add').replace(/(\.js)?$/, '.js');
+        fetch(cartAddUrl, config)
+          .then((response) => {
+            const ct = response.headers.get('content-type') || '';
+            if (!ct.includes('javascript') && !ct.includes('json')) {
+              // Non-JSON response (e.g. redirect HTML) — treat as failure
+              throw new Error('Non-JSON response from /cart/add.js');
+            }
+            return response.json();
+          })
           .then((response) => {
             if (response.status || !window.CartItemOrder) return response;
             return window.CartItemOrder.promoteFromAddResponse(response, {
@@ -113,8 +124,17 @@ if (!customElements.get('product-form')) {
             }
           })
           .catch((e) => {
-            console.error(e);
-            this.dispatchCartErrorEvent(e.message || 'Network error', 'SERVICE_UNAVAILABLE');
+            console.error('[product-form] cart add failed:', e);
+            const errMsg = e.message || 'Could not add to cart. Please try again.';
+            // Publish cartError so karthika-atc-cta resets its state and shows the error.
+            publish(PUB_SUB_EVENTS.cartError, {
+              source: 'product-form',
+              productVariantId: formData.get('id'),
+              errors: errMsg,
+              message: errMsg,
+            });
+            this.handleErrorMessage(errMsg);
+            this.dispatchCartErrorEvent(errMsg, 'SERVICE_UNAVAILABLE');
             linesUpdateDeferred?.reject(e);
           })
           .finally(() => {

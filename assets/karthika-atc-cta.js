@@ -201,25 +201,16 @@ if (!customElements.get('karthika-atc-cta')) {
           productForm?.parentElement;
 
         const qtyInput = sectionWrapper?.querySelector('input.quantity__input, quantity-input input');
-        console.log('[karthika-atc-cta] _watchQuantityInput →',
-          'productForm:', productForm,
-          'sectionWrapper:', sectionWrapper,
-          'qtyInput found:', qtyInput,
-          'qtyInput id:', qtyInput?.id,
-          'qtyInput name:', qtyInput?.name
-        );
         if (!qtyInput) return;
 
         this._qtyInput = qtyInput;
 
         let debounceTimer = null;
         qtyInput.addEventListener('change', () => {
-          console.log('[karthika-atc-cta] qty change event fired → state:', this._state, 'value:', qtyInput.value);
           if (this._state !== 'in-cart') return;
           clearTimeout(debounceTimer);
           debounceTimer = setTimeout(() => {
             const qty = parseInt(qtyInput.value, 10) || 1;
-            console.log('[karthika-atc-cta] debounce fired → calling _updateCartLineQuantity with qty:', qty);
             this._updateCartLineQuantity(qty);
           }, 300);
         });
@@ -231,7 +222,6 @@ if (!customElements.get('karthika-atc-cta')) {
 
       _updateCartLineQuantity(newQty) {
         const variantId = this._variantId;
-        console.log('[karthika-atc-cta] _updateCartLineQuantity → variantId:', variantId, 'newQty:', newQty);
         if (!variantId) {
           console.warn('[karthika-atc-cta] _updateCartLineQuantity aborted — no variantId');
           return;
@@ -247,32 +237,22 @@ if (!customElements.get('karthika-atc-cta')) {
         // variant. Shopify's /cart/change.js expects `line` (1-based index) or
         // `id` set to the full line item key string — NOT the bare variant ID
         // integer, which causes a 422 response.
-        console.log('[karthika-atc-cta] fetching /cart.js to find line index...');
         fetch('/cart.js', { headers: { 'Content-Type': 'application/json' }, signal })
           .then((r) => r.json())
           .then((cart) => {
-            console.log('[karthika-atc-cta] /cart.js response →', cart);
-            if (signal.aborted) { console.log('[karthika-atc-cta] aborted after /cart.js'); return; }
-            if (variantId !== this._variantId) { console.log('[karthika-atc-cta] variant changed mid-fetch, bailing'); return; }
-
-            console.log('[karthika-atc-cta] cart items:', cart.items?.map(i => ({ key: i.key, variant_id: i.variant_id, quantity: i.quantity })));
+            if (signal.aborted || variantId !== this._variantId) return;
 
             const lineIndex =
               cart.items?.findIndex(
                 (item) => String(item.variant_id) === String(variantId)
               ) ?? -1;
 
-            console.log('[karthika-atc-cta] lineIndex (0-based):', lineIndex, '→ will send line:', lineIndex + 1);
-
             if (lineIndex === -1) {
-              // Item is no longer in the cart — reset button state
-              console.warn('[karthika-atc-cta] variant not found in cart — resetting to add state');
               this._setState('add');
               return;
             }
 
             const payload = { line: lineIndex + 1, quantity: newQty };
-            console.log('[karthika-atc-cta] POST /cart/change.js payload:', payload);
 
             return fetch(window.routes?.cart_change_url || '/cart/change.js', {
               method: 'POST',
@@ -281,12 +261,8 @@ if (!customElements.get('karthika-atc-cta')) {
               body: JSON.stringify(payload),
             })
               .then((r) => {
-                console.log('[karthika-atc-cta] /cart/change.js HTTP status:', r.status, 'Content-Type:', r.headers.get('content-type'));
                 const ct = r.headers.get('content-type') || '';
                 if (!ct.includes('application/json')) {
-                  // Dev server or redirect returned HTML — fall back to reading
-                  // the real cart state from /cart.js to confirm the update.
-                  console.warn('[karthika-atc-cta] /cart/change.js returned non-JSON (content-type:', ct, ') — falling back to /cart.js to verify');
                   return fetch('/cart.js', { headers: { 'Accept': 'application/json' }, signal })
                     .then((r2) => r2.json())
                     .then((fallbackCart) => ({ __fallback: true, cart: fallbackCart }));
@@ -298,7 +274,6 @@ if (!customElements.get('karthika-atc-cta')) {
                 if (signal.aborted || variantId !== this._variantId) return;
 
                 const { __fallback, cart: updatedCart } = result;
-                console.log('[karthika-atc-cta] /cart/change.js final cart (fallback=' + __fallback + '):', updatedCart);
 
                 if (!__fallback && updatedCart.status) {
                   console.error('[karthika-atc-cta] Shopify returned error status:', updatedCart.status, updatedCart);
@@ -314,10 +289,8 @@ if (!customElements.get('karthika-atc-cta')) {
                   (item) => String(item.variant_id) === String(variantId)
                 );
 
-                console.log('[karthika-atc-cta] stillInCart:', stillInCart);
                 this._setState(stillInCart ? 'in-cart' : 'add');
 
-                // Sync the quantity display to what the cart now holds
                 if (stillInCart && updatedItem) {
                   this._syncQuantityDisplay(updatedItem.quantity);
                 }
@@ -347,7 +320,6 @@ if (!customElements.get('karthika-atc-cta')) {
         const variantId = this._variantId;
         if (!variantId) return;
 
-        console.log('[karthika-atc-cta] _checkCartState → variantId:', variantId);
         fetch('/cart.js', { headers: { 'Content-Type': 'application/json' } })
           .then((r) => r.json())
           .then((cart) => {
@@ -359,12 +331,8 @@ if (!customElements.get('karthika-atc-cta')) {
             const inCart = !!cartItem;
             const cartQty = cartItem?.quantity ?? 0;
 
-            console.log('[karthika-atc-cta] _checkCartState result → inCart:', inCart, 'cartQty:', cartQty, 'items:', cart?.items?.map(i => ({ variant_id: i.variant_id, quantity: i.quantity })));
             this._setState(inCart ? 'in-cart' : 'add');
 
-            // Always sync quantity display — covers bfcache restores (qty changed
-            // elsewhere) and returning after a cart deletion (cartQty = 0 resets
-            // the input back to the variant minimum).
             this._syncQuantityDisplay(cartQty);
           })
           .catch(() => {
@@ -385,7 +353,6 @@ if (!customElements.get('karthika-atc-cta')) {
           const minQty = parseInt(qtyInput.dataset.min || qtyInput.min || '1', 10);
           const targetValue = cartQty > 0 ? cartQty : minQty;
           if (parseInt(qtyInput.value, 10) !== targetValue) {
-            console.log('[karthika-atc-cta] _syncQuantityDisplay → updating input from', qtyInput.value, 'to', targetValue, '(cartQty:', cartQty, ')');
             qtyInput.value = targetValue;
           }
           // Keep data-cart-quantity in sync so volume pricing / other scripts see the right value
@@ -405,7 +372,6 @@ if (!customElements.get('karthika-atc-cta')) {
             const qtySpan = labelWrapper.querySelector('.quantity-cart');
             if (qtySpan) {
               qtySpan.textContent = cartQty;
-              console.log('[karthika-atc-cta] _syncQuantityDisplay → updated .quantity-cart span to', cartQty);
             }
           }
         }
