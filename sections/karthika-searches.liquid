@@ -1,0 +1,25 @@
+<section class="st1"><div class="ch"><h2>{{ section.settings.heading | escape }}</h2></div><div class="tags">{%- assign words = section.settings.words | split: ',' -%}{%- for word in words -%}<a class="tg" href="{{ routes.search_url }}?type=product&q={{ word | strip | url_encode }}" style="--a: #f0f6ec; --b: #ffffff"><span class="ic" aria-hidden="true">&#xe30c;</span>{{ word | strip | escape }}</a>{%- endfor -%}</div></section>
+{% schema %}
+{
+  "name": "Karthika popular searches",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "Popular searches"
+    },
+    {
+      "type": "text",
+      "id": "words",
+      "label": "Words, separated by commas",
+      "default": "Rice, Spices, Snacks, Vegetables, Dairy, Kerala Products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika popular searches"
+    }
+  ]
+}
+{% endschema %}

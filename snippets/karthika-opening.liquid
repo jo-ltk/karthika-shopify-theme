@@ -1,0 +1,13 @@
+{%- doc -%}
+  The opening of the Home page: groceries fly into the ball, the ball becomes the search button.
+  Plays once per visit, a tap skips it, never plays with Reduce Motion on or with JavaScript off.
+{%- enddoc -%}
+{%- assign tones = '#C4161C,#F0B83C,#DDEBC8,#5B1A6B,#EDEFE6,#D8382B,#1E7A4C' | split: ',' -%}
+<div class="lch" hidden><div class="cur"></div><div class="pks" aria-hidden="true">
+{%- for tone in tones -%}
+<span class="pf p{{ forloop.index0 }}"><span class="slot pk{% if forloop.index == 5 %} bot{% endif %}" style="--c: color-mix(in oklab, {{ tone }} 74%, #fffaf0); width: 46px; height: 56px"></span></span>
+{%- endfor -%}
+</div><div class="lcb"><div class="ball"><span class="in"><i></i><i></i><i></i></span><span class="i1"><span class="ic" aria-hidden="true">&#xe964;</span></span><span class="i2"><span class="ic" aria-hidden="true">&#xe30c;</span></span></div></div><div class="lcl">{% render 'karthika-logo' %}<p><span>Good food.</span> <b>Good mood.</b></p></div></div>
+<script>
+(function(){var a=document.currentScript.parentNode,l=a.querySelector('.lch');try{if(!window.Shopify||!Shopify.designMode)if(!sessionStorage.getItem('karthika-open')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('karthika-open','1');l.style.setProperty('--dy',Math.round(innerHeight*.6-75)+'px');l.hidden=false;a.classList.add('lc-a')}}catch(e){}})();
+</script>

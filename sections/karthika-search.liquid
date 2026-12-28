@@ -1,0 +1,41 @@
+<div class="sb2"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a><form class="bx1" action="{{ routes.search_url }}" method="get" role="search"><input type="hidden" name="type" value="product"><input type="search" name="q" aria-label="Search" placeholder="Search products" value="{{ search.terms | escape }}" autocomplete="off"{% unless search.performed %} data-k-focus{% endunless %}><button class="xx" type="button" aria-label="Clear" data-k-clear{% if search.terms == blank %} hidden{% endif %}><span class="ic" aria-hidden="true">&#xe4f6;</span></button><button class="sbn" type="submit" aria-label="Search"><span class="ic" aria-hidden="true">&#xe30c;</span></button></form></div>
+<div data-k-typed></div>
+<div data-k-idle>
+{%- if search.performed and search.results_count > 0 -%}
+<div class="pt"><h1 style="font-size: 23px">Showing results for “{{ search.terms | escape }}”</h1></div>
+{%- paginate search.results by 24 -%}
+<div class="fps"><button class="fp" type="button" data-k-sheet>Sort By<span class="ic" aria-hidden="true">&#xe136;</span></button>{%- for f in search.filters -%}<button class="fp{% if f.active_values.size > 0 %} on{% endif %}" type="button" data-k-sheet>{{ f.label | escape }}<span class="ic" aria-hidden="true">&#xe136;</span></button>{%- endfor -%}</div>
+<p class="cnt0">{{ search.results_count }} shown</p><div class="gr" data-k-grid>{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'karthika-card', product: item %}{%- endif -%}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}
+{%- endpaginate -%}
+{%- elsif search.performed -%}
+<section class="crd in" style="margin-top: 70px">{% render 'karthika-ball', icon: 'magnifying-glass', class: 'top0' %}<h2>No results for<b style="display: block">{{ search.terms | escape }}</b></h2><p>Check the spelling, or try a shorter word.</p><div style="height: 20px"></div><a class="kp w bt0" href="{{ routes.collections_url }}">Browse categories<i><span class="ic" aria-hidden="true">&#xe464;</span></i></a></section>
+<div class="ch" style="padding-top: 28px"><h2>Popular searches</h2></div><div class="tags">{%- assign words = section.settings.words | split: ',' -%}{%- for word in words -%}<a class="tg" href="{{ routes.search_url }}?type=product&q={{ word | strip | url_encode }}"><span class="ic" aria-hidden="true">&#xe30c;</span>{{ word | strip | escape }}</a>{%- endfor -%}</div>
+{%- else -%}
+<div class="ch"><h2>Popular searches</h2></div><div class="tags">{%- assign words = section.settings.words | split: ',' -%}{%- for word in words -%}<a class="tg" href="{{ routes.search_url }}?type=product&q={{ word | strip | url_encode }}"><span class="ic" aria-hidden="true">&#xe30c;</span>{{ word | strip | escape }}</a>{%- endfor -%}</div>
+{%- if section.settings.collection != blank -%}<div class="ch" style="padding-top: 28px"><h2>You might need</h2></div><div class="gr">{%- for product in section.settings.collection.products limit: 6 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- endif -%}
+{%- endif -%}
+<div style="height: 24px"></div></div>
+{%- if search.performed -%}<div class="k-sheet" hidden><div class="dim" data-k-sheet-close></div><form class="sht" role="dialog" aria-label="Filter and sort" action="{{ routes.search_url }}?type=product&q={{ search.terms | url_encode }}" method="get"><input type="hidden" name="type" value="product"><input type="hidden" name="q" value="{{ search.terms | escape }}"><div class="shh"><h2>Filter and sort</h2><button class="gb gl" type="button" aria-label="Close" data-k-sheet-close><span class="ic" aria-hidden="true">&#xe4f6;</span></button></div>
+<h3>Sort By</h3><div class="chs">{%- for o in search.sort_options -%}<label><input type="radio" name="sort_by" value="{{ o.value }}"{% if o.value == search.sort_by %} checked{% endif %}><span>{{ o.name | escape }}</span></label>{%- endfor -%}</div>
+{%- for f in search.filters -%}<h3>{{ f.label | escape }}</h3>
+{%- if f.type == 'price_range' -%}<div class="fgr" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><label class="fi">From<span class="bx0"><input type="number" inputmode="decimal" min="0" step="0.5" name="{{ f.min_value.param_name }}" value="{% if f.min_value.value %}{{ f.min_value.value | divided_by: 100.0 }}{% endif %}" placeholder="0"></span></label><label class="fi">To<span class="bx0"><input type="number" inputmode="decimal" min="0" step="0.5" name="{{ f.max_value.param_name }}" value="{% if f.max_value.value %}{{ f.max_value.value | divided_by: 100.0 }}{% endif %}" placeholder="{{ f.range_max | divided_by: 100 }}"></span></label></div>
+{%- else -%}<div class="chs">{%- for x in f.values -%}{%- if x.count > 0 or x.active -%}<label><input type="checkbox" name="{{ x.param_name }}" value="{{ x.value | escape }}"{% if x.active %} checked{% endif %}><span>{{ x.label | escape }}</span></label>{%- endif -%}{%- endfor -%}</div>{%- endif -%}{%- endfor -%}
+<div class="ac2"><a class="b1 w0" href="{{ routes.search_url }}?type=product&q={{ search.terms | url_encode }}">Clear</a><button class="b1" type="submit">Apply</button></div></form></div>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika search page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "words",
+      "label": "Popular searches, separated by commas",
+      "default": "Rice, Spices, Snacks, Vegetables, Dairy, Kerala Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "You might need"
+    }
+  ]
+}
+{% endschema %}

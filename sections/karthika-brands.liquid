@@ -1,0 +1,86 @@
+<section class="st1"><div class="ch"><div><h2>{{ section.settings.heading | escape }}</h2></div><a class="sa" href="{{ section.settings.link | default: routes.collections_url }}" aria-label="See all brands">See all<span class="ic" aria-hidden="true">&#xe06c;</span></a></div><div class="rl">
+{%- for block in section.blocks -%}<a class="br" href="{{ block.settings.link | default: block.settings.collection.url | default: '#' }}" style="--a: #f0f6ec; --b: #ffffff" {{ block.shopify_attributes }}><div class="slot" data-picture-slot="contain" style="width: var(--brw, 72px); aspect-ratio: 1 / 1">{%- if block.settings.logo -%}{{ block.settings.logo | image_url: width: 220 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}Logo{%- endif -%}</div>{{ block.settings.title | escape }}</a>{%- endfor -%}
+</div></section>
+{% schema %}
+{
+  "name": "Karthika brands",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "Shop by brand"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "See all link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Other link"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika brands",
+      "blocks": [
+        {
+          "type": "brand",
+          "settings": {
+            "title": "Kerala Delights"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "title": "Premier"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "title": "Swadeshi"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "title": "Taste For Life"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "title": "Mamaearth"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

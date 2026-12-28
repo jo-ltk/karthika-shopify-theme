@@ -1,0 +1,22 @@
+{%- doc -%}
+  Pack size text of a product, for example "500 g". This is the ONLY place that decides it.
+  This store keeps the size in the weight of the variant. Order: metafield custom.pack_size, variant name, weight.
+  @param {product} product
+  @param {variant} [variant]
+{%- enddoc -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign size = product.metafields.custom.pack_size.value
+  if size == blank and v.title != 'Default Title'
+    assign size = v.title
+  endif
+  if size == blank and v.weight > 0
+    if v.weight >= 1000
+      assign kilo = v.weight | divided_by: 1000.0 | round: 2 | append: '' | replace: '.0', ''
+      assign size = kilo | append: ' kg'
+    else
+      assign size = v.weight | append: ' g'
+    endif
+  endif
+  echo size | escape
+-%}

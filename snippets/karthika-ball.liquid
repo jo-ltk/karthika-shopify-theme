@@ -1,0 +1,6 @@
+{%- doc -%}
+  The 3D ball of the design.
+  @param {string} [icon]
+  @param {string} [class]
+{%- enddoc -%}
+<div class="ball{% if class %} {{ class }}{% endif %}" aria-hidden="true"><span class="in"><i></i><i></i><i></i></span>{% if icon %}{% render 'karthika-icon', name: icon %}{% endif %}</div>

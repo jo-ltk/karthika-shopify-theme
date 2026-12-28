@@ -1,0 +1,801 @@
+{%- comment -%} Shop by category. Each block is one category: photo from the collection, or the icon if there is no photo. {%- endcomment -%}
+{%- assign tints = '#dff0d5,#ffedbf,#d3ecd9,#ffe3d8,#ebe5f6' | split: ',' -%}
+<div class="zone"><section id="categories"><div class="ch"><div><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div><a class="sa" href="{{ routes.collections_url }}" aria-label="See all categories">See all<span class="ic" aria-hidden="true">&#xe06c;</span></a></div><div class="cg">
+{%- for block in section.blocks -%}
+{%- assign tint = forloop.index0 | modulo: 5 -%}
+{%- assign group = block.settings.collection -%}
+<a class="ct" href="{{ block.settings.link | default: group.url | default: routes.collections_url }}" style="--a: {{ tints[tint] }}" {{ block.shopify_attributes }}><span class="bx gl"><span class="slot" data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1">
+{%- assign photo = block.settings.photo | default: group.featured_image -%}
+{%- if photo and block.settings.use_icon == false -%}{{ photo | image_url: width: 180 | image_tag: loading: 'eager', alt: '' }}{%- else -%}{% render 'karthika-icon', name: block.settings.icon, bare: true %}{%- endif -%}
+</span></span>{{ block.settings.title | default: group.title | escape }}</a>
+{%- endfor -%}
+</div></section></div>
+{% schema %}
+{
+  "name": "Karthika categories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "Shop by category"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text",
+      "default": "Everything you need, all in one place"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Other link"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "basket",
+          "options": [
+            {
+              "value": "arrow-right",
+              "label": "arrow-right"
+            },
+            {
+              "value": "arrow-up-left",
+              "label": "arrow-up-left"
+            },
+            {
+              "value": "arrows-clockwise",
+              "label": "arrows-clockwise"
+            },
+            {
+              "value": "arrows-down-up",
+              "label": "arrows-down-up"
+            },
+            {
+              "value": "article",
+              "label": "article"
+            },
+            {
+              "value": "baby",
+              "label": "baby"
+            },
+            {
+              "value": "baby-carriage",
+              "label": "baby-carriage"
+            },
+            {
+              "value": "bandaids",
+              "label": "bandaids"
+            },
+            {
+              "value": "basket",
+              "label": "basket"
+            },
+            {
+              "value": "bathtub",
+              "label": "bathtub"
+            },
+            {
+              "value": "beer-bottle",
+              "label": "beer-bottle"
+            },
+            {
+              "value": "beer-stein",
+              "label": "beer-stein"
+            },
+            {
+              "value": "bell",
+              "label": "bell"
+            },
+            {
+              "value": "bell-ringing",
+              "label": "bell-ringing"
+            },
+            {
+              "value": "bookmark-simple",
+              "label": "bookmark-simple"
+            },
+            {
+              "value": "bowl-food",
+              "label": "bowl-food"
+            },
+            {
+              "value": "bowl-steam",
+              "label": "bowl-steam"
+            },
+            {
+              "value": "bread",
+              "label": "bread"
+            },
+            {
+              "value": "broom",
+              "label": "broom"
+            },
+            {
+              "value": "bug",
+              "label": "bug"
+            },
+            {
+              "value": "building",
+              "label": "building"
+            },
+            {
+              "value": "cake",
+              "label": "cake"
+            },
+            {
+              "value": "calendar-blank",
+              "label": "calendar-blank"
+            },
+            {
+              "value": "calendar-check",
+              "label": "calendar-check"
+            },
+            {
+              "value": "camera",
+              "label": "camera"
+            },
+            {
+              "value": "cards",
+              "label": "cards"
+            },
+            {
+              "value": "caret-down",
+              "label": "caret-down"
+            },
+            {
+              "value": "caret-left",
+              "label": "caret-left"
+            },
+            {
+              "value": "caret-right",
+              "label": "caret-right"
+            },
+            {
+              "value": "caret-up",
+              "label": "caret-up"
+            },
+            {
+              "value": "carrot",
+              "label": "carrot"
+            },
+            {
+              "value": "cash-register",
+              "label": "cash-register"
+            },
+            {
+              "value": "chat-circle",
+              "label": "chat-circle"
+            },
+            {
+              "value": "check",
+              "label": "check"
+            },
+            {
+              "value": "check-circle",
+              "label": "check-circle"
+            },
+            {
+              "value": "cheese",
+              "label": "cheese"
+            },
+            {
+              "value": "chef-hat",
+              "label": "chef-hat"
+            },
+            {
+              "value": "cherries",
+              "label": "cherries"
+            },
+            {
+              "value": "circles-four",
+              "label": "circles-four"
+            },
+            {
+              "value": "clipboard-text",
+              "label": "clipboard-text"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "clock-counter-clockwise",
+              "label": "clock-counter-clockwise"
+            },
+            {
+              "value": "coffee",
+              "label": "coffee"
+            },
+            {
+              "value": "coffee-bean",
+              "label": "coffee-bean"
+            },
+            {
+              "value": "coin",
+              "label": "coin"
+            },
+            {
+              "value": "coins",
+              "label": "coins"
+            },
+            {
+              "value": "confetti",
+              "label": "confetti"
+            },
+            {
+              "value": "cookie",
+              "label": "cookie"
+            },
+            {
+              "value": "cooking-pot",
+              "label": "cooking-pot"
+            },
+            {
+              "value": "cow",
+              "label": "cow"
+            },
+            {
+              "value": "credit-card",
+              "label": "credit-card"
+            },
+            {
+              "value": "crosshair-simple",
+              "label": "crosshair-simple"
+            },
+            {
+              "value": "cube",
+              "label": "cube"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "egg",
+              "label": "egg"
+            },
+            {
+              "value": "envelope-simple",
+              "label": "envelope-simple"
+            },
+            {
+              "value": "eye",
+              "label": "eye"
+            },
+            {
+              "value": "facebook-logo",
+              "label": "facebook-logo"
+            },
+            {
+              "value": "factory",
+              "label": "factory"
+            },
+            {
+              "value": "fire",
+              "label": "fire"
+            },
+            {
+              "value": "first-aid",
+              "label": "first-aid"
+            },
+            {
+              "value": "fish",
+              "label": "fish"
+            },
+            {
+              "value": "flame",
+              "label": "flame"
+            },
+            {
+              "value": "flask",
+              "label": "flask"
+            },
+            {
+              "value": "flower",
+              "label": "flower"
+            },
+            {
+              "value": "flower-lotus",
+              "label": "flower-lotus"
+            },
+            {
+              "value": "fork-knife",
+              "label": "fork-knife"
+            },
+            {
+              "value": "gift",
+              "label": "gift"
+            },
+            {
+              "value": "grains",
+              "label": "grains"
+            },
+            {
+              "value": "hammer",
+              "label": "hammer"
+            },
+            {
+              "value": "hand-heart",
+              "label": "hand-heart"
+            },
+            {
+              "value": "hand-palm",
+              "label": "hand-palm"
+            },
+            {
+              "value": "hand-soap",
+              "label": "hand-soap"
+            },
+            {
+              "value": "handbag",
+              "label": "handbag"
+            },
+            {
+              "value": "hands-praying",
+              "label": "hands-praying"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "house",
+              "label": "house"
+            },
+            {
+              "value": "house-line",
+              "label": "house-line"
+            },
+            {
+              "value": "ice-cream",
+              "label": "ice-cream"
+            },
+            {
+              "value": "identification-card",
+              "label": "identification-card"
+            },
+            {
+              "value": "instagram-logo",
+              "label": "instagram-logo"
+            },
+            {
+              "value": "jar",
+              "label": "jar"
+            },
+            {
+              "value": "jar-label",
+              "label": "jar-label"
+            },
+            {
+              "value": "knife",
+              "label": "knife"
+            },
+            {
+              "value": "leaf",
+              "label": "leaf"
+            },
+            {
+              "value": "lightbulb",
+              "label": "lightbulb"
+            },
+            {
+              "value": "lightning",
+              "label": "lightning"
+            },
+            {
+              "value": "list-checks",
+              "label": "list-checks"
+            },
+            {
+              "value": "lock",
+              "label": "lock"
+            },
+            {
+              "value": "lock-key",
+              "label": "lock-key"
+            },
+            {
+              "value": "magnifying-glass",
+              "label": "magnifying-glass"
+            },
+            {
+              "value": "map-pin",
+              "label": "map-pin"
+            },
+            {
+              "value": "map-trifold",
+              "label": "map-trifold"
+            },
+            {
+              "value": "minus",
+              "label": "minus"
+            },
+            {
+              "value": "navigation-arrow",
+              "label": "navigation-arrow"
+            },
+            {
+              "value": "newspaper",
+              "label": "newspaper"
+            },
+            {
+              "value": "nut",
+              "label": "nut"
+            },
+            {
+              "value": "onigiri",
+              "label": "onigiri"
+            },
+            {
+              "value": "orange",
+              "label": "orange"
+            },
+            {
+              "value": "orange-slice",
+              "label": "orange-slice"
+            },
+            {
+              "value": "oven",
+              "label": "oven"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "paper-plane-tilt",
+              "label": "paper-plane-tilt"
+            },
+            {
+              "value": "pencil-simple",
+              "label": "pencil-simple"
+            },
+            {
+              "value": "pepper",
+              "label": "pepper"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "pill",
+              "label": "pill"
+            },
+            {
+              "value": "pint-glass",
+              "label": "pint-glass"
+            },
+            {
+              "value": "plant",
+              "label": "plant"
+            },
+            {
+              "value": "plug",
+              "label": "plug"
+            },
+            {
+              "value": "plugs-connected",
+              "label": "plugs-connected"
+            },
+            {
+              "value": "plus",
+              "label": "plus"
+            },
+            {
+              "value": "popcorn",
+              "label": "popcorn"
+            },
+            {
+              "value": "printer",
+              "label": "printer"
+            },
+            {
+              "value": "question",
+              "label": "question"
+            },
+            {
+              "value": "receipt",
+              "label": "receipt"
+            },
+            {
+              "value": "repeat",
+              "label": "repeat"
+            },
+            {
+              "value": "scissors",
+              "label": "scissors"
+            },
+            {
+              "value": "scooter",
+              "label": "scooter"
+            },
+            {
+              "value": "share-network",
+              "label": "share-network"
+            },
+            {
+              "value": "shield-check",
+              "label": "shield-check"
+            },
+            {
+              "value": "shopping-bag",
+              "label": "shopping-bag"
+            },
+            {
+              "value": "shower",
+              "label": "shower"
+            },
+            {
+              "value": "sign-out",
+              "label": "sign-out"
+            },
+            {
+              "value": "sliders-horizontal",
+              "label": "sliders-horizontal"
+            },
+            {
+              "value": "smiley",
+              "label": "smiley"
+            },
+            {
+              "value": "snowflake",
+              "label": "snowflake"
+            },
+            {
+              "value": "sparkle",
+              "label": "sparkle"
+            },
+            {
+              "value": "spiral",
+              "label": "spiral"
+            },
+            {
+              "value": "spray-bottle",
+              "label": "spray-bottle"
+            },
+            {
+              "value": "squares-four",
+              "label": "squares-four"
+            },
+            {
+              "value": "storefront",
+              "label": "storefront"
+            },
+            {
+              "value": "suitcase",
+              "label": "suitcase"
+            },
+            {
+              "value": "sun",
+              "label": "sun"
+            },
+            {
+              "value": "tag",
+              "label": "tag"
+            },
+            {
+              "value": "tea-bag",
+              "label": "tea-bag"
+            },
+            {
+              "value": "thermometer-hot",
+              "label": "thermometer-hot"
+            },
+            {
+              "value": "toilet-paper",
+              "label": "toilet-paper"
+            },
+            {
+              "value": "tooth",
+              "label": "tooth"
+            },
+            {
+              "value": "translate",
+              "label": "translate"
+            },
+            {
+              "value": "trash",
+              "label": "trash"
+            },
+            {
+              "value": "tree-palm",
+              "label": "tree-palm"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "umbrella",
+              "label": "umbrella"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "user-circle",
+              "label": "user-circle"
+            },
+            {
+              "value": "warning-circle",
+              "label": "warning-circle"
+            },
+            {
+              "value": "washing-machine",
+              "label": "washing-machine"
+            },
+            {
+              "value": "wine",
+              "label": "wine"
+            },
+            {
+              "value": "wrench",
+              "label": "wrench"
+            },
+            {
+              "value": "x",
+              "label": "x"
+            },
+            {
+              "value": "youtube-logo",
+              "label": "youtube-logo"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "use_icon",
+          "label": "Show the icon instead of the photo",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Karthika categories",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Home",
+            "icon": "house"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Baby & Child",
+            "icon": "baby"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Baking",
+            "icon": "cake"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Beverages",
+            "icon": "coffee"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Personal Care",
+            "icon": "hand-soap"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Confectioneries",
+            "icon": "cookie"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Dairy",
+            "icon": "cheese"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Frozen",
+            "icon": "snowflake"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Fruit & Vegetables",
+            "icon": "carrot"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Rice",
+            "icon": "bowl-food"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Groceries",
+            "icon": "shopping-bag"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "House Hold",
+            "icon": "broom"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Kitchen",
+            "icon": "cooking-pot"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Pharmacy",
+            "icon": "first-aid"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Pooja Items",
+            "icon": "flower-lotus"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Manufacturer",
+            "icon": "factory"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

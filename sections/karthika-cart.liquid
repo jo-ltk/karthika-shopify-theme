@@ -1,0 +1,63 @@
+{%- liquid
+  assign before = 0
+  for item in cart.items
+    assign was = item.original_price
+    if item.variant.compare_at_price > was
+      assign was = item.variant.compare_at_price
+    endif
+    assign was = was | times: item.quantity
+    assign before = before | plus: was
+  endfor
+  assign off = before | minus: cart.total_price
+-%}
+<div class="k-bare" data-k-live="{{ section.id }}">
+<div class="tb2"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>Cart</h1><span class="sp0"></span></div>
+{%- if cart.item_count == 0 -%}
+<section class="crd in" style="margin-top: 74px">{% render 'karthika-ball', icon: 'basket', class: 'top0' %}<h2>Your cart <b style="display: inline">is empty</b></h2><p>Add groceries and they will show here.</p><div style="height: 20px"></div><a class="kp w bt0" href="{{ routes.collections_url }}">Start shopping<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a>{%- unless customer -%}<p class="cn">Have an account? <a class="lk" href="{{ routes.account_login_url }}">Log in</a></p>{%- endunless -%}</section>
+{%- else -%}
+<div class="ls" style="margin-top: 6px" data-k-lines data-k-part="lines">
+{%- for item in cart.items -%}{%- liquid
+  assign was = item.original_line_price
+  if item.variant.compare_at_price > item.original_price
+    assign was = item.variant.compare_at_price | times: item.quantity
+  endif
+-%}
+<div class="ci0" data-line="{{ item.key }}"><a class="ph0" href="{{ item.url }}">{% render 'karthika-pic', image: item.image, width: '52px', height: '62px', px: 160, tag: 'span', seed: item.product_id, alt: '' %}</a><p class="cnm">{{ item.product.title | escape }}<small>{%- capture size -%}{% render 'karthika-size', product: item.product, variant: item.variant %}{%- endcapture -%}{%- if size != blank -%}{{ size | strip }}, {% endif -%}{{ item.final_price | money }} each{%- if item.selling_plan_allocation -%}<br>{{ item.selling_plan_allocation.selling_plan.name | escape }}{%- endif -%}</small></p><button class="rm" type="button" aria-label="Remove {{ item.product.title | escape }}"><span class="ic" aria-hidden="true">&#xe4a6;</span></button><span class="sq"><button type="button" aria-label="One less" data-k-less><span class="ic" aria-hidden="true">&#xe32a;</span></button><b>{{ item.quantity }}</b><button type="button" aria-label="One more" data-k-more><span class="ic" aria-hidden="true">&#xe3d4;</span></button></span><span class="lt">{%- if was > item.final_line_price -%}<s>{{ was | money }}</s>{%- endif -%}{{ item.final_line_price | money }}</span></div>
+{%- endfor -%}
+</div>
+<p class="cn" style="margin: 4px 0 20px"><a class="lk" href="{{ routes.collections_url }}">Continue shopping</a></p>
+{%- if section.settings.collection != blank -%}<section class="st1 gow"><div class="ch"><div><h2>Goes well with your items</h2></div></div><div class="rl sm">{%- for product in section.settings.collection.products limit: 8 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div></section>{%- endif -%}
+{%- if section.settings.gift -%}{%- assign a = cart.attributes -%}
+<section class="bk"><h2>Delivery and gift</h2><div class="op"><label><input type="radio" name="who" value="For me" data-k-attr="Send as"{% if a['Send as'] != 'Gift' %} checked{% endif %}><span><span class="ic" aria-hidden="true">&#xe2c4;</span>Deliver to me</span></label><label><input class="gf0" type="radio" name="who" value="Gift" data-k-attr="Send as"{% if a['Send as'] == 'Gift' %} checked{% endif %}><span><span class="ic" aria-hidden="true">&#xe276;</span>Send as a gift</span></label></div><div class="gift fgr"><label class="fi">Recipient name<span class="bx0"><input type="text" placeholder="Full name" data-k-attr="Gift for" value="{{ a['Gift for'] | escape }}"></span></label><label class="fi">Recipient phone<span class="bx0"><input type="tel" placeholder="Phone number" data-k-attr="Gift phone" value="{{ a['Gift phone'] | escape }}"></span></label><label class="fi ta">Gift message<span class="bx0"><textarea placeholder="Write a short message" data-k-attr="Gift message">{{ a['Gift message'] | escape }}</textarea></span></label></div></section>
+{%- endif -%}
+{%- if customer.default_address -%}<section class="bk"><h2>Delivery address</h2><a class="rw0" href="{{ routes.account_addresses_url }}" style="padding: 0; min-height: 52px"><span class="ci"><span class="ic" aria-hidden="true">&#xe316;</span></span><span class="tx">{{ customer.default_address.name | escape }}<small>{{ customer.default_address.address1 | escape }}, {{ customer.default_address.zip | escape }}</small></span><span class="ic" aria-hidden="true">&#xe13a;</span></a></section>{%- endif -%}
+{%- if section.settings.speed -%}<section class="bk"><h2>Delivery preference</h2><div class="op sm"><label><input type="radio" name="sp" value="Standard" data-k-attr="Delivery preference"{% if cart.attributes['Delivery preference'] != 'Express' %} checked{% endif %}><span><span class="ic" aria-hidden="true">&#xe4b4;</span>Standard</span></label><label><input type="radio" name="sp" value="Express" data-k-attr="Delivery preference"{% if cart.attributes['Delivery preference'] == 'Express' %} checked{% endif %}><span><span class="ic" aria-hidden="true">&#xe2de;</span>Express</span></label></div></section>{%- endif -%}
+<section class="bk"><h2>Order summary</h2><div class="sum" data-k-part="summary"><div><span>Subtotal</span><span>{{ before | money }}</span></div>{%- if off > 0 -%}<div class="g"><span>Discount</span><span>−{{ off | money }}</span></div>{%- endif -%}<div><span>Delivery</span><span>Shown at checkout</span></div><div class="tt"><span>Total</span><span>{{ cart.total_price | money }}</span></div></div><p style="margin-top: 10px; font-size: 13.5px; color: var(--muted)">Tax and delivery are worked out at checkout.</p></section><div style="height: 10px"></div>
+<div class="stb"><span class="tx" data-k-part="bar"><b>{{ cart.total_price | money }}</b>{{ cart.item_count }}{% if cart.item_count == 1 %} item{% else %} items{% endif %}</span><a class="cta" href="/checkout">Check out</a></div>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Karthika cart",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Goes well with your items"
+    },
+    {
+      "type": "checkbox",
+      "id": "gift",
+      "label": "Show \"Send as a gift\"",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "speed",
+      "label": "Show Standard / Express",
+      "default": false,
+      "info": "Switch on only if the store really has both ways of delivery."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,73 @@
+<footer class="ft"><div class="gf">Good food.<b>Good mood.</b></div><div class="bs"><a class="kp l ap" href="{{ routes.collections_url }}">Shop groceries<i><span class="ic" aria-hidden="true">&#xe964;</span></i></a><a class="kp gh" href="{{ routes.account_url }}">My account<i><span class="ic" aria-hidden="true">&#xe4c2;</span></i></a></div>
+<div class="info">{% render 'karthika-logo' %}<p>{{ section.settings.text | escape }}</p><div class="soc">
+{%- assign facebook = section.settings.facebook | default: settings.social_facebook_link -%}{%- assign instagram = section.settings.instagram | default: settings.social_instagram_link -%}{%- assign youtube = section.settings.youtube | default: settings.social_youtube_link -%}
+{%- if facebook != blank -%}<a href="{{ facebook }}" aria-label="Facebook"><span class="ic" aria-hidden="true">&#xe226;</span></a>{%- endif -%}
+{%- if instagram != blank -%}<a href="{{ instagram }}" aria-label="Instagram"><span class="ic" aria-hidden="true">&#xe2d0;</span></a>{%- endif -%}
+{%- if youtube != blank -%}<a href="{{ youtube }}" aria-label="YouTube"><span class="ic" aria-hidden="true">&#xe4fc;</span></a>{%- endif -%}
+</div><div class="ad">{{ section.settings.address }}</div></div>
+<div class="cols">{%- for i in (1..2) -%}{%- liquid
+  assign menu_key = 'menu_' | append: i
+  assign head_key = 'head_' | append: i
+  assign menu = section.settings[menu_key]
+  if menu == blank and i == 1
+    assign menu = linklists['main-menu']
+  endif
+-%}{%- if menu != blank -%}<div><h3>{{ section.settings[head_key] | escape }}</h3>{%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}</div>{%- elsif i == 2 -%}<div><h3>{{ section.settings.head_2 | escape }}</h3>{%- if customer -%}<a href="{{ routes.account_url }}">Account</a>{%- else -%}<a href="{{ routes.account_login_url }}">Login / Register</a>{%- endif -%}<a href="{{ routes.cart_url }}">My Cart</a><a href="{{ routes.account_url }}">History</a>{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}{%- if pages['data-sharing-opt-out'].url != blank -%}<a href="{{ pages['data-sharing-opt-out'].url }}">{{ pages['data-sharing-opt-out'].title | escape }}</a>{%- endif -%}</div>{%- endif -%}{%- endfor -%}</div>
+<p>© {{ shop.name | escape }}</p></footer>
+{% schema %}
+{
+  "name": "Karthika footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Quality groceries, snacks, beverages and household essentials for everyday life."
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "Address and contact",
+      "default": "<p>34 Buffalo Road, Singapore 219796<br/>Tel (65) 6297 7533<br/>Fax (65) 62977511<br/>grocery@karthika.sg<br/>GST 200311912H</p>"
+    },
+    {
+      "type": "url",
+      "id": "facebook",
+      "label": "Facebook link"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram link"
+    },
+    {
+      "type": "url",
+      "id": "youtube",
+      "label": "YouTube link"
+    },
+    {
+      "type": "text",
+      "id": "head_1",
+      "label": "First list, title",
+      "default": "Information"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "First list"
+    },
+    {
+      "type": "text",
+      "id": "head_2",
+      "label": "Second list, title",
+      "default": "Account"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Second list",
+      "info": "Empty: account, cart and the policies of the store."
+    }
+  ]
+}
+{% endschema %}

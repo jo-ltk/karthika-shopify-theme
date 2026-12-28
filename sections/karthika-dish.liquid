@@ -1,0 +1,60 @@
+{%- comment -%} What are you cooking? Dishes come from the metaobject type in the settings: fields name (text), words (text, separated by commas), groups are read from "products_1".."products_3" (list of products) with "title_1".."title_3". {%- endcomment -%}
+<section class="air mini" id="ai">{% render 'karthika-ball', icon: 'basket' %}<h2>What are you <b>cooking?</b></h2>
+<form class="askb gl"{% if section.settings.dish_url != blank %} data-dish-url="{{ section.settings.dish_url | escape }}"{% endif %}><label class="cam"><span class="ic" aria-hidden="true">&#xe10e;</span><input type="file" accept="image/*" aria-label="Add a dish photo"></label><input type="text" aria-label="What are you cooking?" placeholder="{{ section.settings.example | escape }}"><button class="ask1" type="submit">Ask</button></form>
+<div class="cps">{%- assign quick = section.settings.quick | split: ',' -%}{%- for dish in quick limit: 3 -%}<button class="cp gl" type="button" data-k-dish="{{ dish | strip | escape }}">{{ dish | strip | escape }}</button>{%- endfor -%}</div>
+{%- assign dishes = metaobjects[section.settings.dish_type].values -%}
+{%- if dishes.size > 0 -%}
+<script type="application/json" data-k-dishes>[
+{%- for dish in dishes limit: 40 -%}{%- unless forloop.first -%},{%- endunless -%}
+{"words":{{ dish.words.value | default: dish.name.value | split: ',' | json }},"groups":[
+{%- assign first_group = true -%}
+{%- for n in (1..3) -%}{%- liquid
+  assign list_key = 'products_' | append: n
+  assign name_key = 'title_' | append: n
+  assign list = dish[list_key].value
+-%}{%- if list != blank -%}{%- unless first_group -%},{%- endunless -%}{%- assign first_group = false -%}
+{"title":{{ dish[name_key].value | json }},"items":[
+{%- for product in list -%}{%- unless forloop.first -%},{%- endunless -%}{%- assign v = product.selected_or_first_available_variant -%}{%- capture size -%}{% render 'karthika-size', product: product, variant: v %}{%- endcapture -%}
+{"variant":{{ v.id }},"title":{{ product.title | json }},"size":{{ size | strip | json }},"price":{{ v.price }},"available":{{ v.available }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 120 | json }}{% else %}""{% endif %}}
+{%- endfor -%}]}
+{%- endif -%}{%- endfor -%}]}
+{%- endfor -%}]</script>
+{%- endif -%}
+{% render 'karthika-dishes' %}
+</section>
+{% schema %}
+{
+  "name": "Karthika cooking box",
+  "settings": [
+    {
+      "type": "text",
+      "id": "example",
+      "label": "Example in the box",
+      "default": "Fish curry for 4"
+    },
+    {
+      "type": "text",
+      "id": "quick",
+      "label": "Quick dishes, separated by commas",
+      "default": "Fish curry, Dal curry, Chana and roti"
+    },
+    {
+      "type": "text",
+      "id": "dish_type",
+      "label": "Metaobject type with the dishes",
+      "default": "karthika_dish"
+    },
+    {
+      "type": "text",
+      "id": "dish_url",
+      "label": "Address of the AI service, if there is one",
+      "info": "Leave empty to use the saved dishes and the store search."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika cooking box"
+    }
+  ]
+}
+{% endschema %}

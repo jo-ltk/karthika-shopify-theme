@@ -1,26 +1,8 @@
-{% doc %}
-  Renders the updated Karthika Supermarket logo.
-
-  @param {string} [class] - Extra CSS class for the image
-  @param {string} [loading] - Image loading attribute. Defaults to lazy.
-
-  @example
-  {% render 'karthika-logo', class: 'karthika-logo--nav', loading: 'eager' %}
-{% enddoc %}
-
-{%- liquid
-  assign logo_class = 'karthika-logo'
-  if class != blank
-    assign logo_class = logo_class | append: ' ' | append: class
-  endif
-  assign logo_loading = loading | default: 'lazy'
--%}
-
-<img
-  class="{{ logo_class }}"
-  src="{{ 'karthika-logo.png' | asset_url }}"
-  alt="{{ shop.name | escape }}"
-  width="240"
-  height="72"
-  loading="{{ logo_loading }}"
->
+{%- doc -%}
+  Store logo. Uses settings.logo of the theme if there is one, else the logo file of this kit.
+{%- enddoc -%}
+{%- if settings.logo -%}
+  {{- settings.logo | image_url: width: 400 | image_tag: class: 'logo', alt: shop.name, loading: 'eager' -}}
+{%- else -%}
+  <img class="logo" src="{{ 'karthika-logo.png' | asset_url }}" width="198" height="73" alt="{{ shop.name | escape }}">
+{%- endif -%}

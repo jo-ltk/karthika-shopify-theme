@@ -1,0 +1,92 @@
+{%- capture boxes -%}
+{%- for block in section.blocks -%}{%- liquid
+  assign s = block.settings
+  assign big = s.big
+  assign word = s.word
+  assign text = s.text
+  if big == blank
+    if s.product == blank or s.product.available == false or s.product.compare_at_price <= s.product.price
+      continue
+    endif
+    assign cut = s.product.compare_at_price | minus: s.product.price | times: 100.0 | divided_by: s.product.compare_at_price | round
+    assign big = cut | append: '%'
+    assign word = 'Off'
+    assign text = text | default: s.product.title
+  endif
+-%}<a href="{{ s.link | default: s.product.url | default: '#' }}" style="background: {{ s.bg }}" {{ block.shopify_attributes }}><span class="k1">{{ big | escape }}</span><span class="k2">{{ word | escape }}</span><small>{{ text | escape }}{% if s.product %}, {{ s.product.selected_or_first_available_variant.price | money }}{% endif %}</small>{% render 'karthika-pic', image: s.product.featured_image, width: '66px', height: '74px', px: 200, note: 'Photo', seed: s.product.id, alt: '' %}</a>{%- endfor -%}
+{%- endcapture -%}
+{%- if boxes contains '<a ' -%}<section class="duo">
+{{ boxes }}
+</section>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika two offers",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Offer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "big",
+          "label": "Big text",
+          "info": "Empty: the real discount of the product. The box hides when the offer is over or sold out."
+        },
+        {
+          "type": "text",
+          "id": "word",
+          "label": "Second line"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Small text"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Other link"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Colour",
+          "default": "#ddd3f0"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "Karthika two offers",
+      "blocks": [
+        {
+          "type": "offer",
+          "settings": {
+            "big": "1 Get 1",
+            "word": "Free",
+            "text": "Moon Dates",
+            "bg": "#ddd3f0"
+          }
+        },
+        {
+          "type": "offer",
+          "settings": {
+            "big": "36%",
+            "word": "Off",
+            "text": "Tiffany toffee",
+            "bg": "#ffd2c1"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

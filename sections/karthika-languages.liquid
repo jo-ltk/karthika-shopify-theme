@@ -1,0 +1,15 @@
+{%- comment -%} Only languages that are switched on in Shopify are shown. {%- endcomment -%}
+{%- if localization.available_languages.size > 1 -%}
+<section class="lgs"><h2>Shop in your language</h2>{%- form 'localization' -%}<div class="lgc">{%- for lang in localization.available_languages -%}<button type="submit" name="locale_code" value="{{ lang.iso_code }}"{% if lang.iso_code == localization.language.iso_code %} class="on" aria-current="true"{% endif %} lang="{{ lang.iso_code }}" style="font-family: 'Host Grotesk', 'K Mal', 'K Tam', 'K Dev', 'Noto Sans CJK SC', 'PingFang SC', sans-serif">{{ lang.endonym_name | capitalize }}</button>{%- endfor -%}</div>{%- endform -%}</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika languages",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Karthika languages"
+    }
+  ]
+}
+{% endschema %}

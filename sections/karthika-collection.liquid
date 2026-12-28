@@ -1,0 +1,83 @@
+{%- comment -%} Category page. Left bar = the categories menu. Chips on top = the links under the open category.
+  While the store has no categories menu, the left bar shows the product types of the store. "All products" is shown by karthika-shop. {%- endcomment -%}
+{%- unless collection.handle == 'all' and current_tags == blank and template.suffix == blank -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign open = nil
+  for link in menu.links
+    if link.active or link.child_active
+      assign open = link
+    endif
+  endfor
+  assign icons = section.settings.icons | split: ','
+  assign side = false
+  if menu != blank and open != nil
+    assign side = true
+  endif
+  assign tints = '#ffedbf,#d3ecd9,#ffe3d8,#ebe5f6,#dff0d5' | split: ','
+  assign name = collection.title
+  assign base = collection.url
+  assign base_q = ''
+  if collection.handle == 'types' or collection.handle == 'vendors'
+    assign base_q = collection.title
+    if collection.handle == 'types'
+      assign base = collection.title | url_for_type
+    else
+      assign base = collection.title | url_for_vendor
+    endif
+  elsif current_tags != blank
+    assign tag_handle = current_tags.first | handle
+    assign base = collection.url | append: '/' | append: tag_handle
+    if collection.handle == 'all'
+      assign name = current_tags.first
+    endif
+  endif
+  assign by_type = false
+  if menu == blank and shop.types.size > 1 and collection.handle == 'types'
+    assign by_type = true
+    assign side = true
+  endif
+-%}
+<div class="tb2"><a class="gb gl" href="{{ routes.collections_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>{{ name | escape }}</h1><a class="gb gl" href="{{ routes.search_url }}" aria-label="Search"><span class="ic" aria-hidden="true">&#xe30c;</span></a></div>
+{%- paginate collection.products by section.settings.per_page -%}
+{%- capture list -%}
+<div class="fps"><button class="fp" type="button" data-k-sheet>Sort By<span class="ic" aria-hidden="true">&#xe136;</span></button>{%- for f in collection.filters -%}<button class="fp{% if f.active_values.size > 0 %} on{% endif %}" type="button" data-k-sheet>{{ f.label | escape }}<span class="ic" aria-hidden="true">&#xe136;</span></button>{%- endfor -%}</div>
+{%- if collection.products_count > 0 -%}<p class="cnt0">{{ collection.products_count }} shown</p><div class="gr" data-k-grid>{%- for product in collection.products -%}{% if forloop.index < 5 %}{% render 'karthika-card', product: product, first: true %}{% else %}{% render 'karthika-card', product: product %}{% endif %}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}{%- else -%}<div style="padding: 44px 16px 20px; display: grid; justify-items: center; text-align: center"><div class="ball" aria-hidden="true" style="--s: 96px"><span class="in"><i></i><i></i><i></i></span><span class="ic" aria-hidden="true">&#xe30c;</span></div><h2 style="margin-top: 22px; font-size: 21px; font-weight: 700; letter-spacing: -.03em">No products here</h2><p style="margin: 8px 0 20px; color: var(--muted)">Try selecting a different category or clearing the filter.</p>{%- assign has_filter = false -%}{%- for f in collection.filters -%}{%- if f.active_values.size > 0 or f.min_value.value or f.max_value.value -%}{%- assign has_filter = true -%}{%- endif -%}{%- endfor -%}{%- if has_filter -%}<a class="b1" href="{{ base }}" style="width: 100%">Clear the filter</a>{%- else -%}<a class="b1" href="{{ routes.collections_url }}" style="width: 100%">Browse categories</a>{%- endif -%}</div>{%- endif -%}
+{%- endcapture -%}
+{%- if side -%}
+<div class="brw"><nav class="lr" aria-label="Categories">{%- if by_type -%}{%- assign n0 = 0 -%}{%- for t in shop.types -%}{%- if t == blank -%}{%- continue -%}{%- endif -%}{%- assign n = n0 | modulo: 5 -%}{%- assign n0 = n0 | plus: 1 -%}{%- capture glyph -%}{% render 'karthika-type-icon', type: t %}{%- endcapture -%}{%- assign glyph = glyph | strip -%}<a href="{{ t | url_for_type }}" style="--a: {{ tints[n] }}"{% if t == collection.title %} class="on" aria-current="page"{% endif %}><span class="rd">{% render 'karthika-icon', name: glyph, bare: true %}</span>{{ t | escape }}</a>{%- endfor -%}{%- endif -%}{%- for link in menu.links -%}{%- assign n = forloop.index0 | modulo: 5 -%}<a href="{{ link.url }}" style="--a: {{ tints[n] }}"{% if link.handle == open.handle %} class="on" aria-current="page"{% endif %}><span class="rd">{%- assign glyph = icons[forloop.index0] | default: 'basket' | strip -%}{% render 'karthika-icon', name: glyph, bare: true %}</span>{{ link.title | escape }}</a>{%- endfor -%}</nav>
+<div class="rp">{%- if open.links.size > 0 -%}<div class="sch">{%- for link in open.links -%}<a href="{{ link.url }}"{% if link.active %} class="on" aria-current="page"{% endif %}>{{ link.title | escape }}</a>{%- endfor -%}</div>{%- endif -%}{{ list }}<div style="height: 24px"></div></div></div>
+{%- else -%}
+{{ list }}<div style="height: 24px"></div>
+{%- endif -%}
+{%- endpaginate -%}
+{% render 'karthika-sheet', collection: collection, base: base, q: base_q %}
+{%- endunless -%}
+{% schema %}
+{
+  "name": "Karthika category page",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Categories menu",
+      "info": "Main categories, with their sub categories under them."
+    },
+    {
+      "type": "text",
+      "id": "icons",
+      "label": "Icons, in the order of the menu",
+      "default": "baby,cake,coffee,hand-soap,cookie,cheese,snowflake,carrot,bowl-food,shopping-bag,broom,cooking-pot,first-aid,flower-lotus,factory"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products on a page",
+      "default": 24,
+      "min": 8,
+      "max": 48,
+      "step": 4
+    }
+  ]
+}
+{% endschema %}

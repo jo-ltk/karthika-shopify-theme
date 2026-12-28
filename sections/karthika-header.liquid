@@ -1,0 +1,95 @@
+{%- liquid
+  assign offer_1 = section.settings.offer_1
+  assign offer_2 = section.settings.offer_2 | default: offer_1
+  assign offer_link = section.settings.offer_link
+  if offer_1 == blank
+    for n in (1..2)
+      assign key = 'offer_product_' | append: n
+      assign p = section.settings[key]
+      if p and p.available and p.compare_at_price > p.price
+        assign cut = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round
+        assign line = cut | append: '% Off ' | append: p.title
+        if offer_1 == blank
+          assign offer_1 = line
+          assign offer_2 = line
+          assign offer_link = offer_link | default: p.url
+        else
+          assign offer_2 = line
+          assign offer_link = section.settings.offer_link | default: '/collections/all?view=specials'
+        endif
+      endif
+    endfor
+  endif
+  assign wish_link = section.settings.wishlist_link | default: pages['wishlist'].url
+  if wish_link == blank
+    assign wish_link = routes.search_url | append: '?view=wishlist'
+  endif
+-%}
+<div class="stp0"><a class="loc" data-k-sheet="k-location" href="{{ section.settings.store_link | default: '/pages/contact' }}" aria-label="{{ section.settings.store_label | escape }}, {{ section.settings.store_name | escape }}"><span class="lp"><span class="ic" aria-hidden="true">&#xe316;</span></span><span><small>{{ section.settings.store_label | escape }}</small><b>{{ section.settings.store_name | escape }} <span class="ic" aria-hidden="true">&#xe136;</span></b></span></a>{%- if offer_1 != blank -%}<a class="ofr" href="{{ offer_link | default: routes.all_products_collection_url }}"><span class="ot"><b>{{ offer_1 | escape }}</b><b>{{ offer_2 | escape }}</b></span><i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a>{%- endif -%}</div>
+<header class="hx lv"><div class="h1r"><a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}" class="k-bare">{% render 'karthika-logo' %}</a><span style="flex: 1"></span><a class="gb gl" href="{{ wish_link }}" aria-label="Wishlist"><span class="ic" aria-hidden="true">&#xe2a8;</span><span class="cnt" data-k-wish-count>0</span></a><a class="gb gl" href="{{ routes.cart_url }}" aria-label="Cart"><span class="ic" aria-hidden="true">&#xe964;</span><span class="cnt{% if cart.item_count > 0 %} show{% endif %}" data-k-count>{{ cart.item_count }}</span></a><a class="gb gl" href="{{ routes.account_url }}" aria-label="Account"><span class="ic" aria-hidden="true">&#xe4c2;</span></a></div></header>
+{%- assign words = section.settings.search_words | split: ',' -%}
+<div class="sst"><div class="sbar gl"><a class="go" href="{{ routes.search_url }}"><span class="hint"><em>Search for {{ words.first | strip | escape }}…</em></span></a><a class="sbn" href="{{ routes.search_url }}" aria-label="Search"><span class="ic" aria-hidden="true">&#xe30c;</span></a></div></div>
+<div class="k-sheet" id="k-location" hidden><div class="dim" data-k-sheet-close></div><section class="sht" role="dialog" aria-label="Store location"><div class="shh"><h2>{{ section.settings.store_label | escape }}</h2><button class="gb gl" type="button" aria-label="Close" data-k-sheet-close>{% render 'karthika-icon', name: 'x' %}</button></div>
+<h3>Store</h3><div class="ls" style="margin: 0px;"><a class="rw0 " href="https://www.google.com/maps/search/?api=1&query={{ settings.store_location_address | prepend: 'Karthika Supermarket, ' | url_encode }}" target="_blank" rel="noopener"><span class="ci">{% render 'karthika-icon', name: 'storefront' %}</span><span class="tx">{{ section.settings.store_name | escape }}<small>{{ settings.store_location_address | escape }}</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- if pages.contact.url != blank -%}<a class="rw0 " href="{{ pages.contact.url }}"><span class="ci">{% render 'karthika-icon', name: 'phone' %}</span><span class="tx">Contact us<small>Phone, email and directions</small></span>{% render 'karthika-icon', name: 'caret-right' %}</a>{%- endif -%}</div></section></div>
+{% schema %}
+{
+  "name": "Karthika header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "store_label",
+      "label": "Small text above the store name",
+      "default": "Store location"
+    },
+    {
+      "type": "text",
+      "id": "store_name",
+      "label": "Store name",
+      "default": "Little India"
+    },
+    {
+      "type": "url",
+      "id": "store_link",
+      "label": "Store link"
+    },
+    {
+      "type": "text",
+      "id": "offer_1",
+      "label": "Offer, first line",
+      "info": "Write only offers that are really running. Empty: the discount of the two products below."
+    },
+    {
+      "type": "text",
+      "id": "offer_2",
+      "label": "Offer, second line"
+    },
+    {
+      "type": "product",
+      "id": "offer_product_1",
+      "label": "Product on offer 1",
+      "info": "Shown only while it is in stock and really has a lower price."
+    },
+    {
+      "type": "product",
+      "id": "offer_product_2",
+      "label": "Product on offer 2"
+    },
+    {
+      "type": "url",
+      "id": "offer_link",
+      "label": "Offer link"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_link",
+      "label": "Wishlist page"
+    },
+    {
+      "type": "text",
+      "id": "search_words",
+      "label": "Words in the search bar, separated by commas",
+      "default": "spices, bananas, rice, snacks, vegetables, dairy"
+    }
+  ]
+}
+{% endschema %}

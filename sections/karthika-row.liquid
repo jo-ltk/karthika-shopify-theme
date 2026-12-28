@@ -1,0 +1,216 @@
+{%- comment -%} One row of products. "Look" and "Cards" together give every product row of the design. {%- endcomment -%}
+{%- liquid
+  assign group = section.settings.collection
+  assign look = section.settings.look
+  assign box = 'st1'
+  assign row = 'rl sm'
+  if look == 'leaf'
+    assign box = 'pn leaf'
+  elsif look == 'mango'
+    assign box = 'pn mango three x'
+  endif
+  case section.settings.cards
+    when 'big'
+      assign row = 'rl big'
+    when 'small_two_rows'
+      assign row = 'rl sm g2'
+    when 'price'
+      assign row = 'rl sm g2 tw'
+  endcase
+  if look == 'mango'
+    assign row = 'rl big three x'
+  endif
+-%}
+{%- liquid
+  # Which products: a collection as it is, or a pick out of it. Items in stock come first.
+  assign pick = section.settings.pick
+  assign word = section.settings.word
+  if group == blank and pick != 'collection'
+    assign group = collections.all
+  endif
+  assign most = section.settings.limit
+  assign per = 250
+  if pick == 'collection'
+    assign per = most
+    if group == blank
+      assign group = collections.all
+      assign most = 0
+    endif
+  endif
+  assign more = group.url
+  case pick
+    when 'offer'
+      if group.handle == 'all'
+        assign more = '/collections/all?view=specials'
+      endif
+    when 'tag'
+      assign tag_handle = word | handle
+      assign more = group.url | append: '/' | append: tag_handle
+    when 'type'
+      assign more = word | url_for_type
+  endcase
+  assign shown = 0
+-%}
+{%- capture cards -%}{%- paginate group.products by per -%}{%- liquid
+  assign list = group.products
+  if pick == 'new'
+    assign list = list | sort: 'created_at' | reverse
+  endif
+  if pick != 'collection'
+    assign ready = list | where: 'available', true
+    assign gone = list | where: 'available', false
+    assign list = ready | concat: gone
+  endif
+-%}{%- for product in list -%}{%- liquid
+  if shown >= most
+    break
+  endif
+  case pick
+    when 'offer'
+      if product.compare_at_price == blank or product.compare_at_price <= product.price
+        continue
+      endif
+    when 'tag'
+      unless product.tags contains word
+        continue
+      endunless
+    when 'type'
+      if product.type != word
+        continue
+      endif
+    when 'under'
+      assign cap = word | times: 100
+      if product.price >= cap
+        continue
+      endif
+  endcase
+  assign shown = shown | plus: 1
+-%}{% render 'karthika-card', product: product %}{%- endfor -%}{%- endpaginate -%}{%- endcapture -%}
+{%- if shown > 0 or request.design_mode -%}
+<section class="{{ box }}"><div class="ch"><div><h2>{{ section.settings.heading | default: group.title | escape }}</h2>{% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}</div><a class="sa" href="{{ more | default: routes.all_products_collection_url }}" aria-label="See all {{ section.settings.heading | default: group.title | escape }}">See all<span class="ic" aria-hidden="true">&#xe06c;</span></a></div><div class="{{ row }}">
+{{ cards }}
+</div></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika product row",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "info": "Empty: the name of the collection."
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Empty with one of the picks below: all products."
+    },
+    {
+      "type": "select",
+      "id": "pick",
+      "label": "Which products",
+      "default": "collection",
+      "options": [
+        {
+          "value": "collection",
+          "label": "The collection as it is"
+        },
+        {
+          "value": "offer",
+          "label": "Only products with a lower price"
+        },
+        {
+          "value": "tag",
+          "label": "Only products with the tag"
+        },
+        {
+          "value": "type",
+          "label": "Only products of the type"
+        },
+        {
+          "value": "under",
+          "label": "Only products under the price"
+        },
+        {
+          "value": "new",
+          "label": "Newest first"
+        },
+        {
+          "value": "stock",
+          "label": "In stock first"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "word",
+      "label": "Tag, type or price for the pick"
+    },
+    {
+      "type": "select",
+      "id": "look",
+      "label": "Look",
+      "default": "plain",
+      "options": [
+        {
+          "value": "plain",
+          "label": "Plain"
+        },
+        {
+          "value": "leaf",
+          "label": "Green panel"
+        },
+        {
+          "value": "mango",
+          "label": "Mango panel (Specials)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "cards",
+      "label": "Cards",
+      "default": "small",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small, 3 in view"
+        },
+        {
+          "value": "small_two_rows",
+          "label": "Small, two rows"
+        },
+        {
+          "value": "price",
+          "label": "Small, two rows, price first"
+        },
+        {
+          "value": "big",
+          "label": "Large, 2 in view"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products",
+      "default": 10,
+      "min": 3,
+      "max": 24,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika product row"
+    }
+  ]
+}
+{% endschema %}

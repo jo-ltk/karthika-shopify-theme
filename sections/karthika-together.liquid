@@ -1,0 +1,42 @@
+{%- assign list = section.settings.products -%}
+{%- if list.count > 1 -%}{%- liquid
+  assign sum = 0
+  assign ids = ''
+  assign ready = 0
+  for product in list
+    assign v = product.selected_or_first_available_variant
+    if v.available
+      assign sum = sum | plus: v.price
+      assign ids = ids | append: v.id | append: ','
+      assign ready = ready | plus: 1
+    endif
+  endfor
+-%}
+<section class="tgr"><h2>Buy <b>together</b></h2><p>{{ section.settings.sub | escape }}</p><div class="tgx">
+{%- for product in list limit: 3 -%}{%- unless forloop.first -%}<em><span class="ic" aria-hidden="true">&#xe3d4;</span></em>{%- endunless -%}<a href="{{ product.url }}"><span class="tw0">{% render 'karthika-pic', image: product.featured_image, width: '50px', px: 150, seed: product.id, alt: '' %}</span>{{ product.title | escape }}<b>{{ product.selected_or_first_available_variant.price | money }}</b></a>{%- endfor -%}
+</div><button class="kp w" type="button" data-k-add-set="{{ ids }}"{% if ready == 0 %} disabled{% endif %}>Add all {{ ready }}, {{ sum | money }}<i><span class="ic" aria-hidden="true">&#xe964;</span></i></button></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika buy together",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text",
+      "default": "For idli and sambar at home"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "3 products",
+      "limit": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika buy together"
+    }
+  ]
+}
+{% endschema %}

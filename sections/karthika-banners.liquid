@@ -1,0 +1,181 @@
+<section class="hz"><div class="rl hero" aria-label="Promotions" tabindex="0">
+{%- for block in section.blocks -%}{%- assign s = block.settings -%}{%- assign photo = s.photo | default: s.product.featured_image -%}{%- assign photo_2 = s.photo_2 | default: s.product_2.featured_image -%}
+<a class="bn{% if s.light %} lt{% endif %}" href="{{ s.link | default: '#' }}" style="background: linear-gradient(115deg, {{ s.c1 }}, {{ s.c2 }})" {{ block.shopify_attributes }}><h3{% if s.small %} class="s"{% endif %}>{{ s.line_1 | escape | newline_to_br }}{% if s.line_2 != blank %}<b>{{ s.line_2 | escape }}</b>{% endif %}</h3>{%- if s.tag != blank -%}<span class="tag">{{ s.tag | escape | newline_to_br }}</span>{%- endif -%}
+{%- if photo_2 -%}<div class="slot pk two" data-picture-slot="contain" style="width: var(--bw2, 72px); aspect-ratio: 72 / 88">{{ photo_2 | image_url: width: 220 | image_tag: loading: 'lazy', alt: '' }}</div>{%- elsif photo == blank -%}<div class="slot pk two" style="--c: {{ s.p2 }}; width: var(--bw2, 72px); aspect-ratio: 72 / 88"></div>{%- endif -%}
+<div class="slot pk" data-picture-slot="contain" style="--c: {{ s.p1 }}; width: var(--bw, 104px); aspect-ratio: 104 / 128">{%- if photo -%}{{ photo | image_url: width: 320 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}Banner<br>photo{%- endif -%}</div><span class="gp gl">{{ s.cta | escape }}<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></span></a>
+{%- endfor -%}
+</div><div class="dots" aria-hidden="true">{%- for block in section.blocks -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}</div></section>
+{% schema %}
+{
+  "name": "Karthika banners",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "line_1",
+          "label": "First line"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Bold line"
+        },
+        {
+          "type": "textarea",
+          "id": "tag",
+          "label": "Small text"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo without background"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_2",
+          "label": "Second photo, behind"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Or use the photo of this product"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Second photo from this product"
+        },
+        {
+          "type": "color",
+          "id": "c1",
+          "label": "Colour, left",
+          "default": "#ffd676"
+        },
+        {
+          "type": "color",
+          "id": "c2",
+          "label": "Colour, right",
+          "default": "#ffc23c"
+        },
+        {
+          "type": "checkbox",
+          "id": "light",
+          "label": "White text",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "small",
+          "label": "Smaller title",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "p1",
+          "label": "Stand-in pack 1",
+          "default": "#f2a04a"
+        },
+        {
+          "type": "color",
+          "id": "p2",
+          "label": "Stand-in pack 2",
+          "default": "#f3dcae"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Karthika banners",
+      "blocks": [
+        {
+          "type": "banner",
+          "settings": {
+            "line_1": "Kerala",
+            "line_2": "Delights",
+            "cta": "Shop Kerala Delights",
+            "c1": "#0b6a3c",
+            "c2": "#0d7443",
+            "p1": "#f2a04a",
+            "p2": "#f3dcae",
+            "light": true,
+            "small": false
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "line_1": "Kerala\nDelights",
+            "line_2": "Traditional",
+            "cta": "Shop Traditional",
+            "c1": "#ffd676",
+            "c2": "#ffc23c",
+            "p1": "#8a3d1c",
+            "p2": "#f7e3c8",
+            "light": false,
+            "small": true
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "line_2": "Mamaearth",
+            "cta": "Shop Mamaearth",
+            "c1": "#e6f3da",
+            "c2": "#cfe7b9",
+            "p1": "#f0934a",
+            "p2": "#8fb77f",
+            "light": false,
+            "small": true
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "line_1": "Moon",
+            "line_2": "Dates",
+            "cta": "Shop dates",
+            "c1": "#efeaf8",
+            "c2": "#ddd3f0",
+            "p1": "#6e4126",
+            "p2": "#c78a5b",
+            "light": false,
+            "small": false,
+            "tag": "1 Get 1 Free\n500 g, $4.90"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "line_1": "Taste\nFor Life",
+            "line_2": "Atta",
+            "cta": "Shop atta",
+            "c1": "#ffe9e0",
+            "c2": "#ffd2c1",
+            "p1": "#d8382b",
+            "p2": "#f3d9a8",
+            "light": false,
+            "small": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

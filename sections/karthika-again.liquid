@@ -1,0 +1,26 @@
+{%- if section.settings.for_guests or customer -%}
+<section class="oa">{% render 'karthika-pic', image: customer.last_order.line_items.first.image, width: '64px', height: '72px', px: 190, note: 'Photo', alt: '' %}<div class="tx"><h2>Order again</h2>{% if customer %}Your usual items, ready to add{% else %}Sign in to reorder your favourites{% endif %}</div>{%- if customer -%}<a class="kp w" href="{{ section.settings.link | default: routes.account_url }}">Open</a>{%- else -%}<a class="kp w" href="{{ routes.account_login_url }}">Sign in</a>{%- endif -%}</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika order again",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "for_guests",
+      "label": "Show to people who are not signed in",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Page with the usual items"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika order again"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+{%- doc -%}
+  Product card of the design: photo, heart, round add button that opens to minus / number / plus, name, size, stock, price.
+  @param {product} product
+  @param {boolean} [first] - true for cards that are visible without scrolling
+{%- enddoc -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign cut = 0
+  if v.compare_at_price > v.price
+    assign cut = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+  endif
+  assign choose = false
+  if product.variants.size > 1 or v.requires_selling_plan
+    assign choose = true
+  endif
+-%}
+<article class="pc{% unless product.available %} sold{% endunless %}" style="--t: #f0f6ec"{% if product.available and choose == false %} data-variant="{{ v.id }}"{% endif %}>
+  {%- if cut > 0 -%}<span class="of">{{ cut }}% OFF</span>{%- endif -%}
+  <button class="hb" type="button" aria-label="Save {{ product.title | escape }}" aria-pressed="false" data-k-heart="{{ product.handle }}"><span class="ic" aria-hidden="true">&#xe2a8;</span></button>
+  <a class="wl" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{% render 'karthika-pic', image: product.featured_image, width: 'var(--pw, 74px)', px: 280, note: 'Photo', first: first, seed: product.id, alt: '' %}</a>
+  {%- if product.available -%}
+    {%- if choose -%}
+      <div class="ad2"><a class="pl" href="{{ product.url }}" aria-label="Choose {{ product.title | escape }}"><span class="p1"><span class="ic" aria-hidden="true">&#xe3d4;</span></span></a></div>
+    {%- else -%}
+      <div class="ad2"><div class="pill gl"></div><button class="mi" type="button" aria-label="Remove one {{ product.title | escape }}"><span class="ic" aria-hidden="true">&#xe32a;</span></button><b class="n">1</b><button class="pl" type="button" aria-label="Add {{ product.title | escape }}"><span class="p1"><span class="ic" aria-hidden="true">&#xe964;</span></span><span class="p2"><span class="ic" aria-hidden="true">&#xe3d4;</span></span></button></div>
+    {%- endif -%}
+  {%- else -%}
+    <div class="sx">SOLD OUT</div>
+  {%- endif -%}
+  <a class="pn2" href="{{ product.url }}">{{ product.title | escape }}</a>
+  <div class="pb"><small>{% render 'karthika-size', product: product, variant: v %}<b>{% if product.available %}In stock{% else %}Sold out{% endif %}</b></small><strong>{% if cut > 0 %}<s>{{ v.compare_at_price | money }}</s>{% endif %}{{ v.price | money }}</strong></div>
+</article>

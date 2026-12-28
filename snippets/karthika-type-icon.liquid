@@ -1,0 +1,36 @@
+{%- doc -%}
+  Icon name for a product type. Used while the store has no categories menu.
+  @param {string} type
+{%- enddoc -%}
+{%- liquid
+  assign t = type | downcase
+  assign icon = 'basket'
+  if t contains 'fruit'
+    assign icon = 'orange'
+  elsif t contains 'produce' or t contains 'vegetable'
+    assign icon = 'carrot'
+  elsif t contains 'rice' or t contains 'grain'
+    assign icon = 'bowl-food'
+  elsif t contains 'spice' or t contains 'masala'
+    assign icon = 'pepper'
+  elsif t contains 'oil' or t contains 'pickle'
+    assign icon = 'jar'
+  elsif t contains 'dairy' or t contains 'milk'
+    assign icon = 'cheese'
+  elsif t contains 'snack' or t contains 'biscuit'
+    assign icon = 'cookie'
+  elsif t contains 'beverage' or t contains 'drink'
+    assign icon = 'coffee'
+  elsif t contains 'bundle' or t contains 'gift'
+    assign icon = 'gift'
+  elsif t contains 'frozen'
+    assign icon = 'snowflake'
+  elsif t contains 'baby'
+    assign icon = 'baby'
+  elsif t contains 'clean' or t contains 'house'
+    assign icon = 'broom'
+  elsif t contains 'pooja' or t contains 'agarbathi'
+    assign icon = 'flower-lotus'
+  endif
+  echo icon
+-%}
