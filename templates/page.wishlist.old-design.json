@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "old-karthika-wishlist",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

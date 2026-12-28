@@ -1,0 +1,78 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cart-items": {
+      "type": "main-cart-items",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 24
+      }
+    },
+    "delivery-gift": {
+      "type": "karthika-delivery-gift",
+      "blocks": {
+        "standard": {
+          "type": "delivery_method",
+          "settings": {
+            "title": "Standard",
+            "subtitle": "Confirmed at checkout",
+            "price": "At checkout"
+          }
+        },
+        "express": {
+          "type": "delivery_method",
+          "settings": {
+            "title": "Express",
+            "subtitle": "Preference only — confirmed at checkout",
+            "price": "At checkout"
+          }
+        }
+      },
+      "block_order": [
+        "standard",
+        "express"
+      ],
+      "settings": {
+        "heading": "Delivery & Gift",
+        "subheading": "These details are saved as order notes. You will still enter the shipping address and confirm shipping in Shopify checkout.",
+        "gift_message_max": 250
+      }
+    },
+    "cart-footer": {
+      "type": "main-cart-footer",
+      "blocks": {
+        "subtotal": {
+          "type": "subtotal",
+          "settings": {}
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subtotal",
+        "buttons"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 20,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "cart-items",
+    "delivery-gift",
+    "cart-footer"
+  ]
+}
