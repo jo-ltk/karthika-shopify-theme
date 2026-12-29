@@ -130,3 +130,4 @@ body{margin:0;overflow-x:clip}
 .app main>.shopify-section:has(>[data-k-live]>.kx-free){display:flex;flex-direction:column}
 .k .bk>.k-rte p{line-height:1.5}
 .app .scroll>main[data-template="index"]{display:block}
+.k .sm .pc .of{left:6px;top:6px;padding:3px 6px;border-radius:9px;font-size:10px;line-height:13px;letter-spacing:-.01em;white-space:nowrap}

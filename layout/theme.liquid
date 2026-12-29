@@ -72,9 +72,10 @@
 
     <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
     {{ 'karthika-host-grotesk.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {{ 'karthika-icons.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'karthika-icons-2.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'karthika.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'karthika-shopify.css' | asset_url | stylesheet_tag }}
+    <style>@font-face{font-family:"Karthika Icons";src:url("{{ 'karthika-icons-2.woff2' | asset_url }}") format("woff2");font-display:block}</style>
     <script src="{{ 'karthika.js' | asset_url }}" defer></script>
 
     <script type="module">
