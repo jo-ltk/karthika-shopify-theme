@@ -1,7 +1,9 @@
 {
   "sections": {
     "main": {
-      "settings": {},
+      "settings": {
+        "product": "tender-coconut"
+      },
       "type": "karthika-specials"
     }
   },

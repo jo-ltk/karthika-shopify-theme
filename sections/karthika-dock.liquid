@@ -13,10 +13,14 @@
         assign tab = 4
       elsif template.suffix == 'brands'
         assign tab = 1
+      elsif template.suffix == 'buy-again'
+        assign tab = 0
       endif
     when 'search'
       if template.suffix == blank
         assign tab = 2
+      elsif template.suffix == 'buy-again'
+        assign tab = 0
       endif
     when 'cart'
       assign tab = 3
