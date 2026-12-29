@@ -1,0 +1,8 @@
+// Types dishes in the cooking box and writes down what it finds.
+import { createRequire } from 'module'; const pw = createRequire(process.env.PW_FROM || import.meta.url)('playwright');
+const [engine = 'chromium', base = 'http://127.0.0.1:9294'] = process.argv.slice(2);
+const dishes = ['Fish curry', 'Dal curry', 'Chana and roti', 'Payasam', 'Murukku', 'Chicken biryani for 6', 'Sambar', 'Dosa', 'Puttu and kadala', 'Avial', 'Fried rice', 'Fruit salad', 'Curd rice', 'Tea', 'Breakfast', 'മീൻ കറി', 'പായസം', 'സാമ്പാർ', 'അവിയൽ', 'ബിരിയാണി', 'ദോശ', 'പുട്ട്', 'pizza', 'xqzw'];
+const b = await pw[engine].launch(), q = [...dishes], res = {};
+await Promise.all([1, 2, 3].map(async () => { const c = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(base + '/', { waitUntil: 'load' });
+  while (q.length) { const d = q.shift(); await p.locator('.askb input[type=text]').fill(d); const t = Date.now(); await p.locator('.askb .ask1').click(); await p.waitForSelector('.ais [data-k-view=list]:not([hidden]),.ais [data-k-view=none]:not([hidden])', { timeout: 20000 }).catch(() => {}); res[d] = await p.evaluate(() => [...document.querySelectorAll('.ais .lst .it')].map((e) => e.querySelector('.nn').firstChild.textContent + (e.getAttribute('aria-disabled') ? ' (sold out)' : ''))); res[d].ms = Date.now() - t; await p.locator('.ais [data-k-dish-close]').first().click(); } }));
+await b.close(); dishes.forEach((d) => console.log(d.padEnd(24), String(res[d].ms).padStart(5) + 'ms', res[d].join(', ') || 'NOTHING'));

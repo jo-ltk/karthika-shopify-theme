@@ -1,0 +1,30 @@
+// Contrast, names, headings (axe, WCAG A and AA), tap areas, visible focus, and five screen widths.
+// node quality.mjs <out.json> [base]
+import { createRequire } from 'module'; import fs from 'fs';
+const req = createRequire(process.env.PW_FROM || import.meta.url), pw = req('playwright'), Axe = req('@axe-core/playwright').default;
+const [out = 'quality.json', base = 'https://127.0.0.1:9443'] = process.argv.slice(2);
+const V = '/pages/contact?view=', pages = ['/', '/collections', '/collections/all', '/collections/types?q=Fresh+Fruits', '/collections/all?view=specials', '/collections/all?view=season', '/products/fresh-oranges', '/products/basmati-rice', '/search', '/search?type=product&q=rice', '/search?type=product&q=zzqqy', '/search?view=account', '/search?view=wishlist', '/search?view=list', '/cart', 'full:/cart', '/pages/contact', ...['about-us', 'faqs', 'delivery', 'privacy', 'terms', 'restaurant', 'coin-deposit', 'recipe', 'festival-box', 'help'].map((x) => V + x), '/blogs/news', '/nothing-here'];
+const b = await pw.chromium.launch(), rows = [], q = [...pages];
+await Promise.all([1, 2, 3, 4].map(async () => {
+  const c = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }); await c.addInitScript(() => { try { sessionStorage.setItem('karthika-open', '1'); } catch {} });
+  const p = await c.newPage(); p.setDefaultNavigationTimeout(25000);
+  while (q.length) {
+    const name = q.shift(), u = name.replace('full:', ''), r = { page: name };
+    try {
+      if (name !== u) { await p.goto(base + '/search'); await p.evaluate(() => fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: 67601168138314, quantity: 2 }] }) })); }
+      await p.setViewportSize({ width: 390, height: 844 }); await p.goto(base + u, { waitUntil: 'load' }); if (p.url().includes('/password')) { console.error('STOP password'); process.exit(3); } await p.waitForTimeout(500);
+      await p.addStyleTag({ content: '*{content-visibility:visible!important}' });
+      const a = await new Axe({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).exclude('shop-portal-provider').analyze();
+      r.axe = a.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, at: v.nodes.slice(0, 3).map((n) => n.target.join(' ') + ' ' + (n.any[0]?.message || '').slice(0, 130)) }));
+      r.small = await p.evaluate(() => [...document.querySelectorAll('a[href],button,summary,input:not([type=hidden]),select,textarea')].filter((e) => { const l = e.matches('input') && e.closest('label') || e, x = l.getBoundingClientRect(); if (!x.width || e.closest('[hidden]') || getComputedStyle(e).visibility === 'hidden') return false; if (e.matches('a') && getComputedStyle(e).display === 'inline' && e.parentElement.innerText.trim().length > e.innerText.trim().length + 3) return false; return Math.min(x.width, x.height) < 23.5 && !e.closest('.k-vh') && !e.matches('.skip-to-content-link,.skp'); }).map((e) => { const x = e.getBoundingClientRect(); return (e.getAttribute('aria-label') || e.innerText || e.name || e.className).trim().slice(0, 28) + ' ' + Math.round(x.width) + 'x' + Math.round(x.height); }).slice(0, 8));
+      r.head = await p.evaluate(() => ({ title: document.title.length, desc: document.querySelector('meta[name=description]')?.content.length || 0, h1: document.querySelectorAll('h1').length, canon: !!document.querySelector('link[rel=canonical]'), og: !!document.querySelector('meta[property="og:image"]'), icon: !!document.querySelector('link[rel~=icon]'), ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { const j = JSON.parse(s.textContent); return j['@type'] || (j['@graph'] || []).map((x) => x['@type']).join('+'); } catch { return 'BROKEN'; } }) }));
+      r.nofocus = []; for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); const f = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || !e.closest('.app')) return ''; const show = (x) => { const s = getComputedStyle(x); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 || s.boxShadow !== 'none'; }; return show(e) || (e.closest('label') && show(e.closest('label'))) || (e.nextElementSibling && show(e.nextElementSibling)) || (e.parentElement && show(e.parentElement)) ? '' : e.outerHTML.slice(0, 90); }); if (f) r.nofocus.push(f); }
+      r.wide = []; for (const w of [360, 390, 430, 768, 1440]) { await p.setViewportSize({ width: w, height: 844 }); await p.waitForTimeout(220); const o = await p.evaluate(() => { const W = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth; if (sw <= W + 1) return 0; const e = [...document.querySelectorAll('.app *')].find((x) => x.getBoundingClientRect().right > W + 2 && getComputedStyle(x).position !== 'fixed'); return sw - W + ' ' + (e?.className || e?.tagName); }); if (o) r.wide.push(w + ': ' + o); }
+    } catch (e) { r.fail = String(e).slice(0, 140); }
+    rows.push(r);
+  }
+}));
+await b.close(); fs.writeFileSync(out, JSON.stringify(rows, null, 1));
+const by = {}; rows.forEach((r) => (r.axe || []).forEach((v) => { const k = v.impact + ' ' + v.id; (by[k] ||= { pages: 0, at: new Set() }).pages++; v.at.forEach((x) => by[k].at.add(x)); }));
+console.log(rows.length, 'pages'); Object.entries(by).forEach(([k, v]) => { console.log(' AXE', k, 'on', v.pages, 'pages'); [...v.at].slice(0, 6).forEach((x) => console.log('     ', x.slice(0, 260))); });
+rows.forEach((r) => { if (r.fail) console.log(' FAIL', r.page, r.fail); if (r.small?.length) console.log(' SMALL', r.page, r.small.join(' | ')); if (r.nofocus?.length) console.log(' FOCUS', r.page, [...new Set(r.nofocus)].slice(0, 3).join(' | ')); if (r.wide?.length) console.log(' WIDE', r.page, r.wide.join(', ')); const h = r.head; if (h && (h.h1 !== 1 || !h.title || h.desc < 40 || !h.og || !h.icon || h.ld.includes('BROKEN') || !h.canon)) console.log(' HEAD', r.page, JSON.stringify(h)); });
