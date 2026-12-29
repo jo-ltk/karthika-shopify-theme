@@ -1,0 +1,709 @@
+{%- if section.blocks.size > 0 -%}{%- capture row -%}{%- for block in section.blocks -%}<span>{% render 'karthika-icon', name: block.settings.icon %}{{ block.settings.text | escape }}</span>{%- endfor -%}{%- endcapture -%}<a class="kx-tick" href="{{ section.settings.link | default: '#' }}"><span class="kx-tr">{{ row }}</span><span class="kx-tr" aria-hidden="true">{{ row }}</span></a>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika moving strip",
+  "settings": [
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link, for example the delivery page"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "add-bag-plus",
+              "label": "add-bag-plus"
+            },
+            {
+              "value": "add-bag-smile",
+              "label": "add-bag-smile"
+            },
+            {
+              "value": "add-basket",
+              "label": "add-basket"
+            },
+            {
+              "value": "add-basket-plus",
+              "label": "add-basket-plus"
+            },
+            {
+              "value": "add-trolley",
+              "label": "add-trolley"
+            },
+            {
+              "value": "arrow-right",
+              "label": "arrow-right"
+            },
+            {
+              "value": "arrow-up-left",
+              "label": "arrow-up-left"
+            },
+            {
+              "value": "arrows-clockwise",
+              "label": "arrows-clockwise"
+            },
+            {
+              "value": "arrows-down-up",
+              "label": "arrows-down-up"
+            },
+            {
+              "value": "article",
+              "label": "article"
+            },
+            {
+              "value": "baby",
+              "label": "baby"
+            },
+            {
+              "value": "baby-carriage",
+              "label": "baby-carriage"
+            },
+            {
+              "value": "bandaids",
+              "label": "bandaids"
+            },
+            {
+              "value": "basket",
+              "label": "basket"
+            },
+            {
+              "value": "bathtub",
+              "label": "bathtub"
+            },
+            {
+              "value": "beer-bottle",
+              "label": "beer-bottle"
+            },
+            {
+              "value": "beer-stein",
+              "label": "beer-stein"
+            },
+            {
+              "value": "bell",
+              "label": "bell"
+            },
+            {
+              "value": "bell-ringing",
+              "label": "bell-ringing"
+            },
+            {
+              "value": "bookmark-simple",
+              "label": "bookmark-simple"
+            },
+            {
+              "value": "bowl-food",
+              "label": "bowl-food"
+            },
+            {
+              "value": "bowl-steam",
+              "label": "bowl-steam"
+            },
+            {
+              "value": "bread",
+              "label": "bread"
+            },
+            {
+              "value": "broom",
+              "label": "broom"
+            },
+            {
+              "value": "bug",
+              "label": "bug"
+            },
+            {
+              "value": "building",
+              "label": "building"
+            },
+            {
+              "value": "cake",
+              "label": "cake"
+            },
+            {
+              "value": "calendar-blank",
+              "label": "calendar-blank"
+            },
+            {
+              "value": "calendar-check",
+              "label": "calendar-check"
+            },
+            {
+              "value": "camera",
+              "label": "camera"
+            },
+            {
+              "value": "cards",
+              "label": "cards"
+            },
+            {
+              "value": "caret-down",
+              "label": "caret-down"
+            },
+            {
+              "value": "caret-left",
+              "label": "caret-left"
+            },
+            {
+              "value": "caret-right",
+              "label": "caret-right"
+            },
+            {
+              "value": "caret-up",
+              "label": "caret-up"
+            },
+            {
+              "value": "carrot",
+              "label": "carrot"
+            },
+            {
+              "value": "cash-register",
+              "label": "cash-register"
+            },
+            {
+              "value": "chat-circle",
+              "label": "chat-circle"
+            },
+            {
+              "value": "check",
+              "label": "check"
+            },
+            {
+              "value": "check-circle",
+              "label": "check-circle"
+            },
+            {
+              "value": "cheese",
+              "label": "cheese"
+            },
+            {
+              "value": "chef-hat",
+              "label": "chef-hat"
+            },
+            {
+              "value": "cherries",
+              "label": "cherries"
+            },
+            {
+              "value": "circles-four",
+              "label": "circles-four"
+            },
+            {
+              "value": "clipboard-text",
+              "label": "clipboard-text"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "clock-counter-clockwise",
+              "label": "clock-counter-clockwise"
+            },
+            {
+              "value": "coffee",
+              "label": "coffee"
+            },
+            {
+              "value": "coffee-bean",
+              "label": "coffee-bean"
+            },
+            {
+              "value": "coin",
+              "label": "coin"
+            },
+            {
+              "value": "coins",
+              "label": "coins"
+            },
+            {
+              "value": "confetti",
+              "label": "confetti"
+            },
+            {
+              "value": "cookie",
+              "label": "cookie"
+            },
+            {
+              "value": "cooking-pot",
+              "label": "cooking-pot"
+            },
+            {
+              "value": "cow",
+              "label": "cow"
+            },
+            {
+              "value": "credit-card",
+              "label": "credit-card"
+            },
+            {
+              "value": "crosshair-simple",
+              "label": "crosshair-simple"
+            },
+            {
+              "value": "cube",
+              "label": "cube"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "egg",
+              "label": "egg"
+            },
+            {
+              "value": "envelope-simple",
+              "label": "envelope-simple"
+            },
+            {
+              "value": "eye",
+              "label": "eye"
+            },
+            {
+              "value": "facebook-logo",
+              "label": "facebook-logo"
+            },
+            {
+              "value": "factory",
+              "label": "factory"
+            },
+            {
+              "value": "fire",
+              "label": "fire"
+            },
+            {
+              "value": "first-aid",
+              "label": "first-aid"
+            },
+            {
+              "value": "fish",
+              "label": "fish"
+            },
+            {
+              "value": "flame",
+              "label": "flame"
+            },
+            {
+              "value": "flask",
+              "label": "flask"
+            },
+            {
+              "value": "flower",
+              "label": "flower"
+            },
+            {
+              "value": "flower-lotus",
+              "label": "flower-lotus"
+            },
+            {
+              "value": "fork-knife",
+              "label": "fork-knife"
+            },
+            {
+              "value": "gift",
+              "label": "gift"
+            },
+            {
+              "value": "grains",
+              "label": "grains"
+            },
+            {
+              "value": "hammer",
+              "label": "hammer"
+            },
+            {
+              "value": "hand-heart",
+              "label": "hand-heart"
+            },
+            {
+              "value": "hand-palm",
+              "label": "hand-palm"
+            },
+            {
+              "value": "hand-soap",
+              "label": "hand-soap"
+            },
+            {
+              "value": "handbag",
+              "label": "handbag"
+            },
+            {
+              "value": "hands-praying",
+              "label": "hands-praying"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "heart-fill",
+              "label": "heart-fill"
+            },
+            {
+              "value": "house",
+              "label": "house"
+            },
+            {
+              "value": "house-line",
+              "label": "house-line"
+            },
+            {
+              "value": "ice-cream",
+              "label": "ice-cream"
+            },
+            {
+              "value": "identification-card",
+              "label": "identification-card"
+            },
+            {
+              "value": "instagram-logo",
+              "label": "instagram-logo"
+            },
+            {
+              "value": "jar",
+              "label": "jar"
+            },
+            {
+              "value": "jar-label",
+              "label": "jar-label"
+            },
+            {
+              "value": "knife",
+              "label": "knife"
+            },
+            {
+              "value": "leaf",
+              "label": "leaf"
+            },
+            {
+              "value": "lightbulb",
+              "label": "lightbulb"
+            },
+            {
+              "value": "lightning",
+              "label": "lightning"
+            },
+            {
+              "value": "list-checks",
+              "label": "list-checks"
+            },
+            {
+              "value": "lock",
+              "label": "lock"
+            },
+            {
+              "value": "lock-key",
+              "label": "lock-key"
+            },
+            {
+              "value": "magnifying-glass",
+              "label": "magnifying-glass"
+            },
+            {
+              "value": "map-pin",
+              "label": "map-pin"
+            },
+            {
+              "value": "map-trifold",
+              "label": "map-trifold"
+            },
+            {
+              "value": "minus",
+              "label": "minus"
+            },
+            {
+              "value": "navigation-arrow",
+              "label": "navigation-arrow"
+            },
+            {
+              "value": "newspaper",
+              "label": "newspaper"
+            },
+            {
+              "value": "nut",
+              "label": "nut"
+            },
+            {
+              "value": "onigiri",
+              "label": "onigiri"
+            },
+            {
+              "value": "orange",
+              "label": "orange"
+            },
+            {
+              "value": "orange-slice",
+              "label": "orange-slice"
+            },
+            {
+              "value": "oven",
+              "label": "oven"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "paper-plane-tilt",
+              "label": "paper-plane-tilt"
+            },
+            {
+              "value": "pencil-simple",
+              "label": "pencil-simple"
+            },
+            {
+              "value": "pepper",
+              "label": "pepper"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "pill",
+              "label": "pill"
+            },
+            {
+              "value": "pint-glass",
+              "label": "pint-glass"
+            },
+            {
+              "value": "plant",
+              "label": "plant"
+            },
+            {
+              "value": "plug",
+              "label": "plug"
+            },
+            {
+              "value": "plugs-connected",
+              "label": "plugs-connected"
+            },
+            {
+              "value": "plus",
+              "label": "plus"
+            },
+            {
+              "value": "popcorn",
+              "label": "popcorn"
+            },
+            {
+              "value": "printer",
+              "label": "printer"
+            },
+            {
+              "value": "question",
+              "label": "question"
+            },
+            {
+              "value": "receipt",
+              "label": "receipt"
+            },
+            {
+              "value": "repeat",
+              "label": "repeat"
+            },
+            {
+              "value": "scissors",
+              "label": "scissors"
+            },
+            {
+              "value": "scooter",
+              "label": "scooter"
+            },
+            {
+              "value": "share-network",
+              "label": "share-network"
+            },
+            {
+              "value": "shield-check",
+              "label": "shield-check"
+            },
+            {
+              "value": "shopping-bag",
+              "label": "shopping-bag"
+            },
+            {
+              "value": "shower",
+              "label": "shower"
+            },
+            {
+              "value": "sign-out",
+              "label": "sign-out"
+            },
+            {
+              "value": "sliders-horizontal",
+              "label": "sliders-horizontal"
+            },
+            {
+              "value": "smiley",
+              "label": "smiley"
+            },
+            {
+              "value": "snowflake",
+              "label": "snowflake"
+            },
+            {
+              "value": "sparkle",
+              "label": "sparkle"
+            },
+            {
+              "value": "spiral",
+              "label": "spiral"
+            },
+            {
+              "value": "spray-bottle",
+              "label": "spray-bottle"
+            },
+            {
+              "value": "squares-four",
+              "label": "squares-four"
+            },
+            {
+              "value": "storefront",
+              "label": "storefront"
+            },
+            {
+              "value": "suitcase",
+              "label": "suitcase"
+            },
+            {
+              "value": "sun",
+              "label": "sun"
+            },
+            {
+              "value": "tag",
+              "label": "tag"
+            },
+            {
+              "value": "tea-bag",
+              "label": "tea-bag"
+            },
+            {
+              "value": "thermometer-hot",
+              "label": "thermometer-hot"
+            },
+            {
+              "value": "toilet-paper",
+              "label": "toilet-paper"
+            },
+            {
+              "value": "tooth",
+              "label": "tooth"
+            },
+            {
+              "value": "translate",
+              "label": "translate"
+            },
+            {
+              "value": "trash",
+              "label": "trash"
+            },
+            {
+              "value": "tree-palm",
+              "label": "tree-palm"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "umbrella",
+              "label": "umbrella"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "user-circle",
+              "label": "user-circle"
+            },
+            {
+              "value": "warning-circle",
+              "label": "warning-circle"
+            },
+            {
+              "value": "washing-machine",
+              "label": "washing-machine"
+            },
+            {
+              "value": "wine",
+              "label": "wine"
+            },
+            {
+              "value": "wrench",
+              "label": "wrench"
+            },
+            {
+              "value": "x",
+              "label": "x"
+            },
+            {
+              "value": "youtube-logo",
+              "label": "youtube-logo"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Karthika moving strip",
+      "blocks": [
+        {
+          "type": "fact",
+          "settings": {
+            "text": "Delivery all over Singapore",
+            "icon": "truck"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "text": "Free delivery above $100",
+            "icon": "tag"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "text": "Pay cash on delivery",
+            "icon": "coins"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "text": "We deliver on weekends too",
+            "icon": "calendar-check"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "text": "Open 8.30am to 10pm",
+            "icon": "clock"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+{%- doc -%}
+  One picture of the design from the theme files: karthika-NAME.webp. All names are in design/pictures/art.
+  @param {string} name
+  @param {string} [class]
+  @param {string} [load] - "eager" for pictures in the first screen
+{%- enddoc -%}
+{%- if name != blank -%}{%- capture file -%}karthika-{{ name }}.webp{%- endcapture -%}<img src="{{ file | asset_url }}" alt="" width="300" height="300" loading="{{ load | default: 'lazy' }}"{% if class %} class="{{ class }}"{% endif %}>{%- endif -%}

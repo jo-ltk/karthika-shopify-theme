@@ -1,0 +1,24 @@
+{%- doc -%}
+  Picture of the design for one product, only when it shows the same thing. Empty: the photo of the product is used.
+  @param {product} product
+{%- enddoc -%}
+{%- liquid
+  assign t = product.title | downcase
+  if t contains 'coconut oil'
+    echo 'a-oil'
+  elsif t contains 'coconut'
+    echo 'coconut'
+  elsif t contains 'banana chips'
+    echo 'o-chips'
+  elsif t contains 'banana'
+    echo 'banana'
+  elsif t contains 'orange'
+    echo 'orange'
+  elsif t contains 'turmeric'
+    echo 'turmeric'
+  elsif t contains 'breakfast'
+    echo 'q-breakfast'
+  elsif t contains 'rice'
+    echo 'rice'
+  endif
+-%}

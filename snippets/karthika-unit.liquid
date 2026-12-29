@@ -1,0 +1,50 @@
+{%- doc -%}
+  Unit price, for example "$1.56 / 100 ml". Uses the unit price of Shopify when it is set, else the pack size text. Empty when the size is not a weight or volume.
+  @param {product} product
+  @param {variant} variant
+{%- enddoc -%}
+{%- liquid
+  if variant.unit_price_measurement
+    capture out
+      echo variant.unit_price | money
+      echo ' / '
+      if variant.unit_price_measurement.reference_value != 1
+        echo variant.unit_price_measurement.reference_value
+        echo ' '
+      endif
+      echo variant.unit_price_measurement.reference_unit
+    endcapture
+    echo out
+  else
+    capture size
+      render 'karthika-size', product: product, variant: variant
+    endcapture
+    assign low = size | downcase | strip
+    assign mark = ''
+    assign many = 1
+    assign unit = 'g'
+    if low contains 'kg'
+      assign mark = 'kg'
+      assign many = 1000
+    elsif low contains 'ml'
+      assign mark = 'ml'
+      assign unit = 'ml'
+    elsif low contains 'l'
+      assign mark = 'l'
+      assign many = 1000
+      assign unit = 'ml'
+    elsif low contains 'g'
+      assign mark = 'g'
+    endif
+    if mark != ''
+      assign num = low | split: mark | first | strip | split: ' ' | last | times: 1.0
+      if num > 0
+        assign num = num | times: many
+        assign per = variant.price | times: 100.0 | divided_by: num | round
+        echo per | money
+        echo ' / 100 '
+        echo unit
+      endif
+    endif
+  endif
+-%}

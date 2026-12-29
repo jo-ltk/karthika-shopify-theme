@@ -1,0 +1,153 @@
+{%- comment -%} Sliding posters. A block with dates is shown only between them. {%- endcomment -%}
+{%- liquid
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign shown = 0
+-%}
+{%- capture list -%}{%- for block in section.blocks -%}{%- liquid
+  assign ok = true
+  if block.settings.from != blank and block.settings.from > today
+    assign ok = false
+  endif
+  if block.settings.until != blank and block.settings.until < today
+    assign ok = false
+  endif
+-%}{%- if ok -%}{%- assign first = false -%}{%- if shown == 0 -%}{%- assign first = true -%}{%- endif -%}{%- assign shown = shown | plus: 1 -%}<div class="k-slide">{% render 'karthika-poster', block: block, first: first %}</div>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if shown > 0 -%}<section class="psw" aria-label="Posters"><div class="rl pr0" tabindex="0" aria-label="Season posters" data-k-slides="4600">{{ list }}</div>{%- if shown > 1 -%}<div class="dots" aria-hidden="true">{%- for i in (1..shown) -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}</div>{%- endif -%}</section>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika posters",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "poster",
+      "name": "Poster",
+      "settings": [
+        {
+          "type": "select",
+          "id": "design",
+          "label": "Design",
+          "default": "new-year",
+          "options": [
+            {
+              "value": "new-year",
+              "label": "Happy New Year"
+            },
+            {
+              "value": "christmas",
+              "label": "Merry Christmas"
+            },
+            {
+              "value": "pongal",
+              "label": "Happy Pongal"
+            },
+            {
+              "value": "vishu",
+              "label": "Happy Vishu"
+            },
+            {
+              "value": "onam",
+              "label": "Happy Onam"
+            },
+            {
+              "value": "deepavali",
+              "label": "Happy Deepavali"
+            },
+            {
+              "value": "chinese-new-year",
+              "label": "Chinese New Year"
+            },
+            {
+              "value": "hari-raya",
+              "label": "Hari Raya Puasa"
+            },
+            {
+              "value": "national-day",
+              "label": "National Day"
+            },
+            {
+              "value": "vegetables",
+              "label": "Fresh Vegetables"
+            },
+            {
+              "value": "breakfast",
+              "label": "Ready for Breakfast"
+            },
+            {
+              "value": "rice",
+              "label": "Rice for Every day"
+            },
+            {
+              "value": "spices",
+              "label": "Masala Box"
+            },
+            {
+              "value": "snacks",
+              "label": "Tea time Snacks"
+            },
+            {
+              "value": "weekend",
+              "label": "Weekend Shopping"
+            },
+            {
+              "value": "celebration",
+              "label": "Time to Celebrate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "First line",
+          "default": "Happy"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Big line",
+          "default": "New Year"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date or small text",
+          "default": "Friday 1 January"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "from",
+          "label": "Show from (YYYY-MM-DD)",
+          "info": "Empty: always."
+        },
+        {
+          "type": "text",
+          "id": "until",
+          "label": "Show until (YYYY-MM-DD)",
+          "info": "Empty: always."
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Own picture, without background"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_back",
+          "label": "Own background"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{%- doc -%}
+  Picture of the design for a product type. Used while the store has no categories menu. Empty when nothing fits.
+  @param {string} type
+{%- enddoc -%}
+{%- capture art -%}{% render 'karthika-art-name', text: type %}{%- endcapture -%}
+{%- liquid
+  assign art = art | strip
+  assign t = type | downcase
+  if t contains 'produce'
+    assign art = 'q-veg'
+  elsif art == blank
+    if t contains 'oil' or t contains 'pickle'
+      assign art = 'a-oil'
+    elsif t contains 'bundle'
+      assign art = 'box'
+    elsif t contains 'grain'
+      assign art = 'rice'
+    endif
+  endif
+  echo art
+-%}
