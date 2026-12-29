@@ -66,3 +66,42 @@ Choices made while moving the design into the theme, with the safest option take
 
 ## Pictures
 - Categories, dishes and the Pongal page use the kit's pictures while the store has none. Product cards use only the store's photos.
+
+# Decisions for the production check, 29 December 2026
+
+## Safety
+- PUBLISH was "no", so nothing was published. Every upload went to theme `192219381834`. No product, price, collection, menu, handle, app, domain, payment or shipping setting was changed, and no address changed.
+- Tag `before-production` is the theme before this work. The settings from the theme editor were pulled first: they were the same as in Git.
+- `.env` holds app and AI keys. They were not opened for this work, not used and not printed. So the Shopify admin (orders, pages, payments, shipping) could not be read or changed.
+- The checkout asks for the store password. I did not try to go around it.
+
+## Order and delivery
+- The free delivery bar stays as in the design: free **above** $100. At exactly $100 the cart still counts $10.
+- The real delivery prices could not be read. The local preview empties the cart when it asks for them, so the empty answer proves nothing.
+- "Item is sold out" in the cart was added but not tested, because that needs a stock change.
+
+## Pages and links
+- Blocks without a real page behind them are hidden. No link goes to `#`.
+- Points: no points app, so nothing links to the page. The page stays for later.
+- Festival box: the page works, but nothing links to it. Its products are chosen by you.
+- Terms uses only sentences that were already approved on the Delivery page. Privacy shows the policy from Shopify.
+- The footer has its own fixed links until you choose a menu in the theme editor.
+- Pages that do not exist in Shopify yet open as views, such as `/pages/contact?view=faqs`. Google sees these as one page (Contact) until you create them.
+
+## Cooking box and videos
+- No dishes are saved in Shopify (`karthika_dish`) and I could not add them. The theme has a list of 45 dish lines, with Malayalam names. It only shows products that exist.
+- No AI address is set, so the camera button is hidden.
+- The YouTube channel has 7 videos. All are store adverts or greetings, none is a cooking video. So no card uses them. The YouTube setting is ready, and "More on YouTube" links to the channel.
+
+## Speed
+- No picture and no section was removed.
+- Motion stops when it is off the screen. A phone that drops many frames while scrolling gets fewer small extras for that visit.
+- Home parts far below are laid out only when they come near (`content-visibility`). The page height and the Back button stay right.
+- The next page starts to load when a finger touches its link. Not for the cart, account, checkout or buttons that open a sheet.
+- Old theme files stay in the theme, because the old design still needs them. No page of the new design loads them.
+- Some motion in the locked `karthika.css` changes width or height after a tap. It was left as designed.
+- Shopify's own scripts cannot be removed by a theme.
+
+## Tests
+- The preview runs on `http`, where Safari's engine does not send the cart cookie. A small `https` relay (`scripts/shop-test/https.mjs`) solves that. It is only for tests.
+- Contact, newsletter and back-in-stock forms were tested up to the send button, because sending would create real messages.

@@ -1,49 +1,80 @@
 # Good morning, Joel
 
-Design version 2 is on the theme **"Karthika 2026"**. It is **not published**. Customers still see the old theme.
+The theme **"Karthika 2026"** is ready for your own check. It is **not published**. Customers still see the old theme.
 
 **Preview:** https://karthika-demo-cjracfc7.myshopify.com?preview_theme_id=192219381834
 (Log in to Shopify admin first, because the store has a password.)
 **Edit:** https://karthika-demo-cjracfc7.myshopify.com/admin/themes/192219381834/editor
 
-## Before you publish
+**Do not publish yet.** No test order was placed. The checkout asks for the store password, so I stopped there. First do the five steps below.
 
-1. **Cash on Delivery:** Settings, Payments, Manual payment methods. The site says you take cash, so switch it on.
-2. **Shipping:** Settings, Shipping and delivery: **$10**, and **free above $100**. I could not read your real rates. If they are different, change the two numbers in the Cart section, the moving strip on Home and the text in Delivery and FAQs.
-3. **Stock:** 15 of your 20 products are sold out.
-4. **One test order**, signed in with your own email. Check that the day, time and "if sold out" choice show under "Additional details" of the order, and that the order shows on the Account page. If it does not, tell me: "Orders" can open Shopify's own page instead.
+## What you must do in Shopify
 
-## Updated
+1. **Delivery price:** Settings, Shipping and delivery. Singapore needs **$10**, and **$0 for orders above $100**. The cart shows these numbers, but the checkout uses Shopify's. I could not read them. At exactly $100 the cart still counts $10.
+2. **Currency:** the store sells in **US dollars**. If you want Singapore dollars, change it in Settings, General, before the first real order. Later you need Shopify's help.
+3. **Cash on Delivery:** Settings, Payments, Manual payment methods, Cash on Delivery.
+4. **Stock:** only 5 of your 20 products are in stock: breakfast combo, tender coconut, oranges, green grapes and curd.
+5. **One test order.** This is a development store, so use Shopify's test payment:
+   - Settings, Payments, choose the provider "(for testing) Bogus Gateway", activate it.
+   - Order one item, signed in with your own email. Card number `1`, any name, a future date, CVV `111`.
+   - Check: the checkout total is the same as the cart, the thank you page, the email, and the order on our Account page.
+   - In the admin order, day, time and "If sold out" must show under "Additional details".
+   - Cancel the order. Switch the Bogus Gateway off.
 
-- Posters, promo banner, moving strip, cooking cards and the new sizes on all pages.
-- Cart: free delivery bar, day and time, sold-out choice, promo code.
-- Our own Account page. Only the login code and changing an address open on Shopify.
-- Delivery and FAQ pages with the approved texts. Your old settings are kept. All 52 addresses I checked answer as before.
+**Checkout and thank you page** belong to Shopify. Settings, Checkout, Customize:
+- Logo: `assets/karthika-logo.png`. Buttons `#0b6a3c`, accent `#ffc23c`, page `#f4f8f1`, text `#13291c`.
+- Font: Host Grotesk if it is in the list. If not, take a simple one, such as Inter.
+- Thank you text: Online Store, Themes, the three dots, "Edit default theme content", then the checkout part. Suggested: "Thank you. We will call you if an item is sold out. Please keep cash ready."
 
-## Tested
+## What works now
 
-I tested a local preview of this same theme, in Chrome and WebKit (the Safari engine), at 5 screen widths. Accessibility is 96 to 98 of 100. Home's speed score went from 34 to 51. The main picture shows after 2.9 s (it was 9.5 s), but the first paint is later: 2.8 s (it was 1.6 s), because the new design file is bigger.
+- 55 shopping steps, each tested in Chrome and in WebKit, the engine of Safari: all pass. They cover adding, cart, filter, sort, search, wishlist, zoom, cooking box, paste a list, and no internet.
+- 89 pages opened in both: no dead link, no missing picture, no text in [brackets].
+- Day, time, sold-out choice and gift are saved on the cart and sent before the checkout opens.
+- The cooking box finds real products for 22 of 24 dish names, also in Malayalam. Many are sold out.
+- Accessibility 100 of 100 on the four pages I measured. No sideways scroll from 360 to 1440 wide.
+- Every line is in `TEST-LIST.md`.
 
-## Not done, or not tested
+## Speed
+
+Lighthouse on a slow test phone, the middle of 3 runs. The goal was a score of 80 and the main picture in under 2.5 seconds.
+
+| Page | Score before | Score now | Score now, compressed | Main picture before | Now | Now, compressed |
+|---|---|---|---|---|---|---|
+| Home | 48 | 48 | 60 | 3.3 s | 3.3 s | **1.9 s** |
+| Collection | 55 | 38 | 57 | 2.4 s | 4.3 s | 2.9 s |
+| Product | 35 | 44 | 47 | 5.1 s | 4.6 s | 4.1 s |
+| Cart | 53 | 42 | 62 | 2.8 s | 4.1 s | **1.6 s** |
+
+- "Compressed" sends files the way your real store does, so it is the closest to real life. I have no "before" number for it.
+- **The score goal is not reached.** On the same test as before, Home stayed equal, Product got better, Collection and Cart got worse. The numbers jump a lot between runs, so do not trust small differences.
+- **Why:** this computer draws pages without a graphics card, and the test waits for that. Shopify's own scripts add more. Nothing moves while a page loads (0, the goal was under 0.05).
+- **What did get better on Home:** about a third less work for the phone while it loads, and motion stops when it is off the screen.
+- After you publish, test the real address at pagespeed.web.dev. That is the number that counts.
+
+## Still open
 
 | What | Why |
 |---|---|
-| Account when signed in, "Order again" with real orders | No test customer |
-| A real promo code | I have no code. A wrong code shows the right message |
-| Checkout and orders | I stopped at the checkout button |
-| Sending the contact and newsletter forms | They would send real messages |
-| Videos | None in the store. The cards show food photos |
-| Moon Dates and Tiffany toffee banners | Hidden. You do not sell these products yet |
-| Some brand rows, brand ads and festival boxes on Home | Removed. Shopify allows 25 sections and these had no products |
+| Real order, thank you page, order email | Needs step 5 above |
+| Account when signed in: orders, order again, addresses, profile, log out | No test customer. Signed out works |
+| Sending the contact, newsletter and "tell me when it is back" forms | It would send real messages. Wrong and empty fields are stopped |
+| A promo code that works | I have none. A wrong code shows a clear message |
+| Item sells out while it is in the cart | The message is built, but I may not change your stock |
+| Products with choices, such as two sizes | You have none. The code is there |
+| A real iPhone, and the theme editor | Please open the preview on your phone, and change one text in the editor |
+| Videos | The YouTube channel has only adverts and greetings, no cooking video. The cards show food photos and open the items |
+| Camera in the cooking box | Hidden, because there is no AI address |
+| Points | You have no points app, so nothing links to the page |
 
-## What you can add
+## Good to do later
 
-- **Account and Wishlist pages:** Online Store, Pages, Add page. Title "Account", template `account`. Then "Wishlist", template `wishlist`. The links work without them too.
-- **WhatsApp number:** in the theme editor, in the Help and Contact sections. The row is hidden until then.
-- **Videos:** upright, under 30 seconds. Upload in Content, Files, then choose them in "Watch and shop".
-- **Product details:** Settings, Custom data, Products. Add text fields `custom.diet`, `custom.ingredients`, `custom.storage`, `custom.best_before`. Empty ones stay hidden.
-- **"Goes well with your items":** choose a collection in the Cart section.
-- **Login and address screens:** Settings, Checkout, Customize. Logo `assets/karthika-logo.png`, buttons `#0b6a3c`, page `#f4f8f1`, accent `#ffc23c`, text `#13291c`.
+- **Pages:** create "About us", "FAQs", "Delivery and returns", "Terms" and "Account" in Online Store, Pages, and choose the template with the same name. The links work now, but Google sees them as one page.
+- **Policies:** Settings, Policies. Terms, refund and shipping are empty.
+- **Store name:** it is "Karthika Demo" and shows in page titles and in the privacy policy.
+- **"Tell me when it is back"** sends you a message. You must email the customer yourself.
+- **Videos:** theme editor, "Watch and shop". Add a video file or a YouTube link to a card.
+- **Photo:** Kerala Mixture has none.
 - **After 15 January:** change the Pongal page (Season template).
 
 ## Publish, and go back
@@ -51,4 +82,4 @@ I tested a local preview of this same theme, in Chrome and WebKit (the Safari en
 **Publish:** Online Store, Themes, "Karthika 2026", Publish.
 **Go back:** Online Store, Themes, "Karthika Supermarket" (ID `148178534474`), Publish.
 
-The code is on branch `karthika-v2`, not pushed to GitHub. The theme before this update is at tag `before-v2`. My choices are in `DECISIONS.md`.
+This work is not committed yet. The theme before it is at tag `before-production`. My choices are in `DECISIONS.md`.
