@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "categories": {
@@ -7,8 +16,8 @@
           "type": "category",
           "settings": {
             "title": "Fresh Fruits",
-            "icon": "orange",
             "link": "/collections/types?q=Fresh%20Fruits",
+            "icon": "orange",
             "use_icon": true
           }
         },
@@ -16,8 +25,8 @@
           "type": "category",
           "settings": {
             "title": "Fresh Produce",
-            "icon": "carrot",
             "link": "/collections/types?q=Fresh%20Produce",
+            "icon": "carrot",
             "use_icon": true
           }
         },
@@ -25,8 +34,8 @@
           "type": "category",
           "settings": {
             "title": "Rice & Grains",
-            "icon": "bowl-food",
             "link": "/collections/types?q=Rice%20%26%20Grains",
+            "icon": "bowl-food",
             "use_icon": true
           }
         },
@@ -34,8 +43,8 @@
           "type": "category",
           "settings": {
             "title": "Spices",
-            "icon": "pepper",
             "link": "/collections/types?q=Spices",
+            "icon": "pepper",
             "use_icon": true
           }
         },
@@ -43,8 +52,8 @@
           "type": "category",
           "settings": {
             "title": "Dairy",
-            "icon": "cheese",
             "link": "/collections/types?q=Dairy",
+            "icon": "cheese",
             "use_icon": true
           }
         },
@@ -52,8 +61,8 @@
           "type": "category",
           "settings": {
             "title": "Snacks",
-            "icon": "cookie",
             "link": "/collections/types?q=Snacks",
+            "icon": "cookie",
             "use_icon": true
           }
         },
@@ -61,8 +70,8 @@
           "type": "category",
           "settings": {
             "title": "Beverages",
-            "icon": "coffee",
             "link": "/collections/types?q=Beverages",
+            "icon": "coffee",
             "use_icon": true
           }
         },
@@ -70,8 +79,8 @@
           "type": "category",
           "settings": {
             "title": "Pickles & Oils",
-            "icon": "jar",
             "link": "/collections/types?q=Pickles%20%26%20Oils",
+            "icon": "jar",
             "use_icon": true
           }
         },
@@ -79,8 +88,8 @@
           "type": "category",
           "settings": {
             "title": "Bundles",
-            "icon": "gift",
             "link": "/collections/types?q=Bundles",
+            "icon": "gift",
             "use_icon": true
           }
         },
@@ -88,8 +97,8 @@
           "type": "category",
           "settings": {
             "title": "Kerala",
-            "icon": "tree-palm",
             "link": "/collections/all/kerala",
+            "icon": "tree-palm",
             "use_icon": true
           }
         },
@@ -97,8 +106,8 @@
           "type": "category",
           "settings": {
             "title": "Specials",
-            "icon": "tag",
             "link": "/collections/all?view=specials",
+            "icon": "tag",
             "use_icon": true
           }
         },
@@ -106,8 +115,8 @@
           "type": "category",
           "settings": {
             "title": "All products",
-            "icon": "basket",
             "link": "/collections/all",
+            "icon": "basket",
             "use_icon": true
           }
         },
@@ -205,7 +214,8 @@
         "b18",
         "b19",
         "b20"
-      ]
+      ],
+      "settings": {}
     },
     "dish": {
       "type": "karthika-dish",
@@ -213,9 +223,6 @@
     },
     "season": {
       "type": "karthika-season",
-      "settings": {
-        "link": "/collections/all?view=season"
-      },
       "blocks": {
         "b1": {
           "type": "item",
@@ -255,7 +262,10 @@
         "b2",
         "b3",
         "b4"
-      ]
+      ],
+      "settings": {
+        "link": "/collections/all?view=season"
+      }
     },
     "again": {
       "type": "karthika-again",
@@ -305,10 +315,6 @@
     },
     "ways": {
       "type": "karthika-ways",
-      "settings": {
-        "show_list": true,
-        "list_link": "/search?view=list"
-      },
       "blocks": {
         "b1": {
           "type": "way",
@@ -316,8 +322,8 @@
             "title": "Buy again",
             "text": "Your usual items",
             "icon": "receipt",
-            "tint": "#dff0d5",
-            "link": "/search?view=buy-again"
+            "link": "/search?view=buy-again",
+            "tint": "#dff0d5"
           }
         },
         "b2": {
@@ -326,8 +332,8 @@
             "title": "Specials",
             "text": "Every lower price",
             "icon": "tag",
-            "tint": "#ffe7ae",
-            "link": "/collections/all?view=specials"
+            "link": "/collections/all?view=specials",
+            "tint": "#ffe7ae"
           }
         },
         "b3": {
@@ -367,7 +373,11 @@
         "b3",
         "b4",
         "b5"
-      ]
+      ],
+      "settings": {
+        "show_list": true,
+        "list_link": "/search?view=list"
+      }
     },
     "under5": {
       "type": "karthika-row",
@@ -381,7 +391,6 @@
     },
     "banners": {
       "type": "karthika-banners",
-      "settings": {},
       "blocks": {
         "b1": {
           "type": "banner",
@@ -389,13 +398,13 @@
             "line_1": "Kerala",
             "line_2": "Delights",
             "cta": "Shop Kerala",
+            "link": "/collections/all/kerala",
             "c1": "#0b6a3c",
             "c2": "#0d7443",
-            "p1": "#f2a04a",
-            "p2": "#f3dcae",
             "light": true,
             "small": false,
-            "link": "/collections/all/kerala"
+            "p1": "#f2a04a",
+            "p2": "#f3dcae"
           }
         },
         "b2": {
@@ -404,14 +413,14 @@
             "line_1": "Kerala\nMatta",
             "line_2": "Rice",
             "cta": "Shop rice",
+            "link": "/collections/types?q=Rice%20%26%20Grains",
+            "product": "kerala-matta-rice",
             "c1": "#ffd676",
             "c2": "#ffc23c",
-            "p1": "#8a3d1c",
-            "p2": "#f7e3c8",
             "light": false,
             "small": true,
-            "product": "kerala-matta-rice",
-            "link": "/collections/types?q=Rice%20%26%20Grains"
+            "p1": "#8a3d1c",
+            "p2": "#f7e3c8"
           }
         },
         "b3": {
@@ -420,14 +429,14 @@
             "line_1": "Fresh",
             "line_2": "Fruits",
             "cta": "Shop fruits",
+            "link": "/collections/types?q=Fresh%20Fruits",
+            "product": "fresh-oranges",
             "c1": "#e6f3da",
             "c2": "#cfe7b9",
-            "p1": "#f0934a",
-            "p2": "#8fb77f",
             "light": false,
             "small": true,
-            "product": "fresh-oranges",
-            "link": "/collections/types?q=Fresh%20Fruits"
+            "p1": "#f0934a",
+            "p2": "#8fb77f"
           }
         },
         "b4": {
@@ -436,14 +445,14 @@
             "line_1": "Tender",
             "line_2": "Coconut",
             "cta": "Shop drinks",
+            "link": "/collections/types?q=Beverages",
+            "product": "tender-coconut",
             "c1": "#efeaf8",
             "c2": "#ddd3f0",
-            "p1": "#6e4126",
-            "p2": "#c78a5b",
             "light": false,
             "small": false,
-            "product": "tender-coconut",
-            "link": "/collections/types?q=Beverages"
+            "p1": "#6e4126",
+            "p2": "#c78a5b"
           }
         },
         "b5": {
@@ -452,14 +461,14 @@
             "line_1": "Pepper and",
             "line_2": "Spices",
             "cta": "Shop spices",
+            "link": "/collections/types?q=Spices",
+            "product": "black-pepper",
             "c1": "#ffe9e0",
             "c2": "#ffd2c1",
-            "p1": "#d8382b",
-            "p2": "#f3d9a8",
             "light": false,
             "small": true,
-            "product": "black-pepper",
-            "link": "/collections/types?q=Spices"
+            "p1": "#d8382b",
+            "p2": "#f3d9a8"
           }
         }
       },
@@ -469,11 +478,11 @@
         "b3",
         "b4",
         "b5"
-      ]
+      ],
+      "settings": {}
     },
     "brands": {
       "type": "karthika-brands",
-      "disabled": true,
       "blocks": {
         "b1": {
           "type": "brand",
@@ -485,7 +494,9 @@
       },
       "block_order": [
         "b1"
-      ]
+      ],
+      "disabled": true,
+      "settings": {}
     },
     "together": {
       "type": "karthika-together",
@@ -529,7 +540,8 @@
       "block_order": [
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {}
     },
     "ad1": {
       "type": "karthika-ad",
@@ -558,7 +570,6 @@
     },
     "cook": {
       "type": "karthika-cook",
-      "disabled": true,
       "blocks": {
         "b1": {
           "type": "dish",
@@ -586,7 +597,9 @@
         "b1",
         "b2",
         "b3"
-      ]
+      ],
+      "disabled": true,
+      "settings": {}
     },
     "videos": {
       "type": "karthika-videos",

@@ -12,11 +12,7 @@
     "main": {
       "type": "main-list-collections",
       "settings": {
-        "title": "Categories",
-        "sort": "alphabetical",
-        "image_ratio": "square",
-        "columns_desktop": 3,
-        "columns_mobile": "2"
+        "title": "Categories"
       }
     }
   },

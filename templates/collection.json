@@ -1,11 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "shop": {
       "type": "karthika-shop",
-      "settings": {
-        "product": "kerala-matta-rice",
-        "link": "/collections/types?q=Rice%20%26%20Grains"
-      },
       "blocks": {
         "b1": {
           "type": "group",
@@ -33,14 +38,19 @@
         "b1",
         "b2",
         "b3"
-      ]
+      ],
+      "settings": {
+        "product": "kerala-matta-rice",
+        "link": "/collections/types?q=Rice%20%26%20Grains"
+      }
     },
     "brand": {
       "type": "karthika-brand",
       "settings": {}
     },
     "main": {
-      "type": "karthika-collection"
+      "type": "karthika-collection",
+      "settings": {}
     }
   },
   "order": [

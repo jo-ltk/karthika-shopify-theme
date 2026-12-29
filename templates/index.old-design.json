@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "desktop_home": {
@@ -8,8 +17,6 @@
     },
     "order_again": {
       "type": "karthika-order-again",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "enable_demo_mode": false,
         "guest_heading": "Order again",
@@ -24,15 +31,14 @@
           "type": "tab_item",
           "settings": {
             "label": "All",
-            "icon": "\ud83d\udecd\ufe0f",
-            "link_all_products": true
+            "icon": "🛍️"
           }
         },
         "tab_2": {
           "type": "tab_item",
           "settings": {
             "label": "Rice",
-            "icon": "\ud83c\udf5a",
+            "icon": "🍚",
             "collection": "rice-grains",
             "collection_handle": "rice-grains"
           }
@@ -41,7 +47,7 @@
           "type": "tab_item",
           "settings": {
             "label": "Spices",
-            "icon": "\ud83c\udf36\ufe0f",
+            "icon": "🌶️",
             "collection": "spices-masala",
             "collection_handle": "spices-masala"
           }
@@ -50,7 +56,7 @@
           "type": "tab_item",
           "settings": {
             "label": "Snacks",
-            "icon": "\ud83c\udf6a",
+            "icon": "🍪",
             "collection": "indian-snacks",
             "collection_handle": "indian-snacks"
           }
@@ -59,7 +65,7 @@
           "type": "tab_item",
           "settings": {
             "label": "Beverages",
-            "icon": "\ud83e\udd64",
+            "icon": "🥤",
             "collection": "beverages",
             "collection_handle": "beverages"
           }
@@ -68,7 +74,7 @@
           "type": "tab_item",
           "settings": {
             "label": "Dairy",
-            "icon": "\ud83e\udd5b",
+            "icon": "🥛",
             "collection": "dairy-eggs",
             "collection_handle": "dairy-eggs"
           }
@@ -98,8 +104,8 @@
             "badge_text": "40% OFF",
             "button_text": "Shop Now",
             "image": "",
-            "link": "",
-            "title": "Banner 1"
+            "title": "Banner 1",
+            "link": ""
           }
         },
         "banner_2": {
@@ -111,8 +117,8 @@
             "badge_text": "50% OFF",
             "button_text": "Shop Now",
             "image": "",
-            "link": "",
-            "title": "Banner 2"
+            "title": "Banner 2",
+            "link": ""
           }
         },
         "banner_3": {
@@ -124,8 +130,8 @@
             "badge_text": "NEW",
             "button_text": "Shop Now",
             "image": "",
-            "link": "",
-            "title": "Banner 3"
+            "title": "Banner 3",
+            "link": ""
           }
         }
       },
@@ -145,64 +151,56 @@
           "type": "feature_card",
           "settings": {
             "title": "Onam specials",
-            "bg_color": "#DDF4A8",
-            "demo_image_url": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#DDF4A8"
           }
         },
         "card_2": {
           "type": "feature_card",
           "settings": {
             "title": "Sadya & payasam",
-            "bg_color": "#FFE58A",
-            "demo_image_url": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#FFE58A"
           }
         },
         "card_3": {
           "type": "feature_card",
           "settings": {
             "title": "Pookkalam & celebration",
-            "bg_color": "#FFC9B8",
-            "demo_image_url": "https://images.unsplash.com/photo-1604423043492-95d33ba90c3d?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#FFC9B8"
           }
         },
         "card_4": {
           "type": "feature_card",
           "settings": {
             "title": "Glam up for the festival",
-            "bg_color": "#CFE9FF",
-            "demo_image_url": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#CFE9FF"
           }
         },
         "card_5": {
           "type": "feature_card",
           "settings": {
             "title": "Fresh vegetables",
-            "bg_color": "#E7EEDA",
-            "demo_image_url": "https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#E7EEDA"
           }
         },
         "card_6": {
           "type": "feature_card",
           "settings": {
             "title": "Kerala snacks",
-            "bg_color": "#FFEDA8",
-            "demo_image_url": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#FFEDA8"
           }
         },
         "card_7": {
           "type": "feature_card",
           "settings": {
             "title": "Dairy delights",
-            "bg_color": "#EAF4DE",
-            "demo_image_url": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#EAF4DE"
           }
         },
         "card_8": {
           "type": "feature_card",
           "settings": {
             "title": "Home essentials",
-            "bg_color": "#FCEAEA",
-            "demo_image_url": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80"
+            "bg_color": "#FCEAEA"
           }
         }
       },
@@ -239,10 +237,10 @@
         "title": "Today's deals",
         "subtitle": "Daily fresh savings & discounts",
         "link_text": "See all",
+        "collection": "all",
         "preset_type": "deals",
         "products_to_show": 6,
-        "products_offset": 6,
-        "collection": "all"
+        "products_offset": 6
       }
     },
     "kerala_favourites": {
@@ -251,10 +249,10 @@
         "title": "Kerala favourites",
         "subtitle": "Authentic flavours from home",
         "link_text": "See all",
+        "collection": "all",
         "preset_type": "kerala",
         "products_to_show": 6,
-        "products_offset": 12,
-        "collection": "all"
+        "products_offset": 12
       }
     },
     "karthika_ai": {
@@ -264,49 +262,49 @@
           "type": "category",
           "settings": {
             "label": "Rice & Grains",
-            "icon": "\ud83c\udf5a"
+            "icon": "🍚"
           }
         },
         "cat_spices": {
           "type": "category",
           "settings": {
             "label": "Spices",
-            "icon": "\ud83c\udf36\ufe0f"
+            "icon": "🌶️"
           }
         },
         "cat_snacks": {
           "type": "category",
           "settings": {
             "label": "Snacks",
-            "icon": "\ud83c\udf6a"
+            "icon": "🍪"
           }
         },
         "cat_veg": {
           "type": "category",
           "settings": {
             "label": "Vegetables",
-            "icon": "\ud83e\udd6c"
+            "icon": "🥬"
           }
         },
         "cat_dairy": {
           "type": "category",
           "settings": {
             "label": "Dairy",
-            "icon": "\ud83e\udd5b"
+            "icon": "🥛"
           }
         },
         "cat_bev": {
           "type": "category",
           "settings": {
             "label": "Beverages",
-            "icon": "\ud83e\udd64"
+            "icon": "🥤"
           }
         },
         "cat_home": {
           "type": "category",
           "settings": {
             "label": "Household",
-            "icon": "\ud83e\uddf9"
+            "icon": "🧹"
           }
         },
         "need_breakfast": {
@@ -382,10 +380,10 @@
         "title": "New arrivals",
         "subtitle": "Freshly stocked groceries & specialities",
         "link_text": "See all",
+        "collection": "all",
         "preset_type": "new_arrivals",
         "products_to_show": 6,
-        "products_offset": 18,
-        "collection": "all"
+        "products_offset": 18
       }
     }
   },
