@@ -43,7 +43,7 @@ body{margin:0;overflow-x:clip}
 .k .slot[data-picture-slot=""]>img,.k .slot.k-cover>img,.k .ps>img{object-fit:cover}
 .k .slot:has(>img){overflow:hidden}
 .k .slot.pk:has(>img){padding:0}
-.k .ct .slot,.k .br .slot{border-radius:inherit}
+.k .ct .slot{border-radius:inherit}
 
 
 .k .lgc button{display:inline-flex;align-items:center;height:39.5px;padding:0 15.5px;border-radius:19.75px;background:#fff;font-size:14.5px;font-weight:600}
@@ -98,6 +98,53 @@ body{margin:0;overflow-x:clip}
 .app .scrn .st1:has([data-k-related]) .wl .slot{animation:none}
 .k .lr a{letter-spacing:-.045em}
 
+/* fix: discount badge stays clear of the heart */
+.k .sm .pc .of{left:6px;top:6px;padding:3px 6px;border-radius:9px;font-size:10px;line-height:13px;letter-spacing:-.01em;white-space:nowrap}
+
+/* photos fill their place */
+.k .pc .wl:has(.slot.pk>img){padding:0;overflow:hidden}
+.k .pc .wl .slot.pk:has(>img){position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none;border-radius:inherit;mix-blend-mode:normal}
+.k .slot.pk>img{width:100%;height:100%;object-fit:cover}
+.app .gal:has(.slot.pk>img){height:auto;padding:8px 14px 24px}
+.app .gal:has(.slot.pk>img):after{display:none}
+.app .gal .slot.pk:has(>img){width:100%!important;aspect-ratio:4/3!important;border-radius:28px;mix-blend-mode:normal}
+.app .gal:has(.slot.pk>img) .zm{right:24px;bottom:34px;z-index:2}
+.app .gal:has(.slot.pk>img) .of{left:24px;top:18px;z-index:2}
+.k .ths0>*:has(img){padding:0;overflow:hidden}
+.k .ph0:has(img),.k .tw0:has(img){padding:0;overflow:hidden}
+.k .ths0 .slot.pk:has(>img),.k .ph0 .slot.pk:has(>img),.k .tw0 .slot.pk:has(>img),.k .ca .th .slot.pk:has(>img){width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:inherit;mix-blend-mode:normal}
+.k-over .slot.pk>img{object-fit:contain}
+
+/* ---- third version: Home blocks and categories ---- */
+.k .hcp a{flex:none;display:inline-flex;align-items:center;height:33px;padding:0 13px;border-radius:17px;background:#fff;font-size:12.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:background .2s,color .2s}.k .hcp a.on{background:var(--leaf);color:#fff}
+/* a chip is open: the rest of Home waits */
+.app .k-chip>main>.shopify-section:not(:has([data-k-chips])){display:none}
+.app .hm>main>.shopify-section:has([data-k-chips]){position:relative;z-index:1}
+.k-gh{display:block;height:180px;border-radius:19px;background:#e6efe0}
+.k-wait{opacity:.45;transition:opacity .2s;pointer-events:none}
+.k .bwm a{position:relative;flex:none;color:#2f4a3a;font-size:11px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.k .bwm a{display:flex;flex-direction:column;align-items:center;width:71px;min-height:85px;box-sizing:border-box;padding:7px 2px 5px;border-radius:20px 20px 0 0;transition:background .25s}
+.k .bwm a.on{color:var(--leaf);font-weight:750}
+.k .bwm a:before,.k .bwm a:after{content:"";position:absolute;bottom:0;width:16px;height:16px;opacity:0}.k .bwm a:before{left:-16px;background:radial-gradient(circle at 0 0,rgba(244,248,241,0) 15.5px,var(--page) 16px)}.k .bwm a:after{right:-16px;background:radial-gradient(circle at 100% 0,rgba(244,248,241,0) 15.5px,var(--page) 16px)}.k .bwm a.on:before,.k .bwm a.on:after{opacity:1}
+.k .bwl a{position:relative;display:block;width:70px;box-sizing:border-box;margin:0 5px 2px;padding:7px 2px;border-radius:18px;text-align:center;font-size:11px;line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#2f4a3a;transition:background .25s}.k .bwl a.on{font-weight:750}
+.k .bwf a{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:17px;background:#fff;font-size:12.5px;font-weight:650;letter-spacing:-.01em;box-shadow:0 2px 8px rgba(3,56,31,.05)}
+.k .bws h2 a{color:inherit}.k .bws .ghx span{height:183px;box-sizing:border-box}.k .bws .gr[hidden]{display:none}
+/* the category page stays still, its lists scroll */
+.app.k.phone:has(.bwx){height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.app.k.phone:has(.bwx)>.scrn{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;background:var(--page)}
+.app.k.phone:has(.bwx)>.scrn>main,.app.k.phone:has(.bwx)>.scrn>main>.shopify-section:has(.bwx){display:flex;flex-direction:column;flex:1;min-height:0}
+.app.k.phone:has(.bwx)>.scrn>main>.shopify-section:not(:has(.bwx)),.app.k.phone:has(.bwx)>.scrn>#shopify-section-karthika-header,.app:has(.bwx) .sp2{display:none}
+.app .bwh .sst{position:relative;top:auto;transform:none}
+/* small packs in the "view all" buttons: a real photo fills its circle */
+.k .v3 i:has(img) .slot{width:100%!important;height:100%!important;border-radius:50%}
+/* back to top is above the page, not inside the bar */
+.app .upb{position:fixed;left:50%}
+.app:has(.bwx) .upb{top:210px}
+.app main>.shopify-section:has(>.mom,>[data-k-moments],>.stg,>.ssn,>.pcs,>.ais0,>.exp){min-width:0}
+.k .byt button.kp{width:100%}
+@media (prefers-reduced-motion:reduce){.k-wait{transition:none}}
+
+/* ---------- this store: text pages, motion, small fixes ---------- */
 /* ---------- store pages: text written in Shopify, in the look of the design ---------- */
 .k .k-rte h2,.k .k-rte h3,.k .k-rte h4{margin:22.25px 0 7px;font-size:18.25px;font-weight:700;letter-spacing:-.025em}
 .k .k-rte h3,.k .k-rte h4{font-size:14.75px}
@@ -123,33 +170,16 @@ body{margin:0;overflow-x:clip}
 .k .shopify-policy__title h1{margin:0;font-size:36px;line-height:.98;font-weight:750;letter-spacing:-.05em;color:var(--mango)}
 .k .shopify-policy__body{position:relative;margin-top:-50px;padding:29.25px 13.75px 24px;border-radius:27.5px 27.5px 0 0;background:var(--page)}
 .k .kx-ans.k-rte p{line-height:inherit}
-
 /* the design has these on the page itself, Shopify puts a section around them */
 .app .scroll>main:not([data-template="index"]):has(+.shopify-section>.ft){padding-bottom:29.25px}
 .k .catx .sst{padding-top:4px}
 .app main>.shopify-section:has(>[data-k-live]>.kx-free){display:flex;flex-direction:column}
 .k .bk>.k-rte p{line-height:1.5}
 .app .scroll>main[data-template="index"]{display:block}
-.k .sm .pc .of{left:6px;top:6px;padding:3px 6px;border-radius:9px;font-size:10px;line-height:13px;letter-spacing:-.01em;white-space:nowrap}
-
 /* ---- photos of the store fill their box ---- */
-.k .pc .wl:has(.slot.pk>img){padding:0;overflow:hidden}
-.k .pc .wl .slot.pk:has(>img){position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none;border-radius:inherit;mix-blend-mode:normal}
-.k .slot.pk>img{width:100%;height:100%;object-fit:cover}
-.app .gal:has(.slot.pk>img){height:auto;padding:8px 14px 24px}
-.app .gal:has(.slot.pk>img):after{display:none}
-.app .gal .slot.pk:has(>img){width:100%!important;aspect-ratio:4/3!important;border-radius:28px;mix-blend-mode:normal}
-.app .gal:has(.slot.pk>img) .zm{right:24px;bottom:34px;z-index:2}
-.app .gal:has(.slot.pk>img) .of{left:24px;top:18px;z-index:2}
-.k .ths0>*:has(img){padding:0;overflow:hidden}
-.k .ph0:has(img),.k .tw0:has(img){padding:0;overflow:hidden}
-.k .ths0 .slot.pk:has(>img),.k .ph0 .slot.pk:has(>img),.k .tw0 .slot.pk:has(>img),.k .ca .th .slot.pk:has(>img){width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:inherit;mix-blend-mode:normal}
-.k-over .slot.pk>img{object-fit:contain}
-
 /* the slot is a grid: without this a tall photo keeps its own height and shows only its top */
 .k .slot.pk:has(>img){position:relative}
 .k .slot.pk>img{position:absolute;inset:0}
-
 /* ---- production fixes ---- */
 .k .ft .cols h3{color:#ffd06a}
 /* endless motion rests while nobody sees it. karthika.js puts k-off on parts that are off the screen */

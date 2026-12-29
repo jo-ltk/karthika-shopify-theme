@@ -43,6 +43,7 @@
 </div>
 <p class="cn" style="margin: 3.5px 0 17.25px"><a class="lk" href="{{ routes.collections_url }}">Continue shopping</a></p>
 {%- if section.settings.collection != blank -%}<section class="st1 stl gow"><div class="ch"><div><h2>Goes well with your items</h2></div></div><div class="rl sm fre">{%- for product in section.settings.collection.products limit: 8 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div></section>{%- endif -%}
+{%- if section.settings.small != blank and section.settings.small.products_count > 0 -%}<section class="st1 stl tny"><div class="ch"><div><h2>Before you check out</h2><p>{{ section.settings.small_text | escape }}</p></div></div><div class="rl sm fre">{%- for product in section.settings.small.products limit: 9 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div></section>{%- endif -%}
 {%- if section.settings.gift -%}{%- assign a = cart.attributes -%}
 <section class="bk"><h2>Delivery and gift</h2><div class="op"><label><input type="radio" name="who" value="For me" data-k-attr="Send as"{% if a['Send as'] != 'Gift' %} checked{% endif %}><span><span class="ic" aria-hidden="true">&#xe2c4;</span>Deliver to me</span></label><label><input class="gf0" type="radio" name="who" value="Gift" data-k-attr="Send as"{% if a['Send as'] == 'Gift' %} checked{% endif %}><span><span class="ic" aria-hidden="true">&#xe276;</span>Send as a gift</span></label></div><div class="gift fgr"><label class="fi">Recipient name<span class="bx0"><input type="text" placeholder="Full name" data-k-attr="Gift for" value="{{ a['Gift for'] | escape }}"></span></label><label class="fi">Recipient phone<span class="bx0"><input type="tel" placeholder="Phone number" data-k-attr="Gift phone" value="{{ a['Gift phone'] | escape }}"></span></label><label class="fi ta">Gift message<span class="bx0"><textarea placeholder="Write a short message" data-k-attr="Gift message">{{ a['Gift message'] | escape }}</textarea></span></label></div></section>
 {%- endif -%}
@@ -127,6 +128,18 @@
       "id": "cod",
       "label": "Show cash on delivery",
       "default": true
+    },
+    {
+      "type": "collection",
+      "id": "small",
+      "label": "Before you check out, collection",
+      "info": "For example an automated collection: price under $3 and in stock."
+    },
+    {
+      "type": "text",
+      "id": "small_text",
+      "label": "Text",
+      "default": "Small items under $3"
     }
   ]
 }

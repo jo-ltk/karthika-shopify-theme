@@ -1,7 +1,7 @@
 {%- comment -%} What are you cooking? Dishes come from the metaobject type in the settings: fields name (text), words (text, separated by commas), groups are read from "products_1".."products_3" (list of products) with "title_1".."title_3". {%- endcomment -%}
 <section class="air mini" id="ai">{% render 'karthika-ball', icon: 'basket' %}<h2>What are you <b>cooking?</b></h2>
 <form class="askb gl"{% if section.settings.dish_url != blank %} data-dish-url="{{ section.settings.dish_url | escape }}"{% endif %}>{%- if section.settings.dish_url != blank -%}<label class="cam"><span class="ic" aria-hidden="true">&#xe10e;</span><input type="file" accept="image/*" aria-label="Add a dish photo"></label>{%- endif -%}<input type="text" aria-label="What are you cooking?" placeholder="{{ section.settings.example | escape }}"><button class="ask1" type="submit">Ask</button></form>
-<div class="cps">{%- assign quick = section.settings.quick | split: ',' -%}{%- for dish in quick limit: 3 -%}<button class="cp gl" type="button" data-k-dish="{{ dish | strip | escape }}">{{ dish | strip | escape }}</button>{%- endfor -%}</div>
+<div class="cps">{%- assign quick = section.settings.quick | split: ',' -%}{%- for dish in quick limit: 3 -%}{%- capture art -%}{% render 'karthika-art-name', text: dish %}{%- endcapture -%}{%- assign art = art | strip -%}{%- assign food = art | slice: 0, 2 -%}<button class="cp gl" type="button" data-k-dish="{{ dish | strip | escape }}">{%- if food == 'f-' -%}{% render 'karthika-art', name: art %}{%- endif -%}{{ dish | strip | escape }}</button>{%- endfor -%}</div>
 {%- assign dishes = metaobjects[section.settings.dish_type].values -%}
 {%- if dishes.size > 0 -%}
 <script type="application/json" data-k-dishes>[

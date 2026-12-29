@@ -11,7 +11,7 @@
   if block.settings.until != blank and block.settings.until < today
     assign ok = false
   endif
--%}{%- if ok -%}{%- assign first = false -%}{%- if shown == 0 -%}{%- assign first = true -%}{%- endif -%}{%- assign shown = shown | plus: 1 -%}<div class="k-slide">{% render 'karthika-poster', block: block, first: first %}</div>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+-%}{%- if ok -%}{%- assign first = false -%}{%- if shown == 0 -%}{%- assign first = true -%}{%- endif -%}{%- assign shown = shown | plus: 1 -%}<div class="k-slide" data-tone="{%- case block.settings.design -%}{%- when 'new-year' -%}#cfe9c4{%- when 'pongal' -%}#ffdf8f{%- when 'breakfast', 'rice', 'snacks' -%}#ffe2b4{%- when 'vegetables', 'weekend' -%}#d2f0bf{%- when 'christmas', 'chinese-new-year', 'national-day' -%}#ffd3cf{%- when 'deepavali', 'celebration' -%}#e3d8f6{%- when 'hari-raya' -%}#cdeeea{%- else -%}#ffe7ae{%- endcase -%}">{% render 'karthika-poster', block: block, first: first %}</div>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 {%- if shown > 0 -%}<section class="psw" aria-label="Posters"><div class="rl pr0" tabindex="0" aria-label="Season posters" data-k-slides="4600">{{ list }}</div>{%- if shown > 1 -%}<div class="dots" aria-hidden="true">{%- for i in (1..shown) -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}</div>{%- endif -%}</section>{%- endif -%}
 {% schema %}
 {

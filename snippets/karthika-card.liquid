@@ -5,6 +5,7 @@
   @param {boolean} [lead] - true for the first card of a list page
   @param {string} [sizes] - how wide the photo is shown
   @param {boolean} [unit] - true shows the unit price after the pack size
+  @param {boolean} [try] - true for a less known product between the best sellers
 {%- enddoc -%}
 {%- liquid
   assign shown = sizes | default: '(min-width: 430px) 125px, 29vw'
@@ -19,7 +20,7 @@
   endif
 -%}
 <article class="pc{% unless product.available %} sold{% endunless %}" style="--t: #f0f6ec"{% if product.available and choose == false %} data-variant="{{ v.id }}"{% endif %}>
-  {%- if cut > 0 -%}<span class="of">{{ cut }}% OFF</span>{%- endif -%}
+  {%- if cut > 0 -%}<span class="of">{{ cut }}% OFF</span>{%- elsif try -%}<span class="bdg try">Try this</span>{%- elsif product.tags contains 'bestseller' -%}<span class="bdg">Bestseller</span>{%- elsif product.tags contains 'new' -%}<span class="bdg nw">New</span>{%- endif -%}
   <button class="hb" type="button" aria-label="Save {{ product.title | escape }}" aria-pressed="false" data-k-heart="{{ product.handle }}"><span class="ic" aria-hidden="true">&#xe2a8;</span></button>
   <a class="wl" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{% render 'karthika-pic', image: product.featured_image, width: 'var(--pw, 63.75px)', px: 320, sizes: shown, first: first, lead: lead, seed: product.id, alt: '' %}</a>
   {%- if product.available -%}
@@ -32,5 +33,5 @@
     <div class="sx">SOLD OUT</div>
   {%- endif -%}
   <a class="pn2" href="{{ product.url }}">{{ product.title | escape }}</a>
-  <div class="pb"><small>{% render 'karthika-size', product: product, variant: v %}{% if unit %}{%- capture per -%}{% render 'karthika-unit', product: product, variant: v %}{%- endcapture -%}{%- assign per = per | strip -%}{% if per != blank %}, {{ per | replace: ' / ', '/' }}{% endif %}{% endif %}<b>{% if product.available %}In stock{% else %}Sold out{% endif %}</b></small><strong>{% if cut > 0 %}<s>{{ v.compare_at_price | money }}</s>{% endif %}{{ v.price | money }}</strong></div>
+  <div class="pb"><small>{%- capture pack -%}{% render 'karthika-size', product: product, variant: v %}{%- endcapture -%}{%- assign pack = pack | strip -%}{{ pack }}{% if unit %}{%- capture per -%}{% render 'karthika-unit', product: product, variant: v %}{%- endcapture -%}{%- assign per = per | strip -%}{% if per != blank and pack.size < 8 %}<i class="upx">, {{ per | replace: ' / ', '/' }}</i>{% endif %}{% endif %}<b>{% if product.available %}In stock{% else %}Sold out{% endif %}</b></small><strong>{% if cut > 0 %}<s>{{ v.compare_at_price | money }}</s>{% endif %}{{ v.price | money }}</strong></div>
 </article>

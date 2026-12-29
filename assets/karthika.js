@@ -49,6 +49,8 @@
     c.classList.toggle('sm', small);
     if (o) o.hidden = !small;
   };
+  /* back to top: only on the way up on a long page */
+  const showTop = (on) => $('.upb', app)?.classList.toggle('on', !!on);
   let lastY = Math.max(0, scrollY);
   const paintScroll = () => {
     const y = Math.max(0, scrollY), d = y - lastY;
@@ -57,6 +59,7 @@
     if (Math.abs(d) >= 6 || y < 6) lastY = y;
     page.classList.toggle('stuck', y > 104);
     if (d >= 6) barOpen = false;
+    if (Math.abs(d) >= 6 || y < 600) showTop(d < 0 && y > 1000);
     paintBar(page.classList.contains('min'));
   };
   addEventListener('scroll', paintScroll, { passive: true });
@@ -132,7 +135,7 @@
   const start = readJSON('[data-k-cart]') || { count: 0, total: 0, q: {} };
   const have = { ...start.q };      // what Shopify has, by variant id
   const want = { ...start.q };      // what the shopper asked for
-  let count = start.count;
+  let count = start.count, sum = start.total;
   const LIVE = () => [...new Set($$('[data-k-live]').map((e) => e.dataset.kLive))];
 
   const paintCards = () => {
@@ -170,11 +173,14 @@
         if (o && o.innerHTML !== n.innerHTML) o.innerHTML = n.innerHTML;
         if (o && o.hidden !== n.hidden) o.hidden = n.hidden;
       });
+      const way = $('[data-k-far]', doc), was = $(`[data-k-live="${id}"] [data-k-far]`);
+      if (way && was) { was.className = way.className; was.style.cssText = way.style.cssText; }
       const bar = $('[data-k-free]', doc), old = $(`[data-k-live="${id}"] [data-k-free]`);
       if (bar && old) { old.className = bar.className; $('b', old).textContent = $('b', bar).textContent; $('.kx-fl', old).style.cssText = $('.kx-fl', bar).style.cssText; }
       fresh = readJSON('[data-k-cart]', doc) || fresh;
     });
     if (!fresh) return;
+    sum = fresh.total;
     Object.keys(have).forEach((k) => delete have[k]);
     Object.assign(have, fresh.q);
     if (!busy.size) { Object.keys(want).forEach((k) => delete want[k]); Object.assign(want, fresh.q); }
@@ -480,6 +486,188 @@
     if (src) v.play().catch(() => {});
   };
 
+  /* ---------- products of a collection, without the page around them ---------- */
+  const kept = new Map();
+  const shelf = (url, kind = 'shelf', extra = '') => {
+    const u = new URL(url, location.origin); u.searchParams.set('section_id', 'karthika-' + kind);
+    new URLSearchParams(extra).forEach((v, k) => u.searchParams.set(k, v));
+    const key = u.href;
+    if (!kept.has(key)) kept.set(key, fetch(key).then((r) => { if (!r.ok) throw new Error('shelf'); return r.text(); }).catch((e) => { kept.delete(key); throw e; }));
+    return kept.get(key).then((h) => {
+      const box = $('[data-k-shelf]', new DOMParser().parseFromString(h, 'text/html'));
+      return box ? { cards: $$('.pc', box), count: +box.dataset.count, pages: +box.dataset.pages } : { cards: [], count: 0, pages: 0 };
+    });
+  };
+  const repaint = () => { paintCards(); paintWish(); };
+
+  /* ---------- Home: chips under the search change the shelves below ---------- */
+  let chipNo = 0;
+  const chip = async (b) => {
+    const me = ++chipNo, wrap = b.closest('[data-k-chips]'), key = b.dataset.kChip;
+    $$('[data-k-chip]', wrap).forEach((x) => x.classList.toggle('on', x === b));
+    $('.hmv', app)?.remove();
+    page.classList.toggle('k-chip', !!key); page.classList.toggle('hm-x', !!key);
+    if (!key) { const p = $('.pr0', app), i = p ? Math.round(p.scrollLeft / (p.children[1] ? p.children[1].offsetLeft - p.children[0].offsetLeft : 1)) : 0; page.style.setProperty('--hz', p?.children[i]?.dataset.tone || ''); return; }
+    page.style.setProperty('--hz', b.dataset.tone);
+    const box = document.createElement('div'); box.className = 'hmv';
+    const top = document.createElement('div'); top.className = 'hmh';
+    const t = document.createElement('div'), h = document.createElement('h1'), p = document.createElement('p'), i = new Image();
+    h.textContent = key; p.textContent = b.dataset.text; t.append(h, p); i.alt = ''; i.src = b.dataset.pic; top.append(t, i); box.append(top);
+    const back = document.createElement('button'); back.type = 'button'; back.className = 'lm'; back.textContent = 'Back to all products';
+    back.addEventListener('click', () => { chip($('[data-k-chip=""]', wrap)); scrollTo(0, 0); });
+    const list = JSON.parse(b.dataset.shelves || '[]').map(([name, url]) => {
+      const s = document.createElement('section'), g = document.createElement('div'), n = document.createElement('h2');
+      s.className = 'hsec'; n.textContent = name; g.className = 'gr sm'; g.innerHTML = '<span class="k-gh"></span>'.repeat(3); s.append(n, g); box.append(s);
+      return shelf(url).then((d) => { if (me !== chipNo) return; if (d.cards.length) { g.replaceChildren(...d.cards); repaint(); } else s.remove(); }).catch(() => s.remove());
+    });
+    box.append(back); (wrap.closest('.shopify-section') || wrap).after(box);
+    await Promise.all(list);
+  };
+  const chipsReady = () => { if ($('[data-k-chips]', app)) page.classList.add('hm', 'hp'); };
+
+  /* ---------- Home: breakfast, lunch, chai time, dinner. Opens the one that fits the hour in Singapore ---------- */
+  const openMoment = (n) => $$('[data-k-moment]', app).forEach((m, i) => { m.hidden = i !== n; });
+  const moments = () => {
+    const all = $$('[data-k-moment]', app);
+    if (!all.length) return;
+    const h = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Singapore' }).format(new Date());
+    const n = all.findIndex((m) => { const a = +m.dataset.from, b = +m.dataset.to; return a < b ? h >= a && h < b : h >= a || h < b; });
+    openMoment(Math.max(0, n));
+    const t = $('.stt', app), on = t && $('.on', t);
+    if (on) t.scrollLeft = on.offsetLeft - (t.clientWidth - on.offsetWidth) / 2;
+  };
+
+  /* ---------- Home: one colour block, many aisles ---------- */
+  let stageNo = 0;
+  const stage = async (b) => {
+    const me = ++stageNo, box = b.closest('[data-k-stage]'), row = b.parentNode, d = b.dataset, head = $('.sth', box), grid = $('[data-k-stage-grid]', box), all = $('.vap', box);
+    $$('[data-k-aisle]', row).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
+    box.style.setProperty('--c1', d.bg); box.style.setProperty('--c2', d.ink);
+    $('h2', head).textContent = d.title; $('p', head).textContent = d.text;
+    const im = $('.stp img', head); im.removeAttribute('srcset'); im.src = d.pic;
+    head.classList.toggle('pB', head.classList.contains('pA')); head.classList.toggle('pA', !head.classList.contains('pB'));
+    all.href = d.kAisle; $('[data-k-stage-all]', all).textContent = d.all;
+    grid.classList.add('k-wait');
+    try {
+      const got = await shelf(d.kAisle);
+      if (me !== stageNo) return;
+      grid.replaceChildren(...got.cards); repaint();
+      $$('.v3 i', all).forEach((x, i) => { const p = $('.wl .slot', got.cards[i + 3] || got.cards[i]); if (p) { const c = p.cloneNode(true); c.style.width = '15px'; c.style.height = '21px'; x.replaceChildren(c); } });
+    } catch { location.href = d.kAisle; return; }
+    grid.classList.remove('k-wait');
+  };
+
+  /* ---------- Home: keep exploring. 12 more, five times at most ---------- */
+  const explore = async (b) => {
+    const box = b.closest('[data-k-explore]'), grid = $('[data-k-explore-grid]', box), total = +box.dataset.count;
+    if (b.dataset.busy) return;
+    b.dataset.busy = '1';
+    const seen = new Set($$('[data-k-heart]', grid).map((x) => x.dataset.kHeart)), turn = +(box.dataset.turn || 0), pages = Math.max(1, Math.ceil(total / 12)), day = Math.floor(Date.now() / 864e5);
+    try {
+      const got = await shelf(box.dataset.kExplore, 'more', 'page=' + ((day * 7 + turn) % pages + 1));
+      grid.append(...got.cards.filter((c) => !seen.has($('[data-k-heart]', c)?.dataset.kHeart))); repaint();
+      box.dataset.turn = turn + 1;
+      $('.exn', box).textContent = 'You have seen ' + grid.children.length + ' of ' + total.toLocaleString('en');
+      if (turn + 1 >= Math.min(5, pages)) { b.hidden = true; $('a.lm', box).hidden = false; }
+    } catch { say('More products could not load. Please try again.', true); }
+    delete b.dataset.busy;
+  };
+
+  /* ---------- categories: one long aisle ---------- */
+  let eye = null, hold = 0, only = {};
+  const wish2 = () => new URLSearchParams(only).toString();
+  const fill = async (sec) => {
+    if (sec.dataset.got) return;
+    sec.dataset.got = '1';
+    const grid = $('.gr', sec), ghost = $('.ghx', sec), more = $('[data-k-shelf-more]', sec), none = $('.bwn', sec), key = wish2();
+    try {
+      const d = await shelf(sec.dataset.url, 'shelf', key);
+      if (key !== wish2()) return;
+      grid.replaceChildren(...d.cards); grid.hidden = !d.cards.length; ghost?.remove();
+      none.hidden = d.cards.length > 0; $('h2 small', sec).hidden = !!key || !sec.dataset.no;
+      if (more) { more.hidden = d.count < 7; delete more.dataset.page; }
+      repaint();
+    } catch { delete sec.dataset.got; }
+  };
+  const seeRow = (row, on, soft) => row && on && row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: soft && !calm() ? 'smooth' : 'auto' });
+  const markSub = (box, sec) => {
+    const no = sec.dataset.no || '0', bar = $('.bwl', box);
+    $$('[data-k-sub]', box).forEach((x) => { const on = x.dataset.kSub === no; if (on === x.classList.contains('on')) return; x.classList.toggle('on', on); if (on) { x.setAttribute('aria-current', 'true'); bar.scrollTo({ top: Math.max(0, x.offsetTop - bar.clientHeight * 0.32), behavior: calm() ? 'auto' : 'smooth' }); } else x.removeAttribute('aria-current'); });
+  };
+  const toSub = (box, no, soft) => {
+    const list = $('.bwr', box), sec = no === '0' ? $('.bws', box) : $(`.bws[data-no="${no}"]`, box);
+    if (!sec) return false;
+    hold = Date.now() + (soft ? 900 : 300); markSub(box, sec); fill(sec);
+    list.scrollTo({ top: no === '0' ? 0 : sec.offsetTop - 2, behavior: soft && !calm() ? 'smooth' : 'auto' });
+    return true;
+  };
+  const browser = () => {
+    const box = $('[data-k-browser]', app);
+    if (!box) return;
+    only = {}; eye?.disconnect();
+    const list = $('.bwr', box), secs = $$('.bws', box);
+    seeRow($('.bwm', box), $('.bwm .on', box));
+    eye = new IntersectionObserver((all) => all.forEach((x) => { if (x.isIntersecting) fill(x.target); }), { root: list, rootMargin: '700px 0px' });
+    secs.forEach((s) => eye.observe(s));
+    if (+box.dataset.start) toSub(box, box.dataset.start);
+    [list, $('.bwl', box)].forEach((b) => b.addEventListener('scroll', () => {
+      const y = Math.max(0, Math.min(b.scrollTop, b.scrollHeight - b.clientHeight)), d = y - (b.lastY || 0);
+      if (Math.abs(d) >= 6) { b.lastY = y; if (d > 0) barOpen = false; paintBar(d > 0 && y > 6); if (b === list) { $('[data-k-sort-list]', box).hidden = true; showTop(d < 0 && y > 900); } }
+      if (b !== list || Date.now() < hold) return;
+      let now = secs[0]; secs.forEach((s) => { if (s.offsetTop - 90 <= y) now = s; }); markSub(box, now);
+    }, { passive: true }));
+    repaint();
+  };
+  const refill = (box) => {
+    $$('.bws', box).forEach((s) => { delete s.dataset.got; });
+    $$('[data-k-only]', box).forEach((b) => { const [k] = b.dataset.kOnly.split('='), on = k in only; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    $('.bwr', box).scrollTo(0, 0);
+    const near = $('.bwr', box); $$('.bws', box).forEach((s) => { eye.unobserve(s); eye.observe(s); }); near.dispatchEvent(new Event('scroll'));
+  };
+  /* another main category: only this part of the page changes, the address changes with it */
+  const mainTo = async (href, push = true) => {
+    const box = $('[data-k-browser]', app), u = new URL(href, location.origin);
+    box.classList.add('k-wait');
+    try {
+      const ask = new URL(u); ask.searchParams.set('section_id', box.dataset.kBrowser);
+      const r = await fetch(ask), fresh = r.ok && $('[data-k-browser]', new DOMParser().parseFromString(await r.text(), 'text/html'));
+      if (!fresh) { location.href = href; return; }
+      const strip = $('.bwm', box).scrollLeft;
+      box.replaceWith(fresh); $('.bwm', fresh).scrollLeft = strip;
+      if (push) history.pushState({ k: 1 }, '', u);
+      document.title = document.title.replace(box.dataset.title, fresh.dataset.title);
+      browser(); seeRow($('.bwm', fresh), $('.bwm .on', fresh), true); showTop(false); barOpen = true; paintBar(false);
+    } catch { location.href = href; }
+  };
+  addEventListener('popstate', () => { if ($('[data-k-browser]', app) && !location.hash) mainTo(location.href, false); });
+
+  /* ---------- cart bar: a short poster with a real offer, then the bar again ---------- */
+  { const el = $('[data-k-ad]', app), list = readJSON('[data-k-ads]') || [], free = el ? +el.dataset.free : 0;
+    let old = null, at = 0, turn = -1, on = false;
+    const show = (a) => {
+      const bar = $('.dk2 .ca', app), up = bar.classList.contains('sm');
+      on = true; at = Date.now();
+      if (up) { barOpen = true; paintBar(true); }
+      const im = $('img', el); im.src = a.im; $('b', el).textContent = a.t; $('small', el).textContent = a.s;
+      el.style.background = a.bg; el.style.color = a.ink; el.classList.toggle('ad-free', !!a.party);
+      void el.offsetWidth; el.classList.add('on');
+      setTimeout(() => { el.classList.remove('on'); on = false; }, 2300);
+      if (up) setTimeout(() => { barOpen = false; paintBar(page.classList.contains('min')); }, 3300);
+    };
+    const add = () => ({ t: 'Free delivery', s: 'Add ' + money(Math.max(1, free - sum)) + ' more to get it', im: el.dataset.box, bg: '#d6f0c6', ink: '#03381f' });
+    const won = () => ({ t: 'Free delivery!', s: 'Your order is above ' + money(free).replace('.00', ''), im: el.dataset.box, bg: '#ffc23c', ink: '#03381f', party: true });
+    if (el) setInterval(() => {
+      const was = old; old = sum;
+      const bar = $('.dk2 .ca', app);
+      if (was === null || !sum || !count || on || calm() || document.hidden || !bar.offsetParent) { if (was === null) at = Date.now(); return; }
+      if (free && sum > free && was <= free) return show(won());
+      if (free && !was) return show(add());
+      if (Date.now() - at < 12000 || bar.classList.contains('sm')) return;
+      const l = list.filter((x) => !want[x.id]).concat(free ? [sum > free ? won() : add()] : []);
+      if (l.length) { turn = (turn + 1) % l.length; show(l[turn]); }
+    }, 500); }
+
   /* ---------- one listener for every tap ---------- */
   document.addEventListener('click', async (e) => {
     const t = e.target;
@@ -492,6 +680,41 @@
         if (!calm()) { c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
       }
       return change(c.dataset.variant, plus ? 1 : -1);
+    }
+    /* Home and categories */
+    const ch = t.closest('[data-k-chip]');
+    if (ch) { e.preventDefault(); return chip(ch); }
+    const mt = t.closest('[data-k-moment-tab]');
+    if (mt) return openMoment(+mt.dataset.kMomentTab);
+    const ai = t.closest('[data-k-aisle]');
+    if (ai) return stage(ai);
+    const ex = t.closest('[data-k-explore-more]');
+    if (ex) return explore(ex);
+    if (t.closest('[data-k-top]')) { const l = $('.bwr', app); showTop(false); return (l || window).scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
+    const bx = t.closest('[data-k-browser]');
+    if (bx && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
+      const sub = t.closest('[data-k-sub]'), main = t.closest('[data-k-main]'), so = t.closest('[data-k-sorts]'), pick2 = t.closest('[data-sort]'), on = t.closest('[data-k-only]'), more = t.closest('[data-k-shelf-more]'), menu = $('[data-k-sort-list]', bx);
+      if (sub && toSub(bx, sub.dataset.kSub, true)) { e.preventDefault(); return; }
+      if (main) { e.preventDefault(); return mainTo(main.href); }
+      if (so) { menu.hidden = !menu.hidden; so.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); return; }
+      if (pick2) {
+        if (pick2.dataset.sort) only.sort_by = pick2.dataset.sort; else delete only.sort_by;
+        $$('[data-sort]', menu).forEach((x) => x.classList.toggle('on', x === pick2)); menu.hidden = true;
+        const b = $('[data-k-sorts]', bx); b.firstChild.textContent = pick2.textContent; b.classList.toggle('on', !!pick2.dataset.sort); b.setAttribute('aria-expanded', 'false');
+        return refill(bx);
+      }
+      if (on) { const [k, v] = on.dataset.kOnly.split('='); if (k in only) delete only[k]; else only[k] = v; return refill(bx); }
+      if (more) {
+        if (more.dataset.busy) return;
+        more.dataset.busy = '1';
+        const sec = more.closest('.bws'), n = +(more.dataset.page || 0) + 1;
+        try {
+          const d = await shelf(sec.dataset.url, 'more', [wish2(), 'page=' + n].filter(Boolean).join('&'));
+          if (n === 1) $('.gr', sec).replaceChildren(...d.cards); else $('.gr', sec).append(...d.cards);
+          more.dataset.page = n; more.hidden = n >= d.pages; repaint();
+        } catch { location.href = sec.dataset.url; }
+        delete more.dataset.busy; return;
+      }
     }
     const heart = t.closest('[data-k-heart]');
     if (heart) { e.preventDefault(); wish.toggle(heart.dataset.kHeart); paintWish(); if (heart.closest('[data-k-wish-grid]')) wishPage(); return; }
@@ -513,8 +736,8 @@
     const set = t.closest('[data-k-add-set]');
     if (set) {
       e.preventDefault();
-      pour($$('.tgx .slot', set.closest('.tgr')));
-      try { await addMany(set.dataset.kAddSet.split(',').filter(Boolean).map((id) => ({ id }))); } catch (x) { say(x.message, true); }
+      pour($$('.tgx .slot, .byg .slot', set.closest('.tgr, .byt')));
+      try { const l = set.dataset.kAddSet.split(',').filter(Boolean); await addMany(l.map((id) => ({ id }))); if (set.closest('.byt')) say(plural(l.length) + ' added'); } catch (x) { say(x.message, true); }
       return;
     }
     if (t.closest('[data-k-dish-close]')) return closeDish();
@@ -759,6 +982,8 @@
       [...h.children].forEach((c, i) => c.style.setProperty('--d', calm() ? 0 : Math.max(-1, Math.min(1, i - x)).toFixed(3)));
       const end = h.scrollLeft + h.clientWidth > h.scrollWidth - 6, n = end ? dots.length - 1 : Math.round(x);
       dots.forEach((d, i) => d.classList.toggle('on', i === n));
+      const tone = h.children[n]?.dataset.tone;
+      if (tone && !page.classList.contains('k-chip')) page.style.setProperty('--hz', tone);
     };
     let stop = false, hidden = false;
     if (window.IntersectionObserver) new IntersectionObserver((l) => { hidden = !l[l.length - 1].isIntersecting; }).observe(h);
@@ -781,7 +1006,21 @@
     paintCards(); paintWish(); paintCount(count);
   };
   opening(); boot(); wishPage(); panel(); measure();
-  { const r = $('[data-k-related]'); if (r) fetch(r.dataset.kRelated).then((x) => (x.ok ? x.text() : '')).then((h) => { const n = $('section', new DOMParser().parseFromString(h, 'text/html')); if (n) { r.replaceChildren(n); boot(r); } }).catch(() => {}); }
+  /* product page: "goes well with" also fills "buy together" */
+  $$('[data-k-related]').forEach((r) => fetch(r.dataset.kRelated).then((x) => (x.ok ? x.text() : '')).then((h) => {
+    const doc = new DOMParser().parseFromString(h, 'text/html'), n = $('section', doc), two = $('[data-k-two]', doc), set = $('[data-k-set]');
+    if (n) { r.replaceChildren(n); boot(r); }
+    const more = two ? [...two.content.children] : [];
+    if (set && more.length === 2) {
+      const b = $('[data-k-add-set]', set);
+      $('.byg', set).append(...more);
+      b.dataset.kAddSet = [b.dataset.kAddSet, ...more.map((x) => x.dataset.id)].join(',');
+      $('span', b).textContent = 'Add all 3, ' + money(more.reduce((t, x) => t + +x.dataset.price, +b.dataset.sum));
+      set.hidden = false;
+    }
+  }).catch(() => {}));
+  chipsReady(); moments(); browser();
+  if (location.hash === '#filter') $('[data-k-sheet]', app)?.click();
   if (store.get('karthika-cir', sessionStorage)) {
     sessionStorage.removeItem('karthika-cir');
     if (document.body.dataset.template === 'search' && !calm()) { app.classList.add('cirb'); setTimeout(() => app.classList.remove('cirb'), 600); }

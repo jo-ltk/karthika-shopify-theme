@@ -1,5 +1,7 @@
 {%- comment -%} All categories: left bar of main categories, big area on the right.
   While the store has no categories menu, the product types of the store are shown. {%- endcomment -%}
+{%- capture taken -%}{% render 'karthika-open-menu', menu: section.settings.menu, skip: section.settings.skip %}{%- endcapture -%}{%- assign taken = taken | strip -%}
+{%- if taken == blank -%}
 {%- liquid
   assign menu = section.settings.menu
   assign icons = section.settings.icons | split: ','
@@ -16,6 +18,7 @@
 <div class="cxr">{%- for link in menu.links -%}{%- assign n = forloop.index0 | modulo: 5 -%}{%- assign glyph = icons[forloop.index0] | default: 'basket' | strip -%}<section class="cxp" data-k-cat-panel="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}><h2 class="k-cth">{{ link.title | escape }}</h2>{%- if link.links.size > 0 -%}<div class="sbg">{%- for sub in link.links -%}<a class="sbt" href="{{ sub.url }}"><div class="slot" data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1; background: {{ tints[n] }}">{%- if sub.type == 'collection_link' and sub.object.featured_image -%}{{ sub.object.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'karthika-icon', name: glyph, bare: true %}{%- endif -%}</div>{{ sub.title | escape | replace: '/', '/<wbr>' }}</a>{%- endfor -%}</div>{%- endif -%}
 {%- if link.type == 'collection_link' and link.object.products_count > 0 -%}<h3>Items</h3><div class="gr">{%- for product in link.object.products limit: 4 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- endif -%}<a class="lm" href="{{ link.url }}">See all {{ link.title | escape }}</a></section>{%- endfor -%}</div></div>
 {%- endif -%}
+{%- endif -%}
 {% schema %}
 {
   "name": "Karthika all categories",
@@ -30,6 +33,12 @@
       "id": "icons",
       "label": "Icons, in the order of the menu",
       "default": "baby,cake,coffee,hand-soap,cookie,cheese,snowflake,carrot,bowl-food,shopping-bag,broom,cooking-pot,first-aid,flower-lotus,factory"
+    },
+    {
+      "type": "text",
+      "id": "skip",
+      "label": "Main categories to leave out",
+      "default": "Home, Manufacturer"
     }
   ]
 }

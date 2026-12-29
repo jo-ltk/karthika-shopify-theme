@@ -21,6 +21,7 @@
 <div class="buy"><div class="qt"><button type="button" aria-label="One less" data-k-step="-1"><span class="ic" aria-hidden="true">&#xe32a;</span></button><b>1</b><button type="button" aria-label="One more" data-k-step="1"><span class="ic" aria-hidden="true">&#xe3d4;</span></button></div><button class="kp w bt0" type="submit" data-k-buy data-price="{{ v.price }}">Add to cart, {{ v.price | money }}<i><span class="ic" aria-hidden="true">&#xe964;</span></i></button></div>
 {%- endform -%}
 {%- else -%}<div class="buy"><a class="kp w bt0" href="{{ section.settings.back_in_stock | default: pages.contact.url | default: '/pages/contact' }}?product={{ product.handle | url_encode }}"{% if section.settings.back_in_stock == blank %} data-k-sheet="k-alert"{% endif %}>Tell me when it is back<i>{% render 'karthika-icon', name: 'bell-ringing' %}</i></a></div>{%- endif -%}
+{%- if section.settings.delivery != blank -%}<a class="pdl" href="{{ section.settings.delivery_link | default: '/pages/contact?view=delivery' }}"><span class="ic" aria-hidden="true">&#xe4b4;</span><span>{{ section.settings.delivery | escape }}<small>{{ section.settings.delivery_small | escape }}</small></span><span class="ic" aria-hidden="true">&#xe06c;</span></a>{%- endif -%}
 {%- capture size -%}{% render 'karthika-size', product: product, variant: v %}{%- endcapture -%}
 <dl class="spec"><dt>Availability</dt><dd style="color: {% if v.available %}var(--stock){% else %}#b92a18{% endif %}">{% if v.available %}In stock{% else %}Sold out{% endif %}</dd>{%- if size != blank -%}<dt>Pack size</dt><dd>{{ size }}</dd>{%- endif -%}{%- capture unit -%}{% render 'karthika-unit', product: product, variant: v %}{%- endcapture -%}{%- assign unit = unit | strip -%}{%- if unit != blank -%}<dt>Unit price</dt><dd>{{ unit }}</dd>{%- endif -%}{%- if v.sku != blank -%}<dt>Product code</dt><dd>{{ v.sku | escape }}</dd>{%- endif -%}</dl></section>
 {%- for block in section.blocks -%}{%- if block.type == '@app' -%}<div style="padding: 0 13.75px">{% render block %}</div>{%- endif -%}{%- endfor -%}
@@ -38,7 +39,9 @@
 {%- if keep != blank -%}<details><summary><span><span class="ic" aria-hidden="true">&#xe390;</span>How to store it</span><span class="ic" aria-hidden="true">&#xe136;</span></summary><p>{{ keep | escape }}</p></details>{%- endif -%}
 {%- if best != blank -%}<details><summary><span><span class="ic" aria-hidden="true">&#xe712;</span>Best before</span><span class="ic" aria-hidden="true">&#xe136;</span></summary><p>{{ best | escape }}</p></details>{%- endif -%}
 </section>{%- endif -%}
-<div data-k-related="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=6&section_id=karthika-related"></div>
+{%- if v.available and product.has_only_default_variant -%}<section class="byt" data-k-set hidden><h2>Buy together</h2><div class="byg"><a href="{{ product.url }}"><span class="tw0">{% render 'karthika-pic', image: product.featured_image, width: '43px', px: 160, seed: product.id, alt: '' %}</span>{{ product.title | escape }}<b>{{ v.price | money }}</b></a></div><button class="kp w" type="button" data-k-add-set="{{ v.id }}" data-sum="{{ v.price }}"><span>Add all 3</span><i><span class="ic" aria-hidden="true">&#xe964;</span></i></button></section>{%- endif -%}
+<div data-k-related="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=6&intent=complementary&section_id=karthika-goes"></div>
+<div data-k-related="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=9&section_id=karthika-related"></div>
 {%- unless v.available -%}<div class="k-sheet" id="k-alert" hidden><div class="dim" data-k-sheet-close></div><section class="sht" role="dialog" aria-label="Tell me when it is back"><div class="shh"><h2>Tell me when it is back</h2><button class="gb gl" type="button" aria-label="Close" data-k-sheet-close>{% render 'karthika-icon', name: 'x' %}</button></div><div class="ls" style="margin: 0px 0px 13.75px;"><div class="rw0"><span style="display: grid; place-items: center; width: 44.75px; height: 48.25px; border-radius: 13.75px; background: var(--well);">{% render 'karthika-pic', image: photo, width: '29.25px', height: '36px', px: 120, tag: 'span', seed: product.id, alt: '' %}</span><span class="tx">{{ product.title | escape }}<small>{% if size != blank %}{{ size }}, {% endif %}sold out</small></span><b>{{ v.price | money }}</b></div></div>{%- form 'contact', id: 'k-alert-form' -%}{%- if form.posted_successfully? -%}{%- assign alert_sent = true -%}{%- endif -%}<input type="hidden" name="contact[Subject]" value="Back in stock request"><input type="hidden" name="contact[Product]" value="{{ product.title | escape }}{% if v.sku != blank %} ({{ v.sku | escape }}){% endif %}"><input type="hidden" name="contact[Link]" value="{{ shop.url }}{{ product.url }}"><label class="fi">Email<span class="bx0"><input type="email" name="contact[email]" autocomplete="email" required placeholder="you@email.com" value="{{ customer.email | escape }}"></span></label><div style="height: 12px;"></div><button class="kp w bt0" type="submit">Tell me<i>{% render 'karthika-icon', name: 'bell-ringing' %}</i></button>{%- endform -%}<p class="cn s">We send one email when it is in stock.</p></section></div>{%- if alert_sent -%}<div class="tst toast" role="status"><i>{% render 'karthika-icon', name: 'check' %}</i>Saved. We will email you when it is back.</div>{%- endif -%}{%- endunless -%}
 <script type="application/ld+json">{{ product | structured_data }}</script>
 {%- endunless -%}
@@ -50,6 +53,23 @@
       "type": "text",
       "id": "back_in_stock",
       "label": "Page or app link for \"Tell me when it is back\""
+    },
+    {
+      "type": "text",
+      "id": "delivery",
+      "label": "Delivery line",
+      "default": "Delivery $10, free above $100"
+    },
+    {
+      "type": "text",
+      "id": "delivery_small",
+      "label": "Small delivery text",
+      "default": "Next day to 4 days, all over Singapore"
+    },
+    {
+      "type": "url",
+      "id": "delivery_link",
+      "label": "Delivery page"
     }
   ],
   "blocks": [
