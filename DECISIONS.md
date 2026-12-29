@@ -105,3 +105,27 @@ Choices made while moving the design into the theme, with the safest option take
 ## Tests
 - The preview runs on `http`, where Safari's engine does not send the cart cookie. A small `https` relay (`scripts/shop-test/https.mjs`) solves that. It is only for tests.
 - Contact, newsletter and back-in-stock forms were tested up to the send button, because sending would create real messages.
+
+# Decisions for design version 3
+
+## Safety
+- PUBLISH was "no". All uploads went to theme `192219381834`. The live theme was not touched. No store data changed.
+- Tag `before-v3` is the theme before this work. Settings from the theme editor were pulled first; only Shopify's formatting differed.
+- The version 2 kit is now `karthika-design-kit-v2`. It is not in Git and not uploaded.
+- `.env` was not opened. There is no admin login for store commands, so no menu, collection or tag was added.
+
+## Files
+- Store changes were merged back into the new files with a three-way merge (version 2 kit, store, version 3).
+- `karthika-shopify.css`: the version 3 file first, then the store's own rules.
+- The extra icon font `karthika-icons-2` and its style in the layout are gone: version 3 loads `karthika-icons-3` itself.
+- The product row keeps the store's "Which products" choice and gained the version 3 picture and "Try this".
+
+## Home
+- The merge helper dropped two store settings it does not know: the Specials "lower price" pick and the YouTube channel. Both were put back.
+- Category tiles and brands are exactly the store's own. The kit's sample tiles were not added.
+- Chips, Shop by the moment, Pongal, Small prices and the brand banner are switched off: empty, they would show a title with nothing under it, or a brand the store does not sell.
+- "Under $5" and "Under $10" links were not used: the store has no Price filter, so they showed dearer products too.
+- The cart bar has no offers: the store does not sell Tiffany toffee or Moon Dates.
+
+## Tests
+- The category browser was run with the theme's own section, script and CSS on made-up products, outside Shopify. That test is not part of the repository.
