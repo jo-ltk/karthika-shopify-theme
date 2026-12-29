@@ -1,0 +1,70 @@
+{%- comment -%}
+  The shop's own account page in the approved design. Shopify opens its own page for the 6 digit code and for changing an address: that part cannot live in a theme.
+  Everything else (name, orders, order detail, reorder, addresses, saved products, help) stays here. No JavaScript: all parts are shown under each other.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- capture more -%}
+{%- if s.points != blank -%}<a class="rw0 " href="{{ s.points }}"><span class="ci"><span class="ic" aria-hidden="true">&#xe78e;</span></span><span class="tx">Offers and points</span><span class="ic" aria-hidden="true">&#xe13a;</span></a>{%- endif -%}
+{%- if s.restaurant != blank -%}<a class="rw0 " href="{{ s.restaurant }}"><span class="ci"><span class="ic" aria-hidden="true">&#xe100;</span></span><span class="tx">For restaurants<small>Bulk orders</small></span><span class="ic" aria-hidden="true">&#xe13a;</span></a>{%- endif -%}
+{%- if s.help != blank -%}<a class="rw0 " href="{{ s.help }}"><span class="ci"><span class="ic" aria-hidden="true">&#xe3e8;</span></span><span class="tx">Help and support</span><span class="ic" aria-hidden="true">&#xe13a;</span></a>{%- endif -%}
+{%- endcapture -%}
+{%- if customer == nil -%}
+<div class="gt" style="padding-bottom: 82.5px"><div class="tb2"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>Account</h1><span class="sp0"></span></div></div>
+<section class="crd"><span class="ava top0"><span class="ic" aria-hidden="true">&#xe4c2;</span></span><h2>Log in to <b style="display: inline">Karthika</b></h2><p>See your orders, addresses and saved products.</p><div style="display: grid; gap: 8.5px; margin: 17.25px 0"><a class="kp w bt0" href="{{ routes.storefront_login_url }}">Log in or sign up<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a></div><div class="ls"><a class="rw0 " href="{% render 'karthika-link', to: 'wishlist' %}"><span class="ci"><span class="ic" aria-hidden="true">&#xe2a8;</span></span><span class="tx">Wishlist</span><span class="ic" aria-hidden="true">&#xe13a;</span></a>{{ more }}</div></section>
+{%- else -%}
+{%- liquid
+  assign one = customer.first_name | slice: 0
+  assign two = customer.last_name | slice: 0
+  assign mark = one | append: two | upcase
+  assign name = customer.name | default: customer.email
+-%}
+<div class="k-pan" data-k-pan="home">
+<div class="gt" style="padding-bottom: 82.5px"><div class="tb2"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>Account</h1><span class="sp0"></span></div></div>
+<section class="crd"><span class="ava top0">{%- if mark != blank -%}{{ mark | escape }}{%- else -%}<span class="ic" aria-hidden="true">&#xe4c2;</span>{%- endif -%}</span><h2><b>{{ name | escape }}</b></h2><p>{{ customer.email | escape }}</p><div style="height: 17.25px"></div><div class="ls"><a class="rw0 " href="#orders" data-k-panel="orders"><span class="ci"><span class="ic" aria-hidden="true">&#xe3ec;</span></span><span class="tx">Orders<small>{% if customer.orders_count > 0 %}See and reorder{% else %}No orders yet{% endif %}</small></span><span class="ic" aria-hidden="true">&#xe13a;</span></a><a class="rw0 " href="#addresses" data-k-panel="addresses"><span class="ci"><span class="ic" aria-hidden="true">&#xe316;</span></span><span class="tx">Addresses</span><span class="ic" aria-hidden="true">&#xe13a;</span></a><a class="rw0 " href="{% render 'karthika-link', to: 'wishlist' %}"><span class="ci"><span class="ic" aria-hidden="true">&#xe2a8;</span></span><span class="tx">Wishlist</span><span class="ic" aria-hidden="true">&#xe13a;</span></a><a class="rw0 " href="#profile" data-k-panel="profile"><span class="ci"><span class="ic" aria-hidden="true">&#xe4c4;</span></span><span class="tx">Profile<small>Name, email, phone</small></span><span class="ic" aria-hidden="true">&#xe13a;</span></a></div><div class="ls">{{ more }}<a class="rw0 red" href="{{ routes.account_logout_url }}"><span class="ci"><span class="ic" aria-hidden="true">&#xe42a;</span></span><span class="tx">Log out</span></a></div></section>
+</div>
+<div class="k-pan" data-k-pan="orders"><div class="tb2"><a class="gb gl" href="#" aria-label="Back" data-k-panel="home"><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>Orders</h1><span class="sp0"></span></div><div style="height: 5.5px"></div>
+{%- if customer.orders_count > 0 -%}{%- paginate customer.orders by 20 -%}{%- for order in customer.orders -%}
+<details class="bk k-order"><summary><span style="display: block; width: 100%"><span style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 14.75px">Order {{ order.name | escape }}</b><span class="tagm{% if order.fulfillment_status == 'fulfilled' %} tagg{% endif %}">{% if order.cancelled %}Cancelled{% else %}{{ order.fulfillment_status_label | escape }}{% endif %}</span></span><span style="display: block; margin-top: 2.5px; font-size: 12.75px; color: var(--muted)">{{ order.created_at | date: '%-d %B %Y' }}</span><span style="display: flex; align-items: center; gap: 7px; margin-top: 12px">{%- for line in order.line_items limit: 4 -%}<span style="display: grid; place-items: center; width: 43px; height: 46.5px; border-radius: 13.75px; background: var(--well)">{% render 'karthika-pic', image: line.image, width: '27.5px', height: '34.5px', px: 120, tag: 'span', seed: line.product_id, alt: '' %}</span>{%- endfor -%}<b style="flex: 1; text-align: right; font-size: 16.5px; color: var(--leaf); letter-spacing: -0.03em">{{ order.total_price | money }}</b></span></span></summary>
+{%- assign ids = '' -%}
+<div style="padding-top: 12px">{%- for line in order.line_items -%}{%- if line.variant.available -%}{%- assign ids = ids | append: line.variant_id | append: ',' -%}{%- endif -%}<div style="display: flex; justify-content: space-between; gap: 10.25px; padding: 4.5px 0; font-size: 12.75px"><span>{{ line.quantity }} x {{ line.title | escape }}</span><b>{{ line.final_line_price | money }}</b></div>{%- endfor -%}</div>
+{%- if order.shipping_address -%}<p style="margin-top: 8.5px; font-size: 12.75px; color: var(--muted)">Delivery to {{ order.shipping_address.name | escape }}, {{ order.shipping_address.address1 | escape }}, {{ order.shipping_address.zip | escape }}</p>{%- endif -%}
+<div style="display: grid; gap: 8.5px; margin-top: 12px">{%- if ids != '' -%}<button class="kp w bt0" type="button" data-k-reorder="{{ ids }}">Order again<i><span class="ic" aria-hidden="true">&#xe964;</span></i></button>{%- endif -%}<a class="kp wh bt0" href="{{ order.customer_order_url | default: order.customer_url }}">Track or get help<i><span class="ic" aria-hidden="true">&#xe4b4;</span></i></a></div></details>
+{%- endfor -%}{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}#orders">Older orders</a>{%- endif -%}{%- endpaginate -%}
+{%- else -%}<section class="crd in" style="margin-top: 63.75px">{% render 'karthika-ball', icon: 'receipt', class: 'top0' %}<h2>No orders <b style="display: inline">yet</b></h2><p>Your orders will show here after you check out.</p><div style="height: 17.25px"></div><a class="kp w bt0" href="{{ routes.collections_url }}">Start shopping<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a></section>{%- endif -%}
+</div>
+<div class="k-pan" data-k-pan="addresses"><div class="tb2"><a class="gb gl" href="#" aria-label="Back" data-k-panel="home"><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>Addresses</h1><span class="sp0"></span></div><div style="height: 5.5px"></div>
+{%- for address in customer.addresses -%}<section class="bk"><div style="display: flex; align-items: center; gap: 10.25px"><span class="ci" style="display: grid; place-items: center; width: 39.5px; height: 39.5px; border-radius: 50%; background: var(--coconut); color: var(--leaf); font-size: 19.25px"><span class="ic" aria-hidden="true">&#xe2c4;</span></span><b style="flex: 1; font-size: 14.75px">{{ address.name | default: customer.name | escape }}</b>{%- if address.id == customer.default_address.id -%}<span class="tagm tagg">Default</span>{%- endif -%}</div><p style="margin: 10.25px 0 0; color: var(--muted)">{{ address.address1 | escape }}{% if address.address2 != blank %}, {{ address.address2 | escape }}{% endif %}<br>{{ address.city | escape }} {{ address.zip | escape }}{% if address.phone != blank %}<br>{{ address.phone | escape }}{% endif %}</p></section>{%- endfor -%}
+<div style="padding: 3.5px 13.75px 17.25px"><a class="kp w bt0" href="{{ routes.account_addresses_url }}">{% if customer.addresses_count > 0 %}Add or change an address{% else %}Add new address{% endif %}<i><span class="ic" aria-hidden="true">&#xe3d4;</span></i></a></div>
+</div>
+<div class="k-pan" data-k-pan="profile"><div class="tb2"><a class="gb gl" href="#" aria-label="Back" data-k-panel="home"><span class="ic" aria-hidden="true">&#xe138;</span></a><h1>Profile</h1><span class="sp0"></span></div><div style="height: 5.5px"></div>
+<section class="bk"><dl class="spec" style="margin: 0"><dt>Name</dt><dd>{{ customer.name | escape }}</dd><dt>Email</dt><dd>{{ customer.email | escape }}</dd>{%- if customer.phone != blank -%}<dt>Phone</dt><dd>{{ customer.phone | escape }}</dd>{%- endif -%}</dl></section>
+<div style="padding: 3.5px 13.75px 17.25px"><a class="kp w bt0" href="{{ routes.account_profile_url | default: routes.account_url }}">Change my details<i><span class="ic" aria-hidden="true">&#xe3b4;</span></i></a></div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika account",
+  "settings": [
+    {
+      "type": "url",
+      "id": "points",
+      "label": "Points page"
+    },
+    {
+      "type": "url",
+      "id": "restaurant",
+      "label": "Page for restaurants"
+    },
+    {
+      "type": "url",
+      "id": "help",
+      "label": "Help page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika account"
+    }
+  ]
+}
+{% endschema %}

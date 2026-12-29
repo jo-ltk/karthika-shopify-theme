@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "karthika-account",
+      "settings": {
+        "help": "/pages/contact?view=help"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -37,6 +37,8 @@
         case template.suffix
           when 'wishlist'
             assign head_title = 'Wishlist'
+          when 'account'
+            assign head_title = 'Account'
           when 'list'
             assign head_title = 'Paste your list'
           when 'buy-again'
@@ -120,7 +122,7 @@
   endif
   if template.name == 'page'
     case template.suffix
-      when 'wishlist', 'help', 'recipe', 'list', 'festival-box', 'buy-again', 'pickup', 'location', 'language', 'restaurant', 'season', 'back-in-stock'
+      when 'account', 'wishlist', 'help', 'recipe', 'list', 'festival-box', 'buy-again', 'pickup', 'location', 'language', 'restaurant', 'season', 'back-in-stock'
         assign full_header = false
         assign with_footer = false
       when 'points'
