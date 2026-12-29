@@ -6,9 +6,81 @@
         "help": "/pages/contact?view=help",
         "restaurant": "/pages/contact?view=restaurant"
       }
+    },
+    "ways": {
+      "type": "karthika-ways",
+      "blocks": {
+        "b1": {
+          "type": "way",
+          "settings": {
+            "title": "Buy again",
+            "text": "Your usual items",
+            "icon": "receipt",
+            "link": "/search?view=buy-again",
+            "tint": "#dff0d5"
+          }
+        },
+        "b2": {
+          "type": "way",
+          "settings": {
+            "title": "Specials",
+            "text": "Every lower price",
+            "picture": "groceries",
+            "icon": "tag",
+            "link": "/collections/all?view=specials",
+            "tint": "#ffe7ae"
+          }
+        },
+        "b3": {
+          "type": "way",
+          "disabled": true,
+          "settings": {
+            "title": "Every month",
+            "text": "Atta and rice, on repeat",
+            "icon": "calendar-check",
+            "tint": "#ffe7ae"
+          }
+        },
+        "b4": {
+          "type": "way",
+          "disabled": true,
+          "settings": {
+            "title": "Pick up in store",
+            "text": "34 Buffalo Road",
+            "icon": "storefront",
+            "tint": "#ffe3d8"
+          }
+        },
+        "b5": {
+          "type": "way",
+          "disabled": true,
+          "settings": {
+            "title": "Gift card",
+            "text": "Send it by email",
+            "icon": "gift",
+            "tint": "#e8e2f5"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "show_list": true,
+        "list_link": "/search?view=list"
+      }
+    },
+    "languages": {
+      "type": "karthika-languages"
     }
   },
   "order": [
-    "main"
+    "main",
+    "ways",
+    "languages"
   ]
 }
