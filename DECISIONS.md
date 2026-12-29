@@ -42,3 +42,27 @@ Choices made while moving the design into the theme, with the safest option take
 
 ## Translations
 - 60 missing cart texts were added in 30 languages. "Go to cart" reuses each language's own "View cart". "Adding..." was translated by me and not checked by a native speaker.
+
+# Decisions for design version 2
+
+## Git and theme
+- Work is on branch `karthika-v2`, local commits only. Tag `before-v2` is the theme before the update. Every upload went to theme `192219381834`, with `--nodelete`.
+- Both design kits are in the project folder but not in Git and not uploaded.
+- 127 kit files were copied as they are. 16 files had store changes: they got the new version, with the store change put back.
+- `karthika.css` is unchanged (its fingerprint matches `LOCK.sha256`). Small position fixes are at the end of `karthika-shopify.css`.
+
+## Home
+- Shopify allows 25 sections. Rows with no products were removed: Premier, Organics, Swadeshi, Mamaearth, their ads, festival boxes. The language row was removed because the store has one language.
+- "Moon Dates" and "Tiffany toffee" are hidden, because the store does not sell them.
+- "Under $5" shows the lowest real price of an item in stock. The two offer boxes show real discounts and hide when the offer ends or sells out.
+- Poster dates were checked for 2027: Pongal 15 January, Chinese New Year 6 and 7 February, Hari Raya Puasa 10 March, National Day 9 August, Deepavali 28 October.
+
+## Cart, delivery and account
+- Fee 10 and free above 100, as in the design. Shopify's real rates could not be read: the local preview loses the cart on that request.
+- "Goes well with your items" is off until a collection is chosen.
+- The pages "Account" and "Wishlist" were not created, because there was no admin access. The links open `/search?view=account` and `/search?view=wishlist`.
+- Help, FAQs and Delivery open as views of the contact page until they have their own pages.
+- The WhatsApp row is hidden while there is no number. "How do points work?" is still open, because the store has no points app.
+
+## Pictures
+- Categories, dishes and the Pongal page use the kit's pictures while the store has none. Product cards use only the store's photos.

@@ -1,50 +1,54 @@
 # Good morning, Joel
 
-The new Karthika design is on a new theme, **"Karthika 2026"**. It is **not published**. Customers still see the old theme.
+Design version 2 is on the theme **"Karthika 2026"**. It is **not published**. Customers still see the old theme.
 
 **Preview:** https://karthika-demo-cjracfc7.myshopify.com?preview_theme_id=192219381834
 (Log in to Shopify admin first, because the store has a password.)
 **Edit:** https://karthika-demo-cjracfc7.myshopify.com/admin/themes/192219381834/editor
 
-## Look at these first
+## Before you publish
 
-1. **15 of your 20 products are sold out.** Most cards say "SOLD OUT". Add stock before you show the site to anyone.
-2. **On a laptop the site is a phone-width column in the middle.** The kit has no laptop design. If you need one, do not publish yet.
-3. **Home was slow in my test** (speed score 32 of 100, main content after 11 s on a slowed-down test phone, through my local preview). Test the real preview link on your phone.
+1. **Cash on Delivery:** Settings, Payments, Manual payment methods. The site says you take cash, so switch it on.
+2. **Shipping:** Settings, Shipping and delivery: **$10**, and **free above $100**. I could not read your real rates. If they are different, change the two numbers in the Cart section, the moving strip on Home and the text in Delivery and FAQs.
+3. **Stock:** 15 of your 20 products are sold out.
+4. **One test order**, signed in with your own email. Check that the day, time and "if sold out" choice show under "Additional details" of the order, and that the order shows on the Account page. If it does not, tell me: "Orders" can open Shopify's own page instead.
 
-## Done
+## Updated
 
-- Home, categories, all products, category, product, search, cart, wishlist, 404, blog, contact, privacy, gift card and password pages have the new design.
-- New: Specials, Season (Pongal), Brand, Paste your list, Buy again, "Tell me when it is back".
-- Products, prices, sizes, stock and discounts are your real ones.
-- No page address changed. I checked 42 addresses and 58 more links. All open.
-- Add, minus, fast taps, stock limit, cart, gift fields, search, filters, load more, wishlist, dish box and paste list work in Chrome and in WebKit (the Safari engine). Filters, load more and the dish box were tested in Chrome only.
-- Saved wishlists carry over.
+- Posters, promo banner, moving strip, cooking cards and the new sizes on all pages.
+- Cart: free delivery bar, day and time, sold-out choice, promo code.
+- Our own Account page. Only the login code and changing an address open on Shopify.
+- Delivery and FAQ pages with the approved texts. Your old settings are kept. All 52 addresses I checked answer as before.
+
+## Tested
+
+I tested a local preview of this same theme, in Chrome and WebKit (the Safari engine), at 5 screen widths. Accessibility is 96 to 98 of 100. Home's speed score went from 34 to 51. The main picture shows after 2.9 s (it was 9.5 s), but the first paint is later: 2.8 s (it was 1.6 s), because the new design file is bigger.
 
 ## Not done, or not tested
 
 | What | Why |
 |---|---|
-| Points balance, monthly orders, pickup, delivery area check | No app or data for them in the store |
-| Reading a photo of a dish | No AI service. The camera button is in the design, but it finds nothing. Typing a dish works |
-| Sending the contact, newsletter and stock alert forms | They would send real messages. Please send one of each |
-| Buy again when signed in, blog post page, buying a gift card | No test customer, no posts, no gift card product |
-| Theme editor and checkout | I did not open them. The checkout button points to checkout |
-| Pages for help, FAQs, delivery, coin deposit, restaurants, points, about | Templates are ready, but the store has no such pages |
+| Account when signed in, "Order again" with real orders | No test customer |
+| A real promo code | I have no code. A wrong code shows the right message |
+| Checkout and orders | I stopped at the checkout button |
+| Sending the contact and newsletter forms | They would send real messages |
+| Videos | None in the store. The cards show food photos |
+| Moon Dates and Tiffany toffee banners | Hidden. You do not sell these products yet |
+| Some brand rows, brand ads and festival boxes on Home | Removed. Shopify allows 25 sections and these had no products |
 
-## What you must add
+## What you can add
 
-- **Photos:** season, store, brand logos. Product photos look best on white. "Fresh Green Grapes" shows black grapes, and "Kerala Mixture" has no photo.
-- **Text:** opening hours, delivery areas and fees, returns. To use a ready page: Online Store, Pages, Add page, then choose its template (help, faqs, delivery and so on).
-- **"Tell me when it is back"** only sends you an email. You must write to the customer yourself, or install an app.
-- **After 15 January:** change or hide the Pongal section on Home and in the Season template.
-- **Checkout and account pages:** Settings, Checkout, Customize. Logo `assets/karthika-logo.png`, buttons `#0b6a3c`, page `#f4f8f1`, accent `#ffc23c`, text `#13291c`. Font: Host Grotesk, or the closest one in the list.
-- **App embeds:** I found none to switch on. Check Theme settings, App embeds once.
+- **Account and Wishlist pages:** Online Store, Pages, Add page. Title "Account", template `account`. Then "Wishlist", template `wishlist`. The links work without them too.
+- **WhatsApp number:** in the theme editor, in the Help and Contact sections. The row is hidden until then.
+- **Videos:** upright, under 30 seconds. Upload in Content, Files, then choose them in "Watch and shop".
+- **Product details:** Settings, Custom data, Products. Add text fields `custom.diet`, `custom.ingredients`, `custom.storage`, `custom.best_before`. Empty ones stay hidden.
+- **"Goes well with your items":** choose a collection in the Cart section.
+- **Login and address screens:** Settings, Checkout, Customize. Logo `assets/karthika-logo.png`, buttons `#0b6a3c`, page `#f4f8f1`, accent `#ffc23c`, text `#13291c`.
+- **After 15 January:** change the Pongal page (Season template).
 
-## Publish
+## Publish, and go back
 
-Online Store, Themes, "Karthika 2026", Publish.
-
+**Publish:** Online Store, Themes, "Karthika 2026", Publish.
 **Go back:** Online Store, Themes, "Karthika Supermarket" (ID `148178534474`), Publish.
 
-The code is on branch `karthika-2026`, not pushed to GitHub. The old code is at tag `before-redesign`. My choices are in `DECISIONS.md`, and the full list of old parts is in `INVENTORY.md`.
+The code is on branch `karthika-v2`, not pushed to GitHub. The theme before this update is at tag `before-v2`. My choices are in `DECISIONS.md`.
