@@ -1,14 +1,168 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
+    "posters": {
+      "type": "karthika-posters",
+      "blocks": {
+        "p1": {
+          "type": "poster",
+          "settings": {
+            "design": "new-year",
+            "line_1": "Happy",
+            "line_2": "New Year",
+            "date": "Friday 1 January",
+            "cta": "Shop now",
+            "until": "2027-01-02",
+            "link": "/collections/all"
+          }
+        },
+        "p2": {
+          "type": "poster",
+          "settings": {
+            "design": "pongal",
+            "line_1": "Happy",
+            "line_2": "Pongal",
+            "date": "Friday 15 January",
+            "cta": "Shop Pongal",
+            "until": "2027-01-16",
+            "link": "/collections/all?view=season"
+          }
+        },
+        "p3": {
+          "type": "poster",
+          "settings": {
+            "design": "chinese-new-year",
+            "line_1": "Chinese",
+            "line_2": "New Year",
+            "date": "6 and 7 February",
+            "cta": "Shop now",
+            "from": "2027-01-16",
+            "until": "2027-02-08",
+            "link": "/collections/all"
+          }
+        },
+        "p4": {
+          "type": "poster",
+          "settings": {
+            "design": "hari-raya",
+            "line_1": "Hari Raya",
+            "line_2": "Puasa",
+            "date": "10 March",
+            "cta": "Shop now",
+            "from": "2027-02-15",
+            "until": "2027-03-11",
+            "link": "/collections/all"
+          }
+        },
+        "p5": {
+          "type": "poster",
+          "settings": {
+            "design": "national-day",
+            "line_1": "National",
+            "line_2": "Day",
+            "date": "9 August",
+            "cta": "Shop now",
+            "from": "2027-07-20",
+            "until": "2027-08-09",
+            "link": "/collections/all"
+          }
+        },
+        "p6": {
+          "type": "poster",
+          "settings": {
+            "design": "deepavali",
+            "line_1": "Happy",
+            "line_2": "Deepavali",
+            "date": "28 October",
+            "cta": "Shop now",
+            "from": "2027-10-01",
+            "until": "2027-10-29",
+            "link": "/collections/all"
+          }
+        },
+        "p7": {
+          "type": "poster",
+          "settings": {
+            "design": "christmas",
+            "line_1": "Merry",
+            "line_2": "Christmas",
+            "date": "25 December",
+            "cta": "Shop now",
+            "from": "2027-12-01",
+            "until": "2027-12-25",
+            "link": "/collections/all"
+          }
+        },
+        "p8": {
+          "type": "poster",
+          "settings": {
+            "design": "celebration",
+            "line_1": "Time to",
+            "line_2": "Celebrate",
+            "date": "Birthdays and parties",
+            "cta": "Fill a box",
+            "link": "/collections/types?q=Bundles"
+          }
+        },
+        "p9": {
+          "type": "poster",
+          "settings": {
+            "design": "breakfast",
+            "line_1": "Ready for",
+            "line_2": "Breakfast",
+            "date": "Dosa, idli, coffee",
+            "cta": "Shop now",
+            "link": "/search?type=product&q=breakfast"
+          }
+        },
+        "p10": {
+          "type": "poster",
+          "settings": {
+            "design": "vegetables",
+            "line_1": "Fresh",
+            "line_2": "Vegetables",
+            "date": "For today’s cooking",
+            "cta": "Shop now",
+            "link": "/collections/types?q=Fresh%20Produce"
+          }
+        },
+        "p11": {
+          "type": "poster",
+          "settings": {
+            "design": "snacks",
+            "line_1": "Tea time",
+            "line_2": "Snacks",
+            "date": "Chips and biscuits",
+            "cta": "Shop snacks",
+            "link": "/collections/types?q=Snacks"
+          }
+        },
+        "p12": {
+          "type": "poster",
+          "settings": {
+            "design": "weekend",
+            "line_1": "Weekend",
+            "line_2": "Shopping",
+            "date": "All in one basket",
+            "cta": "Shop now",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12"
+      ]
+    },
     "categories": {
       "type": "karthika-categories",
       "blocks": {
@@ -17,8 +171,7 @@
           "settings": {
             "title": "Fresh Fruits",
             "link": "/collections/types?q=Fresh%20Fruits",
-            "icon": "orange",
-            "use_icon": true
+            "icon": "orange"
           }
         },
         "b2": {
@@ -27,7 +180,7 @@
             "title": "Fresh Produce",
             "link": "/collections/types?q=Fresh%20Produce",
             "icon": "carrot",
-            "use_icon": true
+            "picture": "q-veg"
           }
         },
         "b3": {
@@ -35,8 +188,7 @@
           "settings": {
             "title": "Rice & Grains",
             "link": "/collections/types?q=Rice%20%26%20Grains",
-            "icon": "bowl-food",
-            "use_icon": true
+            "icon": "bowl-food"
           }
         },
         "b4": {
@@ -44,8 +196,7 @@
           "settings": {
             "title": "Spices",
             "link": "/collections/types?q=Spices",
-            "icon": "pepper",
-            "use_icon": true
+            "icon": "pepper"
           }
         },
         "b5": {
@@ -53,8 +204,7 @@
           "settings": {
             "title": "Dairy",
             "link": "/collections/types?q=Dairy",
-            "icon": "cheese",
-            "use_icon": true
+            "icon": "cheese"
           }
         },
         "b6": {
@@ -62,8 +212,7 @@
           "settings": {
             "title": "Snacks",
             "link": "/collections/types?q=Snacks",
-            "icon": "cookie",
-            "use_icon": true
+            "icon": "cookie"
           }
         },
         "b7": {
@@ -71,8 +220,7 @@
           "settings": {
             "title": "Beverages",
             "link": "/collections/types?q=Beverages",
-            "icon": "coffee",
-            "use_icon": true
+            "icon": "coffee"
           }
         },
         "b8": {
@@ -81,7 +229,7 @@
             "title": "Pickles & Oils",
             "link": "/collections/types?q=Pickles%20%26%20Oils",
             "icon": "jar",
-            "use_icon": true
+            "picture": "a-oil"
           }
         },
         "b9": {
@@ -90,7 +238,7 @@
             "title": "Bundles",
             "link": "/collections/types?q=Bundles",
             "icon": "gift",
-            "use_icon": true
+            "picture": "box"
           }
         },
         "b10": {
@@ -98,8 +246,7 @@
           "settings": {
             "title": "Kerala",
             "link": "/collections/all/kerala",
-            "icon": "tree-palm",
-            "use_icon": true
+            "icon": "tree-palm"
           }
         },
         "b11": {
@@ -108,7 +255,7 @@
             "title": "Specials",
             "link": "/collections/all?view=specials",
             "icon": "tag",
-            "use_icon": true
+            "picture": "basketfull"
           }
         },
         "b12": {
@@ -117,7 +264,7 @@
             "title": "All products",
             "link": "/collections/all",
             "icon": "basket",
-            "use_icon": true
+            "picture": "groceries"
           }
         },
         "b13": {
@@ -125,8 +272,7 @@
           "disabled": true,
           "settings": {
             "title": "Baby & Child",
-            "icon": "baby",
-            "use_icon": true
+            "icon": "baby"
           }
         },
         "b14": {
@@ -134,8 +280,7 @@
           "disabled": true,
           "settings": {
             "title": "Baking",
-            "icon": "cake",
-            "use_icon": true
+            "icon": "cake"
           }
         },
         "b15": {
@@ -143,8 +288,7 @@
           "disabled": true,
           "settings": {
             "title": "Personal Care",
-            "icon": "hand-soap",
-            "use_icon": true
+            "icon": "hand-soap"
           }
         },
         "b16": {
@@ -152,8 +296,7 @@
           "disabled": true,
           "settings": {
             "title": "Frozen",
-            "icon": "snowflake",
-            "use_icon": true
+            "icon": "snowflake"
           }
         },
         "b17": {
@@ -161,8 +304,7 @@
           "disabled": true,
           "settings": {
             "title": "House Hold",
-            "icon": "broom",
-            "use_icon": true
+            "icon": "broom"
           }
         },
         "b18": {
@@ -170,8 +312,7 @@
           "disabled": true,
           "settings": {
             "title": "Kitchen",
-            "icon": "cooking-pot",
-            "use_icon": true
+            "icon": "cooking-pot"
           }
         },
         "b19": {
@@ -179,8 +320,7 @@
           "disabled": true,
           "settings": {
             "title": "Pharmacy",
-            "icon": "first-aid",
-            "use_icon": true
+            "icon": "first-aid"
           }
         },
         "b20": {
@@ -188,8 +328,7 @@
           "disabled": true,
           "settings": {
             "title": "Pooja Items",
-            "icon": "flower-lotus",
-            "use_icon": true
+            "icon": "flower-lotus"
           }
         }
       },
@@ -217,43 +356,52 @@
       ],
       "settings": {}
     },
-    "dish": {
-      "type": "karthika-dish",
-      "settings": {}
+    "specials": {
+      "type": "karthika-row",
+      "settings": {
+        "heading": "Specials",
+        "look": "mango",
+        "cards": "small",
+        "limit": 3,
+        "pick": "offer"
+      }
     },
-    "season": {
-      "type": "karthika-season",
+    "strip": {
+      "type": "karthika-ticker",
       "blocks": {
         "b1": {
-          "type": "item",
+          "type": "fact",
           "settings": {
-            "title": "Rice",
-            "icon": "bowl-food",
-            "link": "/collections/types?q=Rice%20%26%20Grains"
+            "text": "Delivery all over Singapore",
+            "icon": "truck"
           }
         },
         "b2": {
-          "type": "item",
+          "type": "fact",
           "settings": {
-            "title": "Coconut",
-            "icon": "tree-palm",
-            "link": "/search?type=product&q=coconut"
+            "text": "Free delivery above $100",
+            "icon": "tag"
           }
         },
         "b3": {
-          "type": "item",
+          "type": "fact",
           "settings": {
-            "title": "Banana",
-            "icon": "plant",
-            "link": "/search?type=product&q=banana"
+            "text": "Pay cash on delivery",
+            "icon": "coins"
           }
         },
         "b4": {
-          "type": "item",
+          "type": "fact",
           "settings": {
-            "title": "Turmeric",
-            "icon": "grains",
-            "link": "/search?type=product&q=turmeric"
+            "text": "We deliver on weekends too",
+            "icon": "calendar-check"
+          }
+        },
+        "b5": {
+          "type": "fact",
+          "settings": {
+            "text": "Open 8.30am to 10pm",
+            "icon": "clock"
           }
         }
       },
@@ -261,11 +409,50 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5"
       ],
       "settings": {
-        "link": "/collections/all?view=season"
+        "link": "/pages/contact?view=delivery"
       }
+    },
+    "offers": {
+      "type": "karthika-offers",
+      "blocks": {
+        "b1": {
+          "type": "offer",
+          "settings": {
+            "product": "tender-coconut",
+            "bg": "#ddd3f0",
+            "picture": "coconut"
+          }
+        },
+        "b2": {
+          "type": "offer",
+          "settings": {
+            "product": "kerala-breakfast-combo",
+            "bg": "#ffd2c1",
+            "picture": "q-breakfast"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {}
+    },
+    "featured": {
+      "type": "karthika-row",
+      "settings": {
+        "heading": "Featured Products",
+        "cards": "small",
+        "pick": "stock"
+      }
+    },
+    "dish": {
+      "type": "karthika-dish",
+      "settings": {}
     },
     "again": {
       "type": "karthika-again",
@@ -273,44 +460,24 @@
         "link": "/search?view=buy-again"
       }
     },
-    "specials": {
-      "type": "karthika-row",
-      "settings": {
-        "heading": "Specials",
-        "pick": "offer",
-        "look": "mango",
-        "cards": "big",
-        "limit": 6
-      }
-    },
-    "featured": {
-      "type": "karthika-row",
-      "settings": {
-        "heading": "Featured Products",
-        "pick": "stock",
-        "cards": "small",
-        "limit": 10
-      }
-    },
     "kerala": {
       "type": "karthika-row",
       "settings": {
         "heading": "Kerala favourites",
         "sub": "Authentic flavours from home",
-        "pick": "tag",
-        "word": "Kerala",
         "look": "leaf",
         "cards": "big",
-        "limit": 10
+        "pick": "tag",
+        "word": "Kerala"
       }
     },
     "new": {
       "type": "karthika-row",
       "settings": {
         "heading": "New Arrival",
-        "pick": "new",
         "cards": "small_two_rows",
-        "limit": 12
+        "limit": 12,
+        "pick": "new"
       }
     },
     "ways": {
@@ -379,14 +546,28 @@
         "list_link": "/search?view=list"
       }
     },
+    "promo_under5": {
+      "type": "karthika-promo",
+      "settings": {
+        "stage": "hill",
+        "picture": "o-five",
+        "line_1": "Under",
+        "line_2": "$5",
+        "name": "Daily needs",
+        "price": "",
+        "before": "From",
+        "under": 5,
+        "link": "/collections/all?filter.v.price.lte=4.99&sort_by=price-ascending"
+      }
+    },
     "under5": {
       "type": "karthika-row",
       "settings": {
         "heading": "Under $5",
-        "pick": "under",
-        "word": "5",
         "cards": "price",
-        "limit": 12
+        "limit": 12,
+        "pick": "under",
+        "word": "5"
       }
     },
     "banners": {
@@ -402,9 +583,7 @@
             "c1": "#0b6a3c",
             "c2": "#0d7443",
             "light": true,
-            "small": false,
-            "p1": "#f2a04a",
-            "p2": "#f3dcae"
+            "small": false
           }
         },
         "b2": {
@@ -419,8 +598,7 @@
             "c2": "#ffc23c",
             "light": false,
             "small": true,
-            "p1": "#8a3d1c",
-            "p2": "#f7e3c8"
+            "picture": "rice"
           }
         },
         "b3": {
@@ -435,8 +613,7 @@
             "c2": "#cfe7b9",
             "light": false,
             "small": true,
-            "p1": "#f0934a",
-            "p2": "#8fb77f"
+            "picture": "fruitveg"
           }
         },
         "b4": {
@@ -451,8 +628,7 @@
             "c2": "#ddd3f0",
             "light": false,
             "small": false,
-            "p1": "#6e4126",
-            "p2": "#c78a5b"
+            "picture": "coconut"
           }
         },
         "b5": {
@@ -467,8 +643,7 @@
             "c2": "#ffd2c1",
             "light": false,
             "small": true,
-            "p1": "#d8382b",
-            "p2": "#f3d9a8"
+            "picture": "q-spices"
           }
         }
       },
@@ -495,78 +670,8 @@
       "block_order": [
         "b1"
       ],
-      "disabled": true,
-      "settings": {}
-    },
-    "together": {
-      "type": "karthika-together",
-      "settings": {
-        "sub": "Fresh for the morning",
-        "products": [
-          "fresh-curd",
-          "fresh-oranges",
-          "tender-coconut"
-        ]
-      }
-    },
-    "fruits": {
-      "type": "karthika-row",
-      "settings": {
-        "heading": "Fresh Fruits",
-        "pick": "type",
-        "word": "Fresh Fruits",
-        "cards": "small",
-        "limit": 10
-      }
-    },
-    "offers": {
-      "type": "karthika-offers",
-      "blocks": {
-        "b1": {
-          "type": "offer",
-          "settings": {
-            "product": "tender-coconut",
-            "bg": "#ddd3f0"
-          }
-        },
-        "b2": {
-          "type": "offer",
-          "settings": {
-            "product": "kerala-breakfast-combo",
-            "bg": "#ffd2c1"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2"
-      ],
-      "settings": {}
-    },
-    "ad1": {
-      "type": "karthika-ad",
-      "disabled": true,
-      "settings": {}
-    },
-    "produce": {
-      "type": "karthika-row",
-      "settings": {
-        "heading": "Fresh Produce",
-        "pick": "type",
-        "word": "Fresh Produce",
-        "cards": "small",
-        "limit": 10
-      }
-    },
-    "spices": {
-      "type": "karthika-row",
-      "settings": {
-        "heading": "Spices",
-        "pick": "type",
-        "word": "Spices",
-        "cards": "small",
-        "limit": 10
-      }
+      "settings": {},
+      "disabled": true
     },
     "cook": {
       "type": "karthika-cook",
@@ -598,17 +703,79 @@
         "b2",
         "b3"
       ],
-      "disabled": true,
       "settings": {}
+    },
+    "together": {
+      "type": "karthika-together",
+      "settings": {
+        "products": [
+          "fresh-curd",
+          "fresh-oranges",
+          "tender-coconut"
+        ],
+        "sub": "Fresh for the morning"
+      }
+    },
+    "promo_dates": {
+      "type": "karthika-promo",
+      "settings": {
+        "stage": "grn",
+        "picture": "o-dates",
+        "line_1": "1 Get 1",
+        "line_2": "Free",
+        "name": "Moon Dates",
+        "price": "",
+        "before": "500 g"
+      },
+      "disabled": true
+    },
+    "promo_toffee": {
+      "type": "karthika-promo",
+      "settings": {
+        "stage": "mng",
+        "picture": "o-toffee",
+        "line_1": "36%",
+        "line_2": "Off",
+        "name": "Tiffany toffee",
+        "price": "",
+        "before": ""
+      },
+      "disabled": true
     },
     "videos": {
       "type": "karthika-videos",
-      "disabled": true,
-      "settings": {}
-    },
-    "boxes": {
-      "type": "karthika-boxes",
-      "disabled": true,
+      "blocks": {
+        "b1": {
+          "type": "video",
+          "settings": {
+            "title": "Fish curry"
+          }
+        },
+        "b2": {
+          "type": "video",
+          "settings": {
+            "title": "Payasam"
+          }
+        },
+        "b3": {
+          "type": "video",
+          "settings": {
+            "title": "Dal curry"
+          }
+        },
+        "b4": {
+          "type": "video",
+          "settings": {
+            "title": "Murukku"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
       "settings": {}
     },
     "searches": {
@@ -617,39 +784,66 @@
         "words": "Rice, Spices, Snacks, Vegetables, Dairy, Coconut"
       }
     },
-    "languages": {
-      "type": "karthika-languages",
-      "settings": {}
-    },
     "newsletter": {
       "type": "karthika-newsletter",
       "settings": {}
+    },
+    "fruits": {
+      "type": "karthika-row",
+      "settings": {
+        "heading": "Fresh Fruits",
+        "pick": "type",
+        "word": "Fresh Fruits",
+        "cards": "small",
+        "limit": 10
+      }
+    },
+    "produce": {
+      "type": "karthika-row",
+      "settings": {
+        "heading": "Fresh Produce",
+        "pick": "type",
+        "word": "Fresh Produce",
+        "cards": "small",
+        "limit": 10
+      }
+    },
+    "spices": {
+      "type": "karthika-row",
+      "settings": {
+        "heading": "Spices",
+        "pick": "type",
+        "word": "Spices",
+        "cards": "small",
+        "limit": 10
+      }
     }
   },
   "order": [
+    "posters",
     "categories",
-    "dish",
-    "season",
-    "again",
     "specials",
+    "strip",
+    "offers",
     "featured",
+    "dish",
+    "again",
     "kerala",
     "new",
     "ways",
+    "promo_under5",
     "under5",
     "banners",
     "brands",
+    "cook",
     "together",
     "fruits",
-    "offers",
-    "ad1",
+    "promo_dates",
+    "promo_toffee",
+    "videos",
     "produce",
     "spices",
-    "cook",
-    "videos",
-    "boxes",
     "searches",
-    "languages",
     "newsletter"
   ]
 }
