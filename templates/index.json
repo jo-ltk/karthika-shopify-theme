@@ -729,8 +729,7 @@
             "price": "$5",
             "picture": "o-toffee",
             "bg": "#0b6a3c",
-            "ink": "#ffffff",
-            "link": "/collections/all?filter.v.availability=1&filter.v.price.lte=4.99&sort_by=price-ascending"
+            "ink": "#ffffff"
           }
         },
         "b3": {
@@ -739,8 +738,7 @@
             "price": "$10",
             "picture": "q-spices",
             "bg": "#ffc23c",
-            "ink": "#13291c",
-            "link": "/collections/all?filter.v.availability=1&filter.v.price.lte=9.99&sort_by=price-ascending"
+            "ink": "#13291c"
           }
         }
       },
@@ -748,7 +746,8 @@
         "b1",
         "b2",
         "b3"
-      ]
+      ],
+      "disabled": true
     },
     "festival": {
       "type": "karthika-festival",

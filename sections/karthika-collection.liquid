@@ -2,7 +2,7 @@
   While the store has no categories menu, the left bar shows the product types of the store. "All products" is shown by karthika-shop. {%- endcomment -%}
 {%- capture taken -%}{% render 'karthika-open-menu', menu: section.settings.menu, skip: section.settings.skip %}{%- endcapture -%}{%- assign taken = taken | strip -%}
 {%- if taken == blank -%}
-{%- assign own_page = false -%}{%- if collection.handle == 'vendors' -%}{%- assign own_page = true -%}{%- elsif collection.handle == 'all' and current_tags == blank and template.suffix == blank -%}{%- assign own_page = true -%}{%- if collection.sort_by != blank and collection.sort_by != collection.default_sort_by -%}{%- assign own_page = false -%}{%- endif -%}{%- for f in collection.filters -%}{%- if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank -%}{%- assign own_page = false -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- assign own_page = false -%}{%- if collection.handle == 'vendors' -%}{%- assign own_page = true -%}{%- elsif collection.handle == 'all' and current_tags == blank and template.suffix == blank -%}{%- assign own_page = true -%}{%- endif -%}
 {%- unless own_page -%}
 {%- liquid
   assign menu = section.settings.menu

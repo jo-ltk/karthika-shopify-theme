@@ -1,7 +1,6 @@
 {%- # karthika sizes 2 -%}
 {%- comment -%} "All products". Shows on /collections/all only; every other collection uses the category page. {%- endcomment -%}
-{%- assign narrowed = false -%}{%- if collection.sort_by != blank and collection.sort_by != collection.default_sort_by -%}{%- assign narrowed = true -%}{%- endif -%}{%- for f in collection.filters -%}{%- if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank -%}{%- assign narrowed = true -%}{%- endif -%}{%- endfor -%}
-{%- if collection.handle == 'all' and current_tags == blank and narrowed == false -%}
+{%- if collection.handle == 'all' and current_tags == blank -%}
 {%- liquid
   assign tints = '#dff0d5,#ffedbf,#d3ecd9,#ffe3d8' | split: ','
   assign p = section.settings.product
