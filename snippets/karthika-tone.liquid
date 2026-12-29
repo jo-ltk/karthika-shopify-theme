@@ -1,0 +1,38 @@
+{%- doc -%}
+  Colour and short text of a main category: "#cfe9f5|Paratha, samosa and sweets".
+  @param {string} text
+{%- enddoc -%}
+{%- liquid
+  assign low = text | downcase
+  if low contains 'baby'
+    echo '#fbdde6|Lotion, powder, soap and diapers'
+  elsif low contains 'baking'
+    echo '#f8e1c8|Colours, essence and custard'
+  elsif low contains 'beverage'
+    echo '#ffe3a0|Tea, coffee, juice and soft drinks'
+  elsif low contains 'personal'
+    echo '#cfeedd|Hair, skin, soap and toothpaste'
+  elsif low contains 'confection'
+    echo '#ffd9cb|Biscuits, snacks and chocolate'
+  elsif low contains 'dairy'
+    echo '#d6e6fa|Ghee, butter, cheese and yoghurt'
+  elsif low contains 'frozen'
+    echo '#cfe9f5|Paratha, samosa and sweets'
+  elsif low contains 'fruit'
+    echo '#cdebb8|Chilli, coconut, onion and more'
+  elsif low contains 'rice'
+    echo '#f5e3b3|Basmati, matta, ponni and idli rice'
+  elsif low contains 'grocer'
+    echo '#ffe09a|Masala, dal, flour, oil and pickles'
+  elsif low contains 'house'
+    echo '#cdeeea|Cleaning, electricals and plasticware'
+  elsif low contains 'kitchen'
+    echo '#e2dcf3|Cookers, clay pots and flasks'
+  elsif low contains 'pharm'
+    echo '#fbd5d0|Balms, oils and ayurveda'
+  elsif low contains 'pooja'
+    echo '#ffd3a1|Brass, lamps, agarbathi and wicks'
+  else
+    echo '#d9efc9|'
+  endif
+-%}

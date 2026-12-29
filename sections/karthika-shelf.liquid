@@ -1,0 +1,8 @@
+{%- comment -%} Only products, loaded by karthika.js with ?section_id=karthika-shelf on a collection address. Follows sort_by and filters of that address. {%- endcomment -%}
+{%- paginate collection.products by 6 -%}<div data-k-shelf data-count="{{ collection.products_count }}" data-pages="{{ paginate.pages }}">{%- for product in collection.products -%}{% render 'karthika-card', product: product, unit: true %}{%- endfor -%}</div>{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Karthika shelf",
+  "settings": []
+}
+{% endschema %}

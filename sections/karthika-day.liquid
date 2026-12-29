@@ -1,0 +1,75 @@
+{%- comment -%} Another shelf every day, taken from the second level of the menu. So every sub category gets its day on Home. {%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign no = section.settings.skip | downcase
+  assign total = 0
+  for link in menu.links
+    assign name = link.title | downcase
+    unless no contains name
+      assign total = total | plus: link.links.size
+    endunless
+  endfor
+  assign shelf = nil
+  assign n = 0
+  if total > 0
+    assign start = 'now' | date: '%s' | plus: 28800 | divided_by: 86400 | times: 7 | modulo: total
+    assign early = nil
+    for link in menu.links
+      assign name = link.title | downcase
+      if no contains name
+        continue
+      endif
+      for child in link.links
+        if shelf == nil and child.type == 'collection_link'
+          if n >= start or early == nil
+            if child.object.products_count > 2
+              if n >= start
+                assign shelf = child.object
+              else
+                assign early = child.object
+              endif
+            endif
+          endif
+        endif
+        assign n = n | plus: 1
+      endfor
+    endfor
+  endif
+  assign shelf = shelf | default: early | default: section.settings.collection
+-%}
+{%- if shelf != blank and shelf.products_count > 0 -%}{%- capture art -%}{% render 'karthika-art-name', text: shelf.title %}{%- endcapture -%}{%- assign art = art | strip | default: 'basketfull' -%}<section class="ais0"><div class="awn" aria-hidden="true"></div><div class="aih0"><div><small>{{ section.settings.heading | escape }}</small><h2>{{ shelf.title | escape }}</h2><p>{{ shelf.all_products_count }} items</p></div>{% render 'karthika-art', name: art %}</div><div class="gr sm">{%- for product in shelf.products limit: 3 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div><a class="vap" href="{{ shelf.url }}"><span class="v3">{%- for product in shelf.products limit: 3 -%}<i>{% render 'karthika-pic', image: product.featured_image, width: '13px', height: '18px', px: 90, tag: 'span', seed: product.id, alt: '' %}</i>{%- endfor -%}</span>See the whole aisle<span class="ic" aria-hidden="true">&#xe06c;</span></a></section>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika aisle of the day",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Small text",
+      "default": "Aisle of the day"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu with all categories",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "skip",
+      "label": "Main categories to leave out",
+      "default": "Home, Manufacturer"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection, if the menu has no second level"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika aisle of the day"
+    }
+  ]
+}
+{% endschema %}

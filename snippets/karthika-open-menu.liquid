@@ -1,0 +1,34 @@
+{%- doc -%}
+  Says which main category of the menu is open: its position in the menu, or nothing. Nothing as well when the shopper filters or sorts by address.
+  @param {linklist} menu
+  @param {string} skip
+{%- enddoc -%}
+{%- liquid
+  assign out = ''
+  assign no = skip | downcase
+  for link in menu.links
+    assign name = link.title | downcase
+    if no contains name or link.type != 'collection_link'
+      continue
+    endif
+    if template.name == 'list-collections'
+      assign out = forloop.index
+      break
+    endif
+    if link.active or link.child_active
+      assign out = forloop.index
+      break
+    endif
+  endfor
+  if template.name == 'collection'
+    if collection.sort_by != blank and collection.sort_by != collection.default_sort_by
+      assign out = ''
+    endif
+    for f in collection.filters
+      if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank
+        assign out = ''
+      endif
+    endfor
+  endif
+  echo out
+-%}

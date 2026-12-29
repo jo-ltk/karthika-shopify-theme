@@ -1,0 +1,78 @@
+{%- comment -%} Categories: main categories on top, their shelves at the left, products at the right. One long aisle: shelf after shelf, then the next category.
+Needs a menu with main categories and, under each, its sub categories (all links to collections). Used for /collections and for every collection of that menu. {%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  capture at
+    render 'karthika-open-menu', menu: menu, skip: section.settings.skip
+  endcapture
+  assign at = at | strip | plus: 0
+-%}
+{%- if at > 0 -%}
+{%- liquid
+  assign n = at | minus: 1
+  assign open = menu.links[n]
+  assign main = open.object
+  capture tone
+    render 'karthika-tone', text: open.title
+  endcapture
+  assign tone = tone | strip | split: '|'
+  capture art
+    render 'karthika-art-name', text: open.title
+  endcapture
+  assign art = art | strip | default: 'groceries'
+  assign start = 0
+  for sub in open.links
+    if sub.active or sub.object.handle == collection.handle
+      assign start = forloop.index
+    endif
+  endfor
+  assign next = nil
+  for link in menu.links
+    if forloop.index > at and next == nil and link.type == 'collection_link'
+      assign name = link.title | downcase
+      assign no = section.settings.skip | downcase
+      unless no contains name
+        assign next = link
+      endunless
+    endif
+  endfor
+  if next == nil
+    for link in menu.links
+      if next == nil and link.type == 'collection_link'
+        assign next = link
+      endif
+    endfor
+  endif
+-%}
+<div class="bwx" style="--ct: {{ tone[0] }}" data-k-browser="{{ section.id }}" data-start="{{ start }}" data-title="{{ open.title | escape }}"><div class="bwh"><div class="sst"><div class="sbar gl"><a class="go" href="{{ routes.search_url }}"><span class="hint"><em>Search for spices…</em></span></a><a class="sbn" href="{{ routes.search_url }}" aria-label="Search"><span class="ic" aria-hidden="true">&#xe30c;</span></a></div></div>
+<nav class="bwm" aria-label="Main categories">{%- assign no = section.settings.skip | downcase -%}{%- for link in menu.links -%}{%- assign name = link.title | downcase -%}{%- if no contains name or link.type != 'collection_link' -%}{%- continue -%}{%- endif -%}<a href="{{ link.url }}" data-k-main{% if forloop.index == at %} class="on" aria-current="page"{% endif %}><span class="rd">{%- capture mini -%}{% render 'karthika-art-name', text: link.title %}{%- endcapture -%}{%- assign mini = mini | strip | default: 'groceries' -%}{% render 'karthika-art', name: mini, load: 'eager' %}</span><span class="nm">{{ link.title | escape }}</span></a>{%- endfor -%}</nav></div>
+<div class="bwt"><div class="bwf"><button class="srt" type="button" aria-expanded="false" data-k-sorts>Popular first<span class="ic" aria-hidden="true">&#xe136;</span></button><button type="button" aria-pressed="false" data-k-only="filter.v.price.lte=5">Under $5</button><button type="button" aria-pressed="false" data-k-only="filter.v.availability=1">In stock</button><a href="{{ main.url }}?sort_by=title-ascending#filter">Brand<span class="ic" aria-hidden="true">&#xe136;</span></a></div>
+<div class="bws0" hidden data-k-sort-list><button type="button" class="on" data-sort="">Popular first</button><button type="button" data-sort="price-ascending">Price, low to high</button><button type="button" data-sort="price-descending">Price, high to low</button></div></div>
+<div class="bw"><nav class="bwl" aria-label="Shelves"><a href="{{ main.url }}" data-k-sub="0" class="on" aria-current="true"><span class="rd">{% render 'karthika-art', name: art, load: 'eager' %}</span>Popular</a>
+{%- for sub in open.links -%}<a href="{{ sub.url }}" data-k-sub="{{ forloop.index }}"><span class="rd">{%- capture mini -%}{% render 'karthika-art-name', text: sub.title %}{%- endcapture -%}{%- assign mini = mini | strip -%}{%- if mini != blank -%}{% render 'karthika-art', name: mini %}{%- else -%}<b class="gy">{%- capture glyph -%}{% render 'karthika-shelf-icon', text: sub.title %}{%- endcapture -%}{%- assign glyph = glyph | strip -%}{% render 'karthika-icon', name: glyph, bare: true %}</b>{%- endif -%}</span>{{ sub.title | escape | replace: '/', ' / ' }}</a>{%- endfor -%}</nav>
+<div class="bwr"><div class="bwb pA"><div><h1>{{ open.title | escape }}</h1><p>{{ tone[1] | escape }}</p></div>{% render 'karthika-art', name: art, load: 'eager' %}</div>
+<section class="bws" data-url="{{ main.url }}" data-got><h2>Popular in {{ open.title | escape }}<small hidden></small></h2><p class="bwn" hidden>Nothing on this shelf for this filter.</p><div class="gr sm">{%- for product in main.products limit: 6 -%}{% if forloop.index < 5 %}{% render 'karthika-card', product: product, unit: true, first: true %}{% else %}{% render 'karthika-card', product: product, unit: true %}{% endif %}{%- endfor -%}</div></section>
+{%- for sub in open.links -%}{%- assign many = sub.object.products_count | default: 0 -%}{%- if many == 0 -%}{%- continue -%}{%- endif -%}{%- assign rows = many | at_most: 6 -%}
+<section class="bws" data-url="{{ sub.url }}" data-no="{{ forloop.index }}"><h2><a href="{{ sub.url }}">{{ sub.title | escape }}</a><small>{{ sub.object.all_products_count | default: many }} {% if many == 1 %}item{% else %}items{% endif %}</small></h2><p class="bwn" hidden>Nothing on this shelf for this filter.</p><div class="ghx" aria-hidden="true">{%- for i in (1..rows) -%}<span><i></i><b></b><em></em></span>{%- endfor -%}</div><div class="gr sm" hidden></div><button class="lm" type="button" data-k-shelf-more{% if many < 7 %} hidden{% endif %}>Show more in {{ sub.title | escape }}</button></section>
+{%- endfor -%}
+{%- if next -%}{%- capture mini -%}{% render 'karthika-art-name', text: next.title %}{%- endcapture -%}{%- assign mini = mini | strip | default: 'groceries' -%}<a class="bnx" href="{{ next.url }}" data-k-main>{% render 'karthika-art', name: mini %}<span><small>Next</small>{{ next.title | escape }}</span><span class="ic" aria-hidden="true">&#xe06c;</span></a>{%- endif -%}</div></div></div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika category browser",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu with all categories",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "skip",
+      "label": "Main categories to leave out",
+      "default": "Home, Manufacturer"
+    }
+  ]
+}
+{% endschema %}

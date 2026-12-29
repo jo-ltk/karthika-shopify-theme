@@ -1,0 +1,921 @@
+{%- comment -%} One block, many aisles. A tap changes colour, headline, picture and 6 products. Only the first aisle is in the page, the others load after the tap. Another aisle is first every day. {%- endcomment -%}
+{%- liquid
+  assign total = 0
+  for block in section.blocks
+    if block.settings.collection != blank and block.settings.collection.products_count > 0
+      assign total = total | plus: 1
+    endif
+  endfor
+  assign today = 'now' | date: '%j' | plus: 0
+  if total > 0
+    assign first = today | modulo: total
+  endif
+  assign n = 0
+-%}
+{%- if total > 0 -%}{%- capture tabs -%}
+{%- for block in section.blocks -%}{%- assign s = block.settings -%}{%- if s.collection == blank or s.collection.products_count == 0 -%}{%- continue -%}{%- endif -%}
+<button type="button" data-k-aisle="{{ s.collection.url }}" data-title="{{ s.title | default: s.collection.title | escape }}" data-text="{{ s.text | escape }}" data-bg="{{ s.bg }}" data-ink="{{ s.ink }}" data-all="View all {{ s.all | default: s.collection.title | escape }}" data-pic="{%- assign art = s.picture -%}{% if s.photo %}{{ s.photo | image_url: width: 460 }}{% else %}{% capture file %}karthika-{{ art }}.webp{% endcapture %}{{ file | asset_url }}{% endif %}" aria-pressed="{% if n == first %}true{% else %}false{% endif %}"{% if n == first %}{% assign start = block %} class="on"{% endif %} {{ block.shopify_attributes }}><span>{% render 'karthika-art', name: s.thumb %}</span>{{ s.tab | escape }}</button>
+{%- assign n = n | plus: 1 -%}{%- endfor -%}{%- endcapture -%}{%- assign s = start.settings -%}
+<section class="stg" style="--c1: {{ s.bg }}; --c2: {{ s.ink }}" data-k-stage><div class="stt">{{ tabs }}</div>
+<div class="sth pA"><div><h2>{{ s.title | default: s.collection.title | escape }}</h2><p>{{ s.text | escape }}</p></div><span class="stp">{%- if s.photo -%}{{ s.photo | image_url: width: 460 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'karthika-art', name: s.picture %}{%- endif -%}</span><i></i><i></i><i></i><i></i><i></i></div>
+<div class="gr sm" data-k-stage-grid>{%- for product in s.collection.products limit: 6 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div><a class="vap" href="{{ s.collection.url }}"><span class="v3">{%- for product in s.collection.products offset: 3 limit: 3 -%}<i>{% render 'karthika-pic', image: product.featured_image, width: '13px', height: '18px', px: 90, tag: 'span', seed: product.id, alt: '' %}</i>{%- endfor -%}</span><span data-k-stage-all>View all {{ s.all | default: s.collection.title | escape }}</span><span class="ic" aria-hidden="true">&#xe06c;</span></a></section>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika colour aisle",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "aisle",
+      "name": "Aisle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab",
+          "label": "Button"
+        },
+        {
+          "type": "select",
+          "id": "thumb",
+          "label": "Small picture",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "a-atta",
+              "label": "a-atta"
+            },
+            {
+              "value": "a-care",
+              "label": "a-care"
+            },
+            {
+              "value": "a-coffee",
+              "label": "a-coffee"
+            },
+            {
+              "value": "a-cream",
+              "label": "a-cream"
+            },
+            {
+              "value": "a-dough",
+              "label": "a-dough"
+            },
+            {
+              "value": "a-oil",
+              "label": "a-oil"
+            },
+            {
+              "value": "apple",
+              "label": "apple"
+            },
+            {
+              "value": "b-celebration",
+              "label": "b-celebration"
+            },
+            {
+              "value": "b-christmas",
+              "label": "b-christmas"
+            },
+            {
+              "value": "b-newyear",
+              "label": "b-newyear"
+            },
+            {
+              "value": "b-pongal",
+              "label": "b-pongal"
+            },
+            {
+              "value": "baby",
+              "label": "baby"
+            },
+            {
+              "value": "baking",
+              "label": "baking"
+            },
+            {
+              "value": "banana",
+              "label": "banana"
+            },
+            {
+              "value": "basket",
+              "label": "basket"
+            },
+            {
+              "value": "basketfull",
+              "label": "basketfull"
+            },
+            {
+              "value": "beverages",
+              "label": "beverages"
+            },
+            {
+              "value": "box",
+              "label": "box"
+            },
+            {
+              "value": "c-breakfast",
+              "label": "c-breakfast"
+            },
+            {
+              "value": "c-cny",
+              "label": "c-cny"
+            },
+            {
+              "value": "c-deepavali",
+              "label": "c-deepavali"
+            },
+            {
+              "value": "c-national",
+              "label": "c-national"
+            },
+            {
+              "value": "c-onam",
+              "label": "c-onam"
+            },
+            {
+              "value": "c-raya",
+              "label": "c-raya"
+            },
+            {
+              "value": "c-rice",
+              "label": "c-rice"
+            },
+            {
+              "value": "c-snacks",
+              "label": "c-snacks"
+            },
+            {
+              "value": "c-spices",
+              "label": "c-spices"
+            },
+            {
+              "value": "c-veg",
+              "label": "c-veg"
+            },
+            {
+              "value": "c-vishu",
+              "label": "c-vishu"
+            },
+            {
+              "value": "c-weekend",
+              "label": "c-weekend"
+            },
+            {
+              "value": "care",
+              "label": "care"
+            },
+            {
+              "value": "cherries",
+              "label": "cherries"
+            },
+            {
+              "value": "cinnamon",
+              "label": "cinnamon"
+            },
+            {
+              "value": "coconut",
+              "label": "coconut"
+            },
+            {
+              "value": "dairy",
+              "label": "dairy"
+            },
+            {
+              "value": "f-chana",
+              "label": "f-chana"
+            },
+            {
+              "value": "f-dal",
+              "label": "f-dal"
+            },
+            {
+              "value": "f-fish",
+              "label": "f-fish"
+            },
+            {
+              "value": "f-idli",
+              "label": "f-idli"
+            },
+            {
+              "value": "f-murukku",
+              "label": "f-murukku"
+            },
+            {
+              "value": "f-payasam",
+              "label": "f-payasam"
+            },
+            {
+              "value": "factory",
+              "label": "factory"
+            },
+            {
+              "value": "frozen",
+              "label": "frozen"
+            },
+            {
+              "value": "fruitveg",
+              "label": "fruitveg"
+            },
+            {
+              "value": "gift",
+              "label": "gift"
+            },
+            {
+              "value": "goldball",
+              "label": "goldball"
+            },
+            {
+              "value": "grapes",
+              "label": "grapes"
+            },
+            {
+              "value": "groceries",
+              "label": "groceries"
+            },
+            {
+              "value": "home",
+              "label": "home"
+            },
+            {
+              "value": "household",
+              "label": "household"
+            },
+            {
+              "value": "kitchen",
+              "label": "kitchen"
+            },
+            {
+              "value": "o-chips",
+              "label": "o-chips"
+            },
+            {
+              "value": "o-dates",
+              "label": "o-dates"
+            },
+            {
+              "value": "o-five",
+              "label": "o-five"
+            },
+            {
+              "value": "o-stock",
+              "label": "o-stock"
+            },
+            {
+              "value": "o-sweets",
+              "label": "o-sweets"
+            },
+            {
+              "value": "o-toffee",
+              "label": "o-toffee"
+            },
+            {
+              "value": "orange",
+              "label": "orange"
+            },
+            {
+              "value": "p-celebration",
+              "label": "p-celebration"
+            },
+            {
+              "value": "p-christmas",
+              "label": "p-christmas"
+            },
+            {
+              "value": "p-newyear",
+              "label": "p-newyear"
+            },
+            {
+              "value": "p-pongal",
+              "label": "p-pongal"
+            },
+            {
+              "value": "pharmacy",
+              "label": "pharmacy"
+            },
+            {
+              "value": "pineapple",
+              "label": "pineapple"
+            },
+            {
+              "value": "pooja",
+              "label": "pooja"
+            },
+            {
+              "value": "pot",
+              "label": "pot"
+            },
+            {
+              "value": "q-breakfast",
+              "label": "q-breakfast"
+            },
+            {
+              "value": "q-cny",
+              "label": "q-cny"
+            },
+            {
+              "value": "q-deepavali",
+              "label": "q-deepavali"
+            },
+            {
+              "value": "q-national",
+              "label": "q-national"
+            },
+            {
+              "value": "q-onam",
+              "label": "q-onam"
+            },
+            {
+              "value": "q-raya",
+              "label": "q-raya"
+            },
+            {
+              "value": "q-rice",
+              "label": "q-rice"
+            },
+            {
+              "value": "q-snacks",
+              "label": "q-snacks"
+            },
+            {
+              "value": "q-spices",
+              "label": "q-spices"
+            },
+            {
+              "value": "q-veg",
+              "label": "q-veg"
+            },
+            {
+              "value": "q-vishu",
+              "label": "q-vishu"
+            },
+            {
+              "value": "q-weekend",
+              "label": "q-weekend"
+            },
+            {
+              "value": "rice",
+              "label": "rice"
+            },
+            {
+              "value": "s-green",
+              "label": "s-green"
+            },
+            {
+              "value": "s-hill",
+              "label": "s-hill"
+            },
+            {
+              "value": "s-mango",
+              "label": "s-mango"
+            },
+            {
+              "value": "shop",
+              "label": "shop"
+            },
+            {
+              "value": "starcookie",
+              "label": "starcookie"
+            },
+            {
+              "value": "sugarcane",
+              "label": "sugarcane"
+            },
+            {
+              "value": "sweets",
+              "label": "sweets"
+            },
+            {
+              "value": "turmeric",
+              "label": "turmeric"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "picture",
+          "label": "Big picture",
+          "default": "frozen",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "a-atta",
+              "label": "a-atta"
+            },
+            {
+              "value": "a-care",
+              "label": "a-care"
+            },
+            {
+              "value": "a-coffee",
+              "label": "a-coffee"
+            },
+            {
+              "value": "a-cream",
+              "label": "a-cream"
+            },
+            {
+              "value": "a-dough",
+              "label": "a-dough"
+            },
+            {
+              "value": "a-oil",
+              "label": "a-oil"
+            },
+            {
+              "value": "apple",
+              "label": "apple"
+            },
+            {
+              "value": "b-celebration",
+              "label": "b-celebration"
+            },
+            {
+              "value": "b-christmas",
+              "label": "b-christmas"
+            },
+            {
+              "value": "b-newyear",
+              "label": "b-newyear"
+            },
+            {
+              "value": "b-pongal",
+              "label": "b-pongal"
+            },
+            {
+              "value": "baby",
+              "label": "baby"
+            },
+            {
+              "value": "baking",
+              "label": "baking"
+            },
+            {
+              "value": "banana",
+              "label": "banana"
+            },
+            {
+              "value": "basket",
+              "label": "basket"
+            },
+            {
+              "value": "basketfull",
+              "label": "basketfull"
+            },
+            {
+              "value": "beverages",
+              "label": "beverages"
+            },
+            {
+              "value": "box",
+              "label": "box"
+            },
+            {
+              "value": "c-breakfast",
+              "label": "c-breakfast"
+            },
+            {
+              "value": "c-cny",
+              "label": "c-cny"
+            },
+            {
+              "value": "c-deepavali",
+              "label": "c-deepavali"
+            },
+            {
+              "value": "c-national",
+              "label": "c-national"
+            },
+            {
+              "value": "c-onam",
+              "label": "c-onam"
+            },
+            {
+              "value": "c-raya",
+              "label": "c-raya"
+            },
+            {
+              "value": "c-rice",
+              "label": "c-rice"
+            },
+            {
+              "value": "c-snacks",
+              "label": "c-snacks"
+            },
+            {
+              "value": "c-spices",
+              "label": "c-spices"
+            },
+            {
+              "value": "c-veg",
+              "label": "c-veg"
+            },
+            {
+              "value": "c-vishu",
+              "label": "c-vishu"
+            },
+            {
+              "value": "c-weekend",
+              "label": "c-weekend"
+            },
+            {
+              "value": "care",
+              "label": "care"
+            },
+            {
+              "value": "cherries",
+              "label": "cherries"
+            },
+            {
+              "value": "cinnamon",
+              "label": "cinnamon"
+            },
+            {
+              "value": "coconut",
+              "label": "coconut"
+            },
+            {
+              "value": "dairy",
+              "label": "dairy"
+            },
+            {
+              "value": "f-chana",
+              "label": "f-chana"
+            },
+            {
+              "value": "f-dal",
+              "label": "f-dal"
+            },
+            {
+              "value": "f-fish",
+              "label": "f-fish"
+            },
+            {
+              "value": "f-idli",
+              "label": "f-idli"
+            },
+            {
+              "value": "f-murukku",
+              "label": "f-murukku"
+            },
+            {
+              "value": "f-payasam",
+              "label": "f-payasam"
+            },
+            {
+              "value": "factory",
+              "label": "factory"
+            },
+            {
+              "value": "frozen",
+              "label": "frozen"
+            },
+            {
+              "value": "fruitveg",
+              "label": "fruitveg"
+            },
+            {
+              "value": "gift",
+              "label": "gift"
+            },
+            {
+              "value": "goldball",
+              "label": "goldball"
+            },
+            {
+              "value": "grapes",
+              "label": "grapes"
+            },
+            {
+              "value": "groceries",
+              "label": "groceries"
+            },
+            {
+              "value": "home",
+              "label": "home"
+            },
+            {
+              "value": "household",
+              "label": "household"
+            },
+            {
+              "value": "kitchen",
+              "label": "kitchen"
+            },
+            {
+              "value": "o-chips",
+              "label": "o-chips"
+            },
+            {
+              "value": "o-dates",
+              "label": "o-dates"
+            },
+            {
+              "value": "o-five",
+              "label": "o-five"
+            },
+            {
+              "value": "o-stock",
+              "label": "o-stock"
+            },
+            {
+              "value": "o-sweets",
+              "label": "o-sweets"
+            },
+            {
+              "value": "o-toffee",
+              "label": "o-toffee"
+            },
+            {
+              "value": "orange",
+              "label": "orange"
+            },
+            {
+              "value": "p-celebration",
+              "label": "p-celebration"
+            },
+            {
+              "value": "p-christmas",
+              "label": "p-christmas"
+            },
+            {
+              "value": "p-newyear",
+              "label": "p-newyear"
+            },
+            {
+              "value": "p-pongal",
+              "label": "p-pongal"
+            },
+            {
+              "value": "pharmacy",
+              "label": "pharmacy"
+            },
+            {
+              "value": "pineapple",
+              "label": "pineapple"
+            },
+            {
+              "value": "pooja",
+              "label": "pooja"
+            },
+            {
+              "value": "pot",
+              "label": "pot"
+            },
+            {
+              "value": "q-breakfast",
+              "label": "q-breakfast"
+            },
+            {
+              "value": "q-cny",
+              "label": "q-cny"
+            },
+            {
+              "value": "q-deepavali",
+              "label": "q-deepavali"
+            },
+            {
+              "value": "q-national",
+              "label": "q-national"
+            },
+            {
+              "value": "q-onam",
+              "label": "q-onam"
+            },
+            {
+              "value": "q-raya",
+              "label": "q-raya"
+            },
+            {
+              "value": "q-rice",
+              "label": "q-rice"
+            },
+            {
+              "value": "q-snacks",
+              "label": "q-snacks"
+            },
+            {
+              "value": "q-spices",
+              "label": "q-spices"
+            },
+            {
+              "value": "q-veg",
+              "label": "q-veg"
+            },
+            {
+              "value": "q-vishu",
+              "label": "q-vishu"
+            },
+            {
+              "value": "q-weekend",
+              "label": "q-weekend"
+            },
+            {
+              "value": "rice",
+              "label": "rice"
+            },
+            {
+              "value": "s-green",
+              "label": "s-green"
+            },
+            {
+              "value": "s-hill",
+              "label": "s-hill"
+            },
+            {
+              "value": "s-mango",
+              "label": "s-mango"
+            },
+            {
+              "value": "shop",
+              "label": "shop"
+            },
+            {
+              "value": "starcookie",
+              "label": "starcookie"
+            },
+            {
+              "value": "sugarcane",
+              "label": "sugarcane"
+            },
+            {
+              "value": "sweets",
+              "label": "sweets"
+            },
+            {
+              "value": "turmeric",
+              "label": "turmeric"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Own big picture, without background"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Colour",
+          "default": "#cfe9f8"
+        },
+        {
+          "type": "color",
+          "id": "ink",
+          "label": "Text colour",
+          "default": "#0a3d5c"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "all",
+          "label": "Words after \"View all\""
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Karthika colour aisle",
+      "blocks": [
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Frozen",
+            "thumb": "frozen",
+            "title": "Frozen food",
+            "text": "Quick fixes from the freezer",
+            "picture": "frozen",
+            "bg": "#cfe9f8",
+            "ink": "#0a3d5c",
+            "all": "frozen"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Pickles",
+            "thumb": "o-five",
+            "title": "Pickle shelf",
+            "text": "Mango, garlic, ginger and more",
+            "picture": "o-five",
+            "bg": "#ffdf9a",
+            "ink": "#5a2b04",
+            "all": "pickles"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Kerala",
+            "thumb": "coconut",
+            "title": "Taste of Kerala",
+            "text": "Matta rice, coconut oil and chips",
+            "picture": "q-onam",
+            "bg": "#c9ebb9",
+            "ink": "#0b4a28",
+            "all": "Kerala"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Clean home",
+            "thumb": "household",
+            "title": "Clean home",
+            "text": "Floor, clothes and brass",
+            "picture": "household",
+            "bg": "#bfeee6",
+            "ink": "#07473f",
+            "all": "cleaners"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Kitchen",
+            "thumb": "kitchen",
+            "title": "Kitchen corner",
+            "text": "Cookers, puttu makers and clay pots",
+            "picture": "pot",
+            "bg": "#ddd5f6",
+            "ink": "#33205f",
+            "all": "kitchen"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Pooja",
+            "thumb": "pooja",
+            "title": "Pooja shelf",
+            "text": "Agarbathi, wicks and brass",
+            "picture": "pooja",
+            "bg": "#ffcf9d",
+            "ink": "#5e2503",
+            "all": "pooja"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Rice",
+            "thumb": "q-rice",
+            "title": "Rice for every home",
+            "text": "Basmati, ponni, idli and jaya",
+            "picture": "rice",
+            "bg": "#f3dfa8",
+            "ink": "#4d3306",
+            "all": "rice"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Baby",
+            "thumb": "baby",
+            "title": "For the little one",
+            "text": "Lotion, powder, soap and diapers",
+            "picture": "baby",
+            "bg": "#fbd3e0",
+            "ink": "#5f1433",
+            "all": "baby"
+          }
+        },
+        {
+          "type": "aisle",
+          "settings": {
+            "tab": "Skin and hair",
+            "thumb": "a-care",
+            "title": "Fresh every day",
+            "text": "Soap, hair and skin care",
+            "picture": "care",
+            "bg": "#c5eed6",
+            "ink": "#0c4a2c",
+            "all": "skin and hair"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

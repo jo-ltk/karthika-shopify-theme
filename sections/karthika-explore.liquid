@@ -1,0 +1,39 @@
+{%- comment -%} A mix from the whole shop, other products every day. "Show 12 more" adds to it, at most 5 times. {%- endcomment -%}
+{%- liquid
+  assign group = section.settings.collection
+  if group == blank
+    assign group = collections['all']
+  endif
+  assign size = group.products.size
+  assign day = 'now' | date: '%j' | plus: 0
+  assign at = 0
+  if size > 6
+    assign room = size | minus: 5
+    assign at = day | times: 6 | modulo: room
+  endif
+-%}
+{%- if size > 0 -%}<section class="exp" data-k-explore="{{ group.url | default: routes.all_products_collection_url }}" data-count="{{ group.products_count }}"><h2>{{ section.settings.heading | escape }}</h2><div class="gr sm" data-k-explore-grid>{%- for product in group.products offset: at limit: 6 -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div><p class="exn" role="status"></p><button class="lm" type="button" data-k-explore-more>Show 12 more</button><a class="lm" href="{{ routes.collections_url }}" hidden>Browse all categories</a></section>{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika keep exploring",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "Keep exploring"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Empty: the whole shop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika keep exploring"
+    }
+  ]
+}
+{% endschema %}
