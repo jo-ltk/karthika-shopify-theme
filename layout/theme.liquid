@@ -45,6 +45,16 @@
             assign head_title = 'Buy again'
         endcase
       endif
+      if template.name == 'page' and page.handle == 'contact'
+        case template.suffix
+          when 'help'
+            assign head_title = 'Help and support'
+          when 'faqs'
+            assign head_title = 'Common questions'
+          when 'delivery'
+            assign head_title = 'Delivery and returns'
+        endcase
+      endif
     -%}
     <title>
       {{ head_title }}
