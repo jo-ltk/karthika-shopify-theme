@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "chips": {
@@ -94,7 +103,8 @@
         "b5",
         "b6"
       ],
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "posters": {
       "type": "karthika-posters",
@@ -107,8 +117,8 @@
             "line_2": "New Year",
             "date": "Friday 1 January",
             "cta": "Shop now",
-            "until": "2027-01-02",
-            "link": "/collections/all"
+            "link": "/collections/all",
+            "until": "2027-01-02"
           }
         },
         "p2": {
@@ -119,8 +129,8 @@
             "line_2": "Pongal",
             "date": "Friday 15 January",
             "cta": "Shop Pongal",
-            "until": "2027-01-16",
-            "link": "/collections/all?view=season"
+            "link": "/collections/all?view=season",
+            "until": "2027-01-16"
           }
         },
         "p3": {
@@ -131,9 +141,9 @@
             "line_2": "New Year",
             "date": "6 and 7 February",
             "cta": "Shop now",
+            "link": "/collections/all",
             "from": "2027-01-16",
-            "until": "2027-02-08",
-            "link": "/collections/all"
+            "until": "2027-02-08"
           }
         },
         "p4": {
@@ -144,9 +154,9 @@
             "line_2": "Puasa",
             "date": "10 March",
             "cta": "Shop now",
+            "link": "/collections/all",
             "from": "2027-02-15",
-            "until": "2027-03-11",
-            "link": "/collections/all"
+            "until": "2027-03-11"
           }
         },
         "p5": {
@@ -157,9 +167,9 @@
             "line_2": "Day",
             "date": "9 August",
             "cta": "Shop now",
+            "link": "/collections/all",
             "from": "2027-07-20",
-            "until": "2027-08-09",
-            "link": "/collections/all"
+            "until": "2027-08-09"
           }
         },
         "p6": {
@@ -170,9 +180,9 @@
             "line_2": "Deepavali",
             "date": "28 October",
             "cta": "Shop now",
+            "link": "/collections/all",
             "from": "2027-10-01",
-            "until": "2027-10-29",
-            "link": "/collections/all"
+            "until": "2027-10-29"
           }
         },
         "p7": {
@@ -183,9 +193,9 @@
             "line_2": "Christmas",
             "date": "25 December",
             "cta": "Shop now",
+            "link": "/collections/all",
             "from": "2027-12-01",
-            "until": "2027-12-25",
-            "link": "/collections/all"
+            "until": "2027-12-25"
           }
         },
         "p8": {
@@ -496,12 +506,12 @@
             "to": 11,
             "steam": false,
             "name_1": "Idli rice",
-            "name_2": "Coffee",
-            "name_3": "Instant mixes",
-            "name_4": "Ghee",
             "picture_1": "rice",
+            "name_2": "Coffee",
             "picture_2": "a-coffee",
+            "name_3": "Instant mixes",
             "picture_3": "a-dough",
+            "name_4": "Ghee",
             "picture_4": "pot"
           }
         },
@@ -516,12 +526,12 @@
             "to": 15,
             "steam": false,
             "name_1": "Matta rice",
-            "name_2": "Pickles",
-            "name_3": "Masala",
-            "name_4": "Coconut",
             "picture_1": "q-rice",
+            "name_2": "Pickles",
             "picture_2": "o-five",
+            "name_3": "Masala",
             "picture_3": "q-spices",
+            "name_4": "Coconut",
             "picture_4": "coconut"
           }
         },
@@ -536,12 +546,12 @@
             "to": 19,
             "steam": true,
             "name_1": "Snacks",
-            "name_2": "Biscuits",
-            "name_3": "Tea",
-            "name_4": "Sweets",
             "picture_1": "o-chips",
+            "name_2": "Biscuits",
             "picture_2": "starcookie",
+            "name_3": "Tea",
             "picture_3": "beverages",
+            "name_4": "Sweets",
             "picture_4": "o-sweets"
           }
         },
@@ -556,12 +566,12 @@
             "to": 5,
             "steam": false,
             "name_1": "Paratha",
-            "name_2": "Ready to eat",
-            "name_3": "Basmati",
-            "name_4": "Cooking oil",
             "picture_1": "f-chana",
+            "name_2": "Ready to eat",
             "picture_2": "f-dal",
+            "name_3": "Basmati",
             "picture_3": "rice",
+            "name_4": "Cooking oil",
             "picture_4": "a-oil"
           }
         }
@@ -572,7 +582,8 @@
         "b3",
         "b4"
       ],
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "aisles": {
       "type": "karthika-aisles",
@@ -705,7 +716,8 @@
         "b7",
         "b8",
         "b9"
-      ]
+      ],
+      "settings": {}
     },
     "dish": {
       "type": "karthika-dish",
@@ -747,21 +759,23 @@
         "b2",
         "b3"
       ],
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "festival": {
       "type": "karthika-festival",
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "specials": {
       "type": "karthika-row",
       "settings": {
         "heading": "Specials",
         "picture": "o-toffee",
+        "pick": "offer",
         "look": "mango",
         "cards": "small",
-        "limit": 3,
-        "pick": "offer"
+        "limit": 3
       }
     },
     "videos": {
@@ -804,14 +818,14 @@
     },
     "ad": {
       "type": "karthika-ad",
+      "disabled": true,
       "settings": {
         "brand": "Taste For Life",
         "text": "Softest atta",
         "bg": "#ffd2c1",
         "ink": "#5a160c",
         "tone": "#ec8f76"
-      },
-      "disabled": true
+      }
     },
     "brands": {
       "type": "karthika-brands",
@@ -831,10 +845,12 @@
       "settings": {}
     },
     "day": {
-      "type": "karthika-day"
+      "type": "karthika-day",
+      "settings": {}
     },
     "explore": {
-      "type": "karthika-explore"
+      "type": "karthika-explore",
+      "settings": {}
     },
     "newsletter": {
       "type": "karthika-newsletter",
