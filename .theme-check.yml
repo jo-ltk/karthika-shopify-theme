@@ -2,3 +2,4 @@ extends: theme-check:recommended
 ignore:
   - node_modules/**
   - karthika-design-kit/**
+  - karthika-design-kit-v1/**
