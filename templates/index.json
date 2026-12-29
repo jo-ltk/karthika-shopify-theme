@@ -798,7 +798,9 @@
         "b3",
         "b4"
       ],
-      "settings": {}
+      "settings": {
+        "channel": "https://www.youtube.com/channel/UCe27Z8udaV6PPRn3sTgQToQ"
+      }
     },
     "ad": {
       "type": "karthika-ad",
@@ -817,51 +819,16 @@
         "b1": {
           "type": "brand",
           "settings": {
-            "title": "Kerala Delights"
-          }
-        },
-        "b2": {
-          "type": "brand",
-          "settings": {
-            "title": "Premier"
-          }
-        },
-        "b3": {
-          "type": "brand",
-          "settings": {
-            "title": "Swadeshi"
-          }
-        },
-        "b4": {
-          "type": "brand",
-          "settings": {
-            "title": "Taste For Life"
-          }
-        },
-        "b5": {
-          "type": "brand",
-          "settings": {
-            "title": "Mamaearth"
-          }
-        },
-        "b1_store": {
-          "type": "brand",
-          "settings": {
             "title": "Karthika",
             "link": "/collections/vendors?q=Karthika"
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b1_store"
+        "b1"
       ],
-      "settings": {},
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "day": {
       "type": "karthika-day"
