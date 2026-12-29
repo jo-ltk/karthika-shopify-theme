@@ -1,5 +1,5 @@
 {%- comment -%} Filled by /recommendations/products. Loaded by karthika.js. {%- endcomment -%}
-{%- if recommendations.performed and recommendations.products_count > 0 -%}<section class="st1"><div class="ch"><div><h2>You may also like</h2></div></div><div class="rl sm">{%- for product in recommendations.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div></section>{%- endif -%}
+{%- if recommendations.performed and recommendations.products_count > 0 -%}<section class="st1 stl"><div class="ch"><div><h2>You may also like</h2></div></div><div class="rl sm fre">{%- for product in recommendations.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div></section>{%- endif -%}
 {% schema %}
 {
   "name": "Karthika related",

@@ -23,6 +23,11 @@
     when 'customers/account', 'customers/login', 'customers/order', 'customers/addresses'
       assign tab = 4
   endcase
+  if template.suffix == 'account'
+    assign tab = 4
+  elsif template.suffix == 'wishlist'
+    assign tab = -1
+  endif
   assign shift = tab | at_least: 0 | times: 100
   assign saved = cart.total_discount
   for item in cart.items
@@ -36,11 +41,11 @@
 <div class="dk2 dk{% if tab == 2 %} s2{% elsif tab < 0 %} nx{% endif %}">
 <div class="ca gl dkg{% if cart.item_count == 0 %} off0{% endif %}"><span class="ths" data-k-part="thumbs">
 {%- assign skip = cart.items.size | minus: 3 | at_least: 0 -%}
-{%- for item in cart.items offset: skip limit: 3 -%}<span class="th">{% render 'karthika-pic', image: item.image, width: '28px', height: '33px', px: 84, tag: 'span', seed: item.product_id, alt: '' %}</span>{%- endfor -%}
-</span><span class="tx" data-k-part="sum"><b>{{ cart.total_price | money }}</b>{{ cart.item_count }}{% if cart.item_count == 1 %} item{% else %} items{% endif %}{% if saved > 0 %}, you save {{ saved | money }}{% endif %}</span><a class="vw" href="{{ routes.cart_url }}">View cart</a></div>
+{%- for item in cart.items offset: skip limit: 3 -%}<span class="th">{% render 'karthika-pic', image: item.image, width: '24px', height: '28.5px', px: 84, tag: 'span', seed: item.product_id, alt: '' %}</span>{%- endfor -%}
+</span><span class="tx" data-k-part="sum"><b>{{ cart.total_price | money }}</b><em>{{ cart.item_count }}{% if cart.item_count == 1 %} item{% else %} items{% endif %}{% if saved > 0 %}, save {{ saved | money }}{% endif %}</em></span><a class="vw" href="{{ routes.cart_url }}">View cart</a><button class="cao" type="button" aria-label="Show cart" data-k-cart-open hidden></button></div>
 <div class="nvw"><nav class="nv gl" aria-label="Main"><svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="goo" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5"></feGaussianBlur><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"></feColorMatrix></filter></svg><span class="lq"><span class="ln t" style="transform: translateX({{ shift }}%)"></span><span class="ln" style="transform: translateX({{ shift }}%)"></span></span>
 {%- capture here -%} aria-current="page"{%- endcapture -%}
-<a href="{{ routes.root_url }}"{% if tab == 0 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe2c2;</span><span class="lb2">Home</span></a><a href="{{ routes.collections_url }}"{% if tab == 1 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe464;</span><span class="lb2">Categories</span></a><a href="{{ routes.search_url }}" data-k-tab="search"{% if tab == 2 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe30c;</span><span class="lb2">Search</span></a><a href="{{ routes.cart_url }}"{% if tab == 3 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe964;</span><span class="lb2">Cart</span><span class="cnt{% if cart.item_count > 0 %} show{% endif %}" data-k-count>{{ cart.item_count }}</span></a><a href="{{ routes.account_url }}"{% if tab == 4 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe4c2;</span><span class="lb2">Account</span></a></nav></div>
+<a href="{{ routes.root_url }}"{% if tab == 0 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe2c2;</span><span class="lb2">Home</span></a><a href="{{ routes.collections_url }}"{% if tab == 1 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe464;</span><span class="lb2">Categories</span></a><a href="{{ routes.search_url }}" data-k-tab="search"{% if tab == 2 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe30c;</span><span class="lb2">Search</span></a><a href="{{ routes.cart_url }}"{% if tab == 3 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe964;</span><span class="lb2">Cart</span><span class="cnt{% if cart.item_count > 0 %} show{% endif %}" data-k-count>{{ cart.item_count }}</span></a><a href="{% render 'karthika-link', to: 'account' %}"{% if tab == 4 %}{{ here }}{% endif %}><span class="ic" aria-hidden="true">&#xe4c2;</span><span class="lb2">Account</span></a></nav></div>
 <a class="mid" href="{{ routes.search_url }}" tabindex="-1" aria-hidden="true">{% render 'karthika-ball', icon: 'magnifying-glass' %}</a>
 </div>
 {%- assign done = '' -%}

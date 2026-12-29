@@ -1,5 +1,5 @@
 {%- if section.settings.inside -%}{% render 'karthika-bar', title: section.settings.name, cart_button: true %}{%- endif -%}
-<section class="sea{% if section.settings.inside %} in{% endif %}" style="--bg: {{ section.settings.bg }}; --in: {{ section.settings.ink }}; --bt: {{ section.settings.button }}; --bi: {{ section.settings.button_ink }}; --su: {{ section.settings.sun }}; --g1: {{ section.settings.garland_1 }}; --g2: {{ section.settings.garland_2 }}"><span class="gar" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span><div class="slot pk2" data-picture-slot="contain" style="width: 146px; height: 150px">{%- if section.settings.photo -%}{{ section.settings.photo | image_url: width: 440 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}Season<br>photo{%- endif -%}</div><h2{% if section.settings.name.size > 10 %} class="lng"{% endif %}>{{ section.settings.hello | escape }}<b>{{ section.settings.name | escape }}</b></h2><p>{{ section.settings.date | escape }}</p><a class="sgo" href="{{ section.settings.link | default: '#' }}">{{ section.settings.cta | escape }}<span class="ic" aria-hidden="true">&#xe06c;</span></a><div class="sit">
+<section class="sea{% if section.settings.inside %} in{% endif %}" style="--bg: {{ section.settings.bg }}; --in: {{ section.settings.ink }}; --bt: {{ section.settings.button }}; --bi: {{ section.settings.button_ink }}; --su: {{ section.settings.sun }}; --g1: {{ section.settings.garland_1 }}; --g2: {{ section.settings.garland_2 }}"><span class="gar" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span><div class="slot pk2" data-picture-slot="contain" style="width: 125.5px; height: 129px">{%- if section.settings.photo -%}{{ section.settings.photo | image_url: width: 440 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}Season<br>photo{%- endif -%}</div><h2{% if section.settings.name.size > 10 %} class="lng"{% endif %}>{{ section.settings.hello | escape }}<b>{{ section.settings.name | escape }}</b></h2><p>{{ section.settings.date | escape }}</p><a class="sgo" href="{{ section.settings.link | default: '#' }}">{{ section.settings.cta | escape }}<span class="ic" aria-hidden="true">&#xe06c;</span></a><div class="sit">
 {%- for block in section.blocks -%}<a href="{{ block.settings.link | default: section.settings.link | default: '#' }}" {{ block.shopify_attributes }}><span>{% render 'karthika-icon', name: block.settings.icon, bare: true %}</span>{{ block.settings.title | escape }}</a>{%- endfor -%}
 </div></section>
 {% schema %}
@@ -105,6 +105,26 @@
           "label": "Icon",
           "default": "bowl-food",
           "options": [
+            {
+              "value": "add-bag-plus",
+              "label": "add-bag-plus"
+            },
+            {
+              "value": "add-bag-smile",
+              "label": "add-bag-smile"
+            },
+            {
+              "value": "add-basket",
+              "label": "add-basket"
+            },
+            {
+              "value": "add-basket-plus",
+              "label": "add-basket-plus"
+            },
+            {
+              "value": "add-trolley",
+              "label": "add-trolley"
+            },
             {
               "value": "arrow-right",
               "label": "arrow-right"
@@ -408,6 +428,10 @@
             {
               "value": "heart",
               "label": "heart"
+            },
+            {
+              "value": "heart-fill",
+              "label": "heart-fill"
             },
             {
               "value": "house",
