@@ -34,16 +34,34 @@
   };
 
   /* ---------- scroll: down hides all, up shows search only, very top shows location and logo ---------- */
+  /* the cart bar gets small on the way down and large on the way up, or when it is tapped */
+  let barOpen = false;
+  const paintBar = (down) => {
+    const c = $('.dk2 .ca', app);
+    if (!c) return;
+    const small = !!down && !barOpen && !c.classList.contains('off0'), t = $('.tx b', c), o = $('.cao', c);
+    if (small) c.style.setProperty('--sw', Math.round(58 + (t ? t.textContent.trim().length : 5) * 8.7) + 'px');
+    c.classList.toggle('sm', small);
+    if (o) o.hidden = !small;
+  };
   let lastY = Math.max(0, scrollY);
   const paintScroll = () => {
     const y = Math.max(0, scrollY), d = y - lastY;
     if (y < 6) page.classList.remove('min');
     else if (Math.abs(d) >= 6) page.classList.toggle('min', d > 0);
     if (Math.abs(d) >= 6 || y < 6) lastY = y;
-    page.classList.toggle('stuck', y > 128);
+    page.classList.toggle('stuck', y > 104);
+    if (d >= 6) barOpen = false;
+    paintBar(page.classList.contains('min'));
   };
   addEventListener('scroll', paintScroll, { passive: true });
-  if (scrollY > 128) page.classList.add('stuck', 'min');
+  $$('.cxl, .cxr', app).forEach((b) => b.addEventListener('scroll', () => {
+    const y = Math.max(0, Math.min(b.scrollTop, b.scrollHeight - b.clientHeight)), d = y - (b.lastY || 0);
+    if (Math.abs(d) < 6) return;
+    b.lastY = y; if (d > 0) barOpen = false;
+    paintBar(d > 0 && y > 6);
+  }, { passive: true }));
+  if (scrollY > 104) page.classList.add('stuck', 'min');
 
   /* ---------- turning words in the search bar ---------- */
   const words = (app.dataset.hints || '').split('|').map((s) => s.trim()).filter(Boolean);
@@ -64,7 +82,7 @@
   const opening = () => {
     const box = $('.lch', app);
     if (!box || !app.classList.contains('lc-a')) { box?.remove(); return; }
-    $('.lcb', box)?.style.setProperty('--dy', Math.round(innerHeight - 75 - innerHeight * 0.4) + 'px');
+    $('.lcb', box)?.style.setProperty('--dy', Math.round(innerHeight - 65 - innerHeight * 0.4) + 'px');
     let timers = [];
     const leave = () => {
       timers.forEach(clearTimeout);
@@ -99,7 +117,7 @@
     const pic = (picture || from).cloneNode(true);
     pic.removeAttribute('id');
     [...pic.childNodes].forEach((n) => { if (n.nodeType === 3 || n.nodeName === 'BR') n.remove(); });
-    pic.style.width = '24px'; pic.style.height = '29px'; pic.style.aspectRatio = 'auto'; pic.style.animation = 'none';
+    pic.style.width = '20px'; pic.style.height = '25px'; pic.style.aspectRatio = 'auto'; pic.style.animation = 'none';
     ball.append(pic); el.append(ball); app.append(el);
     setTimeout(() => el.remove(), 640);
   };
@@ -127,6 +145,7 @@
     $$('[data-k-count]', app).forEach((e) => { e.textContent = n; e.classList.toggle('show', n > 0); });
     app.classList.toggle('has-cart', n > 0);
     $('.dk2 .ca', app)?.classList.toggle('off0', !n);
+    if (move && n === 1) { barOpen = true; paintBar(false); }
     if (!move) return;
     app.classList.toggle('bmA', n % 2 === 1); app.classList.toggle('bmB', n % 2 === 0);
     const d = $('.dk2', app);
@@ -146,6 +165,8 @@
         if (o && o.innerHTML !== n.innerHTML) o.innerHTML = n.innerHTML;
         if (o && o.hidden !== n.hidden) o.hidden = n.hidden;
       });
+      const bar = $('[data-k-free]', doc), old = $(`[data-k-live="${id}"] [data-k-free]`);
+      if (bar && old) { old.className = bar.className; $('b', old).textContent = $('b', bar).textContent; $('.kx-fl', old).style.cssText = $('.kx-fl', bar).style.cssText; }
       fresh = readJSON('[data-k-cart]', doc) || fresh;
     });
     if (!fresh) return;
@@ -400,6 +421,49 @@
     }, 260);
   };
   addEventListener('pageshow', () => { clearTimeout(loadTimer); $$('.k-load', app).forEach((e) => e.remove()); });
+  /* the Back button can show an old copy of the page: ask Shopify for the cart as it is now */
+  addEventListener('pageshow', async (e) => {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (!e.persisted && !(nav && nav.type === 'back_forward')) return;
+    try {
+      const r = await fetch(location.pathname + '?sections=' + LIVE().map(encodeURIComponent).join(','), { cache: 'no-store' });
+      if (r.ok) paintSections(await r.json());
+    } catch { /* offline: keep what is shown */ }
+  });
+
+  /* ---------- account page ---------- */
+  const panel = () => {
+    const all = $$('.k-pan', app);
+    if (!all.length) return;
+    const want = location.hash.slice(1), on = all.find((p) => p.dataset.kPan === want) || all[0];
+    all.forEach((p) => p.classList.toggle('on', p === on));
+    scrollTo(0, 0);
+  };
+  addEventListener('popstate', panel); addEventListener('hashchange', panel);
+
+  /* ---------- videos: quiet in the row, large with sound after a tap ---------- */
+  const films = (r) => {
+    const all = $$('.rel .k-vid', r).map((v) => (v.matches('video') ? v : $('video', v)) || v).filter((v) => v.play);
+    if (!all.length || calm() || !window.IntersectionObserver) return;
+    const eye = new IntersectionObserver((list) => list.forEach((x) => {
+      const v = x.target;
+      if (x.isIntersecting) v.play().then(() => v.closest('.k-vid').classList.add('on')).catch(() => {}); else { v.pause(); }
+    }), { threshold: 0.6 });
+    all.forEach((v) => { v.muted = true; eye.observe(v); });
+  };
+  const closeFilm = () => { $('.k-film', app)?.remove(); document.documentElement.style.overflow = ''; };
+  const playFilm = (card) => {
+    const src = $('video', card), box = document.createElement('div'), name = $('span', card).textContent, link = card.getAttribute('href');
+    if (!src) return;
+    closeFilm();
+    box.className = 'k-film'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', name);
+    const v = src.cloneNode(true); v.muted = false; v.controls = true; v.loop = false; v.removeAttribute('class'); v.removeAttribute('muted');
+    const x = document.createElement('button'); x.className = 'gb gl'; x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.dataset.kFilmClose = ''; x.innerHTML = '<span class="ic" aria-hidden="true">\ue4f6</span>';
+    const go = document.createElement(link && link !== '#' ? 'a' : 'button'); go.className = 'kp w bt0'; go.textContent = 'Get the items';
+    if (link && link !== '#') go.href = link; else { go.type = 'button'; go.addEventListener('click', (e) => { e.stopPropagation(); closeFilm(); cook(name, null, $('.askb') || card); }); }
+    box.append(v, x, go); app.append(box); document.documentElement.style.overflow = 'hidden'; x.focus({ preventScroll: true });
+    v.play().catch(() => {});
+  };
 
   /* ---------- one listener for every tap ---------- */
   document.addEventListener('click', async (e) => {
@@ -441,6 +505,27 @@
     if (t.closest('[data-k-dish-close]')) return closeDish();
     const dish = t.closest('[data-k-dish]');
     if (dish) { e.preventDefault(); return cook(dish.dataset.kDish, null, $('.askb') || dish); }
+
+    if (t.closest('[data-k-cart-open]')) { barOpen = true; return paintBar(true); }
+    /* cart choices: delivery day, time, sold-out wish. Kept on the order as cart attributes */
+    const pick = t.closest('[data-k-pick] button');
+    if (pick) {
+      $$('button', pick.parentNode).forEach((b) => { b.classList.toggle('on', b === pick); b.setAttribute('aria-pressed', b === pick ? 'true' : 'false'); });
+      return saveCart();
+    }
+    /* account page: one part at a time */
+    const pan = t.closest('[data-k-panel]');
+    if (pan) { e.preventDefault(); history.pushState(null, '', pan.dataset.kPanel === 'home' ? location.pathname + location.search : '#' + pan.dataset.kPanel); return panel(); }
+    const again = t.closest('[data-k-reorder]');
+    if (again) {
+      if (again.dataset.busy) return;
+      again.dataset.busy = '1';
+      try { await addMany(again.dataset.kReorder.split(',').filter(Boolean).map((id) => ({ id }))); location.href = root + 'cart'; } catch (x) { say(x.message, true); delete again.dataset.busy; }
+      return;
+    }
+    const film = t.closest('[data-k-video]');
+    if (film) { e.preventDefault(); return playFilm(film); }
+    if (t.closest('[data-k-film-close]')) return closeFilm();
 
     /* cart page */
     const line = t.closest('.ci0[data-line]');
@@ -523,6 +608,18 @@
       return;
     }
 
+    /* the choices of the cart are on the order before the checkout opens */
+    const pay = t.closest('.stb .cta');
+    if (pay && $('[data-k-pick], [data-k-attr]') && !pay.dataset.saved) {
+      e.preventDefault();
+      if (pay.dataset.busy) return;
+      pay.dataset.busy = '1';
+      await Promise.race([Promise.all([chain, saveCart()]).catch(() => {}), wait(2500)]);
+      location.href = pay.href;
+      setTimeout(() => { delete pay.dataset.busy; }, 1500);
+      return;
+    }
+
     const a = t.closest('a[href]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     if (a.matches('[data-k-back]') && document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); return history.back(); }
@@ -545,6 +642,24 @@
       return cook(i.value || i.placeholder, null, f);
     }
     if (f.matches('[data-k-list-form]')) { e.preventDefault(); return findList(f); }
+    /* promo code: Shopify checks it. A wrong code is taken away again */
+    if (f.matches('[data-k-code]')) {
+      e.preventDefault();
+      const i = $('input', f), code = i.value.trim(), box = f.parentNode, yes = $('[data-k-code-ok]', box), no = $('[data-k-code-no]', box);
+      yes.hidden = no.hidden = true; f.classList.remove('er', 'ok');
+      if (!code || f.dataset.busy) return;
+      f.dataset.busy = '1';
+      try {
+        const d = await send('cart/update.js', { discount: code }), low = code.toLowerCase();
+        const listed = (d.discount_codes || []).find((x) => String(x.code).toLowerCase() === low);
+        const used = [...(d.cart_level_discount_applications || []), ...(d.items || []).flatMap((x) => (x.line_level_discount_allocations || []).map((y) => y.discount_application || {}))];
+        const good = listed ? listed.applicable !== false : used.some((x) => String(x.title || x.code || '').toLowerCase() === low);
+        if (good) paintSections(d.sections); else if (!listed || listed.applicable === false) await send('cart/update.js', { discount: '' }).then((x) => paintSections(x.sections));
+        yes.hidden = !good; no.hidden = good; void f.offsetWidth; f.classList.add(good ? 'ok' : 'er');
+      } catch (x) { no.hidden = false; f.classList.add('er'); }
+      delete f.dataset.busy;
+      return;
+    }
     if (!f.matches('[data-k-product]')) return;
     const b = $('[data-k-buy]', f);
     e.preventDefault();
@@ -569,12 +684,13 @@
     if (t.matches('[data-k-sort]')) { const u = new URL(location.href); u.searchParams.set('sort_by', t.value); u.searchParams.delete('page'); location.href = u; }
   });
   document.addEventListener('input', (e) => { if (e.target.matches('.bx1 input[type=search]')) typed(e.target); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; closeDish(); $('.k-over', app)?.remove(); $$('.k-sheet').forEach((s) => { s.hidden = true; }); document.documentElement.style.overflow = ''; });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; closeDish(); closeFilm(); $('.k-over', app)?.remove(); $$('.k-sheet').forEach((s) => { s.hidden = true; }); document.documentElement.style.overflow = ''; });
 
   /* gift details and delivery wish are kept on the order as cart attributes */
   const saveCart = () => {
     const attributes = {};
     $$('[data-k-attr]').forEach((i) => { if (i.type !== 'radio' || i.checked) attributes[i.dataset.kAttr] = i.value; });
+    $$('[data-k-pick]').forEach((g) => { const b = $('.on', g); if (b) attributes[g.dataset.kPick] = b.dataset.value; });
     if (attributes['Send as'] !== 'Gift') Object.keys(attributes).forEach((k) => { if (/^Gift/.test(k)) attributes[k] = ''; });
     return fetch(root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes }), keepalive: true });
   };
@@ -587,6 +703,7 @@
 
   /* ---------- banners: one step every 5 seconds until touched ---------- */
   const hero = (h) => {
+    const pause = +h.dataset.kSlides || 5000;
     if (h.dataset.on) return; h.dataset.on = '1';
     const dots = $$('i', h.parentNode.querySelector('.dots') || document.createElement('p'));
     const gap = () => (h.children[1] ? h.children[1].offsetLeft - h.children[0].offsetLeft : 1);
@@ -603,17 +720,19 @@
     setInterval(() => {
       if (stop || calm() || document.hidden) return;
       h.scrollTo({ left: h.scrollLeft + h.clientWidth > h.scrollWidth - 6 ? 0 : h.scrollLeft + gap(), behavior: 'smooth' });
-    }, 5000);
+    }, pause);
   };
 
   /* ---------- start ---------- */
   const boot = (r = app) => {
-    $$('.rl.hero', r).forEach(hero);
+    $$('[data-k-slides]', r).forEach(hero);
+    films(r);
+    $$('[data-k-pick]', r).forEach((g) => { if (!$('.on', g)) { const b = $('button', g); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); } } });
     $$('[data-k-list]', r).forEach(tally);
     $$('[data-k-product]', r).forEach(paintBuy);
     paintCards(); paintWish(); paintCount(count);
   };
-  opening(); boot(); wishPage();
+  opening(); boot(); wishPage(); panel();
   { const r = $('[data-k-related]'); if (r) fetch(r.dataset.kRelated).then((x) => (x.ok ? x.text() : '')).then((h) => { const n = $('section', new DOMParser().parseFromString(h, 'text/html')); if (n) { r.replaceChildren(n); boot(r); } }).catch(() => {}); }
   if (store.get('karthika-cir', sessionStorage)) {
     sessionStorage.removeItem('karthika-cir');
@@ -622,5 +741,5 @@
   { const i = $('.bx1 input[type=search][data-k-focus]'); if (i && !i.value) i.focus({ preventScroll: true }); }
   document.addEventListener('shopify:section:load', (e) => boot(e.target));
 
-  window.Karthika = { change, addMany, fly, pour, say, cook, wish, refresh: () => { paintCards(); paintWish(); } };
+  window.Karthika = { change, addMany, fly, panel, pour, say, cook, wish, refresh: () => { paintCards(); paintWish(); } };
 })();

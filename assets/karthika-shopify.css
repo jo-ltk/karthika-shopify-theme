@@ -1,42 +1,43 @@
 /* Bridge between the locked design (karthika.css) and a real Shopify page.
    The design file scrolls inside a phone frame. A real page scrolls the window.
    Load this AFTER karthika.css. Add your own small Shopify fixes at the end of this file. */
+
 html{background:#dfe9d8;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip}
 .app [hidden]{display:none!important}
 
-/* the page: same phone layout, centred on wide screens until a laptop design exists */
+
 .app.k.phone{--kw:430px;width:100%;max-width:var(--kw);height:auto;min-height:100vh;min-height:100dvh;margin:0 auto;overflow:visible;overflow-x:clip;border-radius:0}
 .app.k.phone>.scroll{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;animation:none}
 
-/* Shopify wraps every section in a div. The wrapper must not change the layout. */
+
 .app .shopify-section-group-header-group,.app #shopify-section-karthika-header,.app .k-bare{display:contents}
 .app main>.shopify-section{flex:none}
 .app main>.shopify-section:has(>.brw,>.shp,>.crd:last-child){flex:1 0 auto;display:flex;flex-direction:column}
 .app main>.shopify-section>:is(.brw,.shp,.crd:last-child){flex:1 0 auto}
-.app .shopify-section:has(>.pn)+.shopify-section>.hz{margin-top:4px;padding-top:26px}
-.app .shopify-section:has(>.st1)+.shopify-section>.hz{padding-top:28px}
+.app .shopify-section:has(>.pn)+.shopify-section>.hz{margin-top:3.5px;padding-top:22.25px}
+.app .shopify-section:has(>.st1)+.shopify-section>.hz{padding-top:24px}
 
 .app main>.shopify-section:has(>.k-bare>.crd:last-child){flex:1 0 auto;display:flex;flex-direction:column}
 .app main>.shopify-section>.k-bare>.crd:last-child{flex:1 0 auto}
 
-/* all categories: the page itself stays still, the two lists scroll */
+
 .app.k.phone:has(>.scrn.fx){height:100vh;height:100dvh;min-height:0;overflow:hidden}
 .app>.scrn.fx>main,.app>.scrn.fx>main>.shopify-section{display:contents}
 
-/* fixed parts: they were "absolute" inside the phone frame */
+
 .app{--kx:max(0px,calc(50% - var(--kw) / 2))}
 .app #karthika-dock .dk2{position:fixed;left:var(--kx);right:var(--kx)}
-.k.app .stb{position:fixed;left:calc(var(--kx) + 12px);right:calc(var(--kx) + 12px)}
-.app .tst{position:fixed;left:calc(var(--kx) + 16px);right:calc(var(--kx) + 16px)}
+.k.app .stb{position:fixed;left:calc(var(--kx) + 10.25px);right:calc(var(--kx) + 10.25px)}
+.app .tst{position:fixed;left:calc(var(--kx) + 13.75px);right:calc(var(--kx) + 13.75px)}
 .app .lch,.app .ais{position:fixed;left:var(--kx);right:var(--kx)}
 .app .fly{position:fixed}
 
-/* the dark cart bar hides on pages that have their own action bar */
-.app:has(.stb) .dk2 .ca{display:none}
-.app .sp2.k-sp{height:120px}.app.has-cart .sp2.k-sp,.app:has(.stb) .sp2.k-sp{height:190px}
 
-/* real photos: a white photo background melts into the soft well */
+.app:has(.stb) .dk2 .ca{display:none}
+.app .sp2.k-sp{height:103.25px}.app.has-cart .sp2.k-sp,.app:has(.stb) .sp2.k-sp{height:163.5px}
+
+
 .k .slot>img,.k .ps>img{display:block;width:100%;height:100%;object-fit:contain}
 .k .slot.pk:has(>img){mix-blend-mode:multiply}.k .dkg .slot.pk:has(>img),.k .fly .slot.pk{mix-blend-mode:normal}.k .dkg .th:has(img){background:#fff}
 .k .slot[data-picture-slot=""]>img,.k .slot.k-cover>img,.k .ps>img{object-fit:cover}
@@ -44,56 +45,81 @@ body{margin:0;overflow-x:clip}
 .k .slot.pk:has(>img){padding:0}
 .k .ct .slot,.k .br .slot{border-radius:inherit}
 
-/* parts that are buttons or rich text in Shopify and links in the design */
-.k .lgc button{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:23px;background:#fff;font-size:16px;font-weight:600}
+
+.k .lgc button{display:inline-flex;align-items:center;height:39.5px;padding:0 15.5px;border-radius:19.75px;background:#fff;font-size:14.5px;font-weight:600}
 .k .lgc button.on{background:var(--leaf);color:#fff}
 .k .ft .ad p{margin:0}
-.k .ths0>button{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#fff}
+.k .ths0>button{display:grid;place-items:center;width:51.5px;height:51.5px;border-radius:17.25px;background:#fff}
 
-/* search opens in a circle from the green button */
+
 @media (prefers-reduced-motion:no-preference){
 .app.cirb>.scroll{animation:k-cir .56s cubic-bezier(.4,0,.2,1)}
-@keyframes k-cir{from{clip-path:circle(31px at 50% calc(100dvh - 75px))}to{clip-path:circle(150dvh at 50% calc(100dvh - 75px))}}
+@keyframes k-cir{from{clip-path:circle(26.75px at 50% calc(100dvh - 64.5px))}to{clip-path:circle(150dvh at 50% calc(100dvh - 64.5px))}}
 }
-/* page to page: a short soft change, the navbar stays still */
+
 @view-transition{navigation:auto}
 .app #karthika-dock .dk2{view-transition-name:k-dock}
 ::view-transition-group(root){animation-duration:.22s}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
-/* filter sheet and large photo */
+
 .k-sheet,.k-over{position:fixed;top:0;bottom:0;left:var(--kx);right:var(--kx);z-index:30;overflow:hidden}
 .k-over{background:var(--page)}.k-over .zmp{height:100%}.k .zmp .zbx{overflow:auto}
 .k .sht .fi,.k .sht .bx0,.k .sht input[type=number]{min-width:0;width:100%}
 .k button.fp,.k .ths0 button,.k button.lm{cursor:pointer}
 
-/* loading screen, shown over the page while the next one comes */
+
 .k-load{position:fixed;top:0;bottom:0;left:var(--kx);right:var(--kx);z-index:8;background:var(--page);overflow:hidden}
 
-/* the no-JavaScript case: nothing important may stay hidden */
+
 .no-js .app .lch{display:none}
 
+/* ---- second version: sizes here are final ---- */
+/* iPhone zooms into any field with text under 16px */
+@supports (-webkit-touch-callout:none){.k input,.k textarea,.k select{font-size:16px!important}}
+.app main>.shopify-section{min-width:0}
+.k .k-slide{flex:none}.k .pr0>.k-slide{width:calc(100% - 16px)}.k .k-slide .pbd{min-height:0}
+.k.phone.pbd{max-width:none;margin:0}
+/* videos: the picture is under the film, the film shows when it plays */
+.k .rel .k-vid{position:absolute;inset:0;opacity:0;transition:opacity .4s}.k .rel .k-vid.on{opacity:1}.k .rel .k-vid video{width:100%;height:100%;object-fit:cover}
+.k .rel>span,.k .rel>em{z-index:2}
+.k-film{position:fixed;inset:0;left:var(--kx);right:var(--kx);z-index:40;background:#03381f;display:grid;place-items:center}
+.k-film video{width:100%;height:100%;object-fit:contain}.k-film .gb{position:absolute;right:14px;top:14px;z-index:2}
+.k .k-film .kp.w.bt0{position:absolute;left:50%;bottom:84px;z-index:2;width:auto;transform:translateX(-50%);justify-content:center;padding:0 26px;background:var(--mango);color:var(--leaf-deep)}
+/* our own account page: one part at a time */
+.js .k-pan:not(.on){display:none}
+.k .k-order>summary{display:block;min-height:0;padding:0}.k details.k-order{border:0}.k .k-order[open]>summary{border-bottom:1px solid #e9f0e5;padding-bottom:12px}
+.k .rw0{text-align:left}
+/* thin lines around photos of the wishlist grid */
+.k .gr.sm .pc{min-width:0}
+/* account of Shopify inside the head: not shown, our own page is used */
+.app shopify-account{display:none}
+/* scroll motion needs the page as its scroller */
+.app .scrn .st1:has([data-k-related]) .wl .slot{animation:none}
+.k .lr a{letter-spacing:-.045em}
+
 /* ---------- store pages: text written in Shopify, in the look of the design ---------- */
-.k .k-rte h2,.k .k-rte h3,.k .k-rte h4{margin:26px 0 8px;font-size:21px;font-weight:700;letter-spacing:-.025em}
-.k .k-rte h3,.k .k-rte h4{font-size:17px}
-.k .k-rte p{margin:0 0 12px;line-height:1.55}.k .k-rte>:last-child{margin-bottom:0}.k .k-rte>:first-child{margin-top:0}
-.k .k-rte ul,.k .k-rte ol{margin:0 0 12px;padding-left:22px;line-height:1.55}.k .k-rte ul{list-style:disc}.k .k-rte ol{list-style:decimal}
-.k .k-rte a:not(.kp){font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.k .k-rte img,.k .k-rte iframe,.k .k-rte video{max-width:100%;height:auto;border-radius:22px}
-.k .k-rte table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.k .k-rte td,.k .k-rte th{padding:8px 12px 8px 0;border-bottom:1px solid #e9f0e5;text-align:left;vertical-align:top}
-.k .ptx.k-rte{padding-left:16px;padding-right:16px}.k .ptx.k-rte p,.k .ptx.k-rte h2{margin-left:0;margin-right:0}
-.k .ptx.k-rte>h2:first-child{margin-top:26px}
-.k .k-ans{padding:0 18px 18px}
+.k .k-rte h2,.k .k-rte h3,.k .k-rte h4{margin:22.25px 0 7px;font-size:18.25px;font-weight:700;letter-spacing:-.025em}
+.k .k-rte h3,.k .k-rte h4{font-size:14.75px}
+.k .k-rte p{margin:0 0 10.25px;line-height:1.55}.k .k-rte>:last-child{margin-bottom:0}.k .k-rte>:first-child{margin-top:0}
+.k .k-rte ul,.k .k-rte ol{margin:0 0 10.25px;padding-left:19px;line-height:1.55}.k .k-rte ul{list-style:disc}.k .k-rte ol{list-style:decimal}
+.k .k-rte a:not(.kp){font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:2.5px;overflow-wrap:anywhere}
+.k .k-rte img,.k .k-rte iframe,.k .k-rte video{max-width:100%;height:auto;border-radius:19px}
+.k .k-rte table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.k .k-rte td,.k .k-rte th{padding:7px 10.25px 7px 0;border-bottom:1px solid #e9f0e5;text-align:left;vertical-align:top}
+.k .ptx.k-rte{padding-left:13.75px;padding-right:13.75px}.k .ptx.k-rte p,.k .ptx.k-rte h2{margin-left:0;margin-right:0}
+.k .ptx.k-rte>h2:first-child{margin-top:22.25px}
+.k .k-ans{padding:0 15.5px 15.5px}
 .k .k-ava{overflow:hidden}.k .k-ava img{width:86%;height:auto}
-.k .k-logo118 .logo{width:118px;height:auto}
+.k .k-logo118 .logo{width:101.5px;height:auto}
 .k .k-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .k .k-soon,.k .k-soon>.shopify-section{display:flex;flex-direction:column;flex:1;min-height:100vh;min-height:100dvh}
-.k .k-pass summary{justify-content:center;min-height:48px;padding:8px 0}.k .k-pass{margin-top:6px;font-size:15px}
-.k .shopify-policy__body :is(p,ul,ol,table){margin:0 0 12px;line-height:1.55}.k .shopify-policy__body :is(ul,ol){padding-left:22px;list-style:disc}
-.k .shopify-policy__body :is(h2,h3,h4){margin:26px 0 8px;font-size:21px;font-weight:700;letter-spacing:-.025em}.k .shopify-policy__body :is(h3,h4){font-size:17px}
+.k .k-pass summary{justify-content:center;min-height:41.25px;padding:7px 0}.k .k-pass{margin-top:5.5px;font-size:13.75px}
+.k .shopify-policy__body :is(p,ul,ol,table){margin:0 0 10.25px;line-height:1.55}.k .shopify-policy__body :is(ul,ol){padding-left:19px;list-style:disc}
+.k .shopify-policy__body :is(h2,h3,h4){margin:22.25px 0 7px;font-size:18.25px;font-weight:700;letter-spacing:-.025em}.k .shopify-policy__body :is(h3,h4){font-size:14.75px}
 .k .shopify-policy__body a{font-weight:700;color:var(--leaf);text-decoration:underline;overflow-wrap:anywhere}
 /* policy pages are written by Shopify, only their look can be set */
-.k main>.shopify-policy__container{max-width:none;margin:6px 0 0;padding:0 0 26px}
-.k .shopify-policy__title{margin:0;padding:28px 20px 96px;border-radius:36px 36px 0 0;background:var(--leaf);color:#fff;text-align:left}
-.k .shopify-policy__title h1{margin:0;font-size:44px;line-height:.98;font-weight:750;letter-spacing:-.05em;color:var(--mango)}
-.k .shopify-policy__body{position:relative;margin-top:-58px;padding:34px 16px 28px;border-radius:32px 32px 0 0;background:var(--page)}
+.k main>.shopify-policy__container{max-width:none;margin:5.5px 0 0;padding:0 0 22.25px}
+.k .shopify-policy__title{margin:0;padding:24px 17.25px 82.5px;border-radius:31px 31px 0 0;background:var(--leaf);color:#fff;text-align:left}
+.k .shopify-policy__title h1{margin:0;font-size:36px;line-height:.98;font-weight:750;letter-spacing:-.05em;color:var(--mango)}
+.k .shopify-policy__body{position:relative;margin-top:-50px;padding:29.25px 13.75px 24px;border-radius:27.5px 27.5px 0 0;background:var(--page)}
+.k .kx-ans.k-rte p{line-height:inherit}
