@@ -123,3 +123,10 @@ body{margin:0;overflow-x:clip}
 .k .shopify-policy__title h1{margin:0;font-size:36px;line-height:.98;font-weight:750;letter-spacing:-.05em;color:var(--mango)}
 .k .shopify-policy__body{position:relative;margin-top:-50px;padding:29.25px 13.75px 24px;border-radius:27.5px 27.5px 0 0;background:var(--page)}
 .k .kx-ans.k-rte p{line-height:inherit}
+
+/* the design has these on the page itself, Shopify puts a section around them */
+.app .scroll>main:not([data-template="index"]):has(+.shopify-section>.ft){padding-bottom:29.25px}
+.k .catx .sst{padding-top:4px}
+.app main>.shopify-section:has(>[data-k-live]>.kx-free){display:flex;flex-direction:column}
+.k .bk>.k-rte p{line-height:1.5}
+.app .scroll>main[data-template="index"]{display:block}
