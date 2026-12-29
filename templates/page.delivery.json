@@ -12,28 +12,49 @@
           "type": "part",
           "settings": {
             "title": "Delivery areas",
-            "note": "Policy needed from Karthika: areas covered."
+            "text": "<p>We deliver all over Singapore. We do not send orders outside Singapore.</p>"
           }
         },
         "b2": {
           "type": "part",
           "settings": {
-            "title": "Fees and minimum order",
-            "note": "Policy needed from Karthika: fees and minimum order."
+            "title": "Delivery fee",
+            "text": "<p>$10 for each order. Free when your order is above $100. Delivery to Sentosa Cove is $10.</p>"
           }
         },
         "b3": {
           "type": "part",
           "settings": {
-            "title": "Delivery times",
-            "note": "Policy needed from Karthika: days and times."
+            "title": "Delivery time",
+            "text": "<p>We aim to send your order by the next day, and within 4 days at most. We deliver on weekends too.</p>"
           }
         },
         "b4": {
           "type": "part",
           "settings": {
-            "title": "Returns and refunds",
-            "note": "Policy needed from Karthika: return and refund rules."
+            "title": "Payment",
+            "text": "<p>Cash on delivery only. You pay in cash when your order arrives.</p>"
+          }
+        },
+        "b5": {
+          "type": "part",
+          "settings": {
+            "title": "Returns",
+            "text": "<p>Tell us within 3 days after delivery. The item must be unused and in its original condition. Pre-order items cannot be returned. You pay for the return transport.</p>"
+          }
+        },
+        "b6": {
+          "type": "part",
+          "settings": {
+            "title": "Missing items",
+            "text": "<p>Tell us within 2 days after delivery.</p>"
+          }
+        },
+        "b7": {
+          "type": "part",
+          "settings": {
+            "title": "Sold out items",
+            "text": "<p>You choose in the cart: we call you first, send a similar item, or leave it out.</p>"
           }
         }
       },
@@ -41,7 +62,10 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5",
+        "b6",
+        "b7"
       ]
     }
   },

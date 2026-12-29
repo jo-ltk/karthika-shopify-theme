@@ -1,3 +1,4 @@
+{%- # karthika sizes 2 -%}
 {% layout none %}
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
@@ -16,18 +17,18 @@
   </head>
   <body>
     <div class="k phone app"><div class="scroll scrn still"><main>
-      <div style="padding: 22px 0px 0px; display: grid; justify-items: center;"><span class="k-bare k-logo118">{% render 'karthika-logo' %}</span></div>
-      <div class="gc0" style="margin-top: 20px;"><span class="k-bare">{% render 'karthika-logo' %}</span><b>{{ gift_card.balance | money }}</b>{% render 'karthika-ball', icon: 'gift' %}</div>
+      <div style="padding: 19px 0px 0px; display: grid; justify-items: center;"><span class="k-bare k-logo118">{% render 'karthika-logo' %}</span></div>
+      <div class="gc0" style="margin-top: 17.25px;"><span class="k-bare">{% render 'karthika-logo' %}</span><b>{{ gift_card.balance | money }}</b>{% render 'karthika-ball', icon: 'gift' %}</div>
       <section class="bk" style="text-align: center;">
-        <h2 style="margin-bottom: 4px;">{{ 'gift_cards.issued.subtext' | t }}</h2>
+        <h2 style="margin-bottom: 3.5px;">{{ 'gift_cards.issued.subtext' | t }}</h2>
         {%- if gift_card.enabled == false or gift_card.expired -%}<p><b>{{ 'gift_cards.issued.expired' | t }}</b></p>{%- endif -%}
         <p style="color: var(--muted);">Show this code in the store, or type it at checkout.</p>
         {%- if gift_card.expires_on -%}{%- assign ends = gift_card.expires_on | date: '%B %e, %Y' -%}<p style="color: var(--muted);">{{ 'gift_cards.issued.expiration_date' | t: expires_on: ends }}</p>{%- endif -%}
-        <div class="ps" id="k-qr" data-picture-slot="contain" data-identifier="{{ gift_card.qr_identifier }}" style="width: 148px; aspect-ratio: 1 / 1; margin: 18px auto 14px; background: #fff;"></div>
-        <p id="gift-card-code" style="font-size: 20px; font-weight: 700; letter-spacing: 0.04em;">{{ gift_card.code | format_code }}</p>
-        {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}" style="display: inline-block; margin-top: 14px;"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t }}"></a>{%- endif -%}
+        <div class="ps" id="k-qr" data-picture-slot="contain" data-identifier="{{ gift_card.qr_identifier }}" style="width: 127.25px; aspect-ratio: 1 / 1; margin: 15.5px auto 12px; background: #fff;"></div>
+        <p id="gift-card-code" style="font-size: 17.5px; font-weight: 700; letter-spacing: 0.04em;">{{ gift_card.code | format_code }}</p>
+        {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}" style="display: inline-block; margin-top: 12px;"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t }}"></a>{%- endif -%}
       </section>
-      <div style="display: grid; gap: 10px; padding: 0px 16px 24px;"><a class="kp w bt0" href="{{ shop.url }}">Shop now<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a><button class="kp wh bt0" type="button" id="k-copy">Copy the code<i>{% render 'karthika-icon', name: 'article' %}</i></button></div>
+      <div style="display: grid; gap: 8.5px; padding: 0px 13.75px 20.75px;"><a class="kp w bt0" href="{{ shop.url }}">Shop now<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a><button class="kp wh bt0" type="button" id="k-copy">Copy the code<i>{% render 'karthika-icon', name: 'article' %}</i></button></div>
     </main><div class="sp1 n"></div></div></div>
     <script>
       document.addEventListener('DOMContentLoaded', function () {

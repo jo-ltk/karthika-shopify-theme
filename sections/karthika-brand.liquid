@@ -1,3 +1,4 @@
+{%- # karthika sizes 2 -%}
 {%- comment -%} One brand. Used for /collections/vendors?q=NAME and for collections with the "brand" template. {%- endcomment -%}
 {%- if collection.handle == 'vendors' or template.suffix == 'brand' -%}
 {%- liquid
@@ -8,12 +9,12 @@
     assign base_q = collection.title
   endif
 -%}
-<section class="crd in" style="--c: #dff0d5;"><span class="ava lg0 top0 k-ava">{%- if collection.image -%}{{ collection.image | image_url: width: 200 | image_tag: alt: '' }}{%- elsif collection.title == 'Karthika' -%}{% render 'karthika-logo' %}{%- else -%}Logo{%- endif -%}</span><h2><b>{{ collection.title | escape }}</b></h2>{%- if collection.description != blank -%}<p>{{ collection.description | strip_html | truncate: 140 }}</p>{%- endif -%}</section><div style="height: 14px;"></div>
+<section class="crd in" style="--c: #dff0d5;"><span class="ava lg0 top0 k-ava">{%- if collection.image -%}{{ collection.image | image_url: width: 200 | image_tag: alt: '' }}{%- elsif collection.title == 'Karthika' -%}{% render 'karthika-logo' %}{%- else -%}Logo{%- endif -%}</span><h2><b>{{ collection.title | escape }}</b></h2>{%- if collection.description != blank -%}<p>{{ collection.description | strip_html | truncate: 140 }}</p>{%- endif -%}</section><div style="height: 12px;"></div>
 {%- paginate collection.products by section.settings.per_page -%}
 <div class="fps"><button class="fp" type="button" data-k-sheet>Sort By{% render 'karthika-icon', name: 'caret-down' %}</button>{%- for f in collection.filters -%}<button class="fp{% if f.active_values.size > 0 %} on{% endif %}" type="button" data-k-sheet>{{ f.label | escape }}{% render 'karthika-icon', name: 'caret-down' %}</button>{%- endfor -%}</div>
-<p class="cnt0">{{ collection.products_count }} shown</p><div class="gr" data-k-grid>{%- for product in collection.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}
+<p class="cnt0">{{ collection.products_count }} shown</p><div class="gr sm" data-k-grid>{%- for product in collection.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}
 {%- endpaginate -%}
-<div style="height: 30px;"></div>
+<div style="height: 25.75px;"></div>
 {% render 'karthika-sheet', collection: collection, base: base, q: base_q %}
 {%- endif -%}
 {% schema %}

@@ -1,3 +1,4 @@
+{%- # karthika sizes 2 -%}
 {%- comment -%} Any page with text: the page of the store, plus boxes from the settings. Coin deposit, Delivery, Privacy, Terms and plain pages use it. {%- endcomment -%}
 {%- liquid
   assign one = section.settings.title_1
@@ -13,11 +14,11 @@
     endif
   endif
 -%}
-<div class="gt" style="margin: 6px 0px 0px; border-radius: 36px 36px 0px 0px; padding: 28px 20px 96px;"><h1 class="big" style="margin: 0px;">{{ one | escape }}<b>{{ two | escape }}</b></h1>{%- if section.settings.intro != blank -%}<p class="in0">{{ section.settings.intro | escape }}</p>{%- endif -%}</div><div class="shp z" style="padding-left: 0px; padding-right: 0px;">
-{%- if page.content != blank -%}<div class="ptx k-rte">{{ page.content }}</div>{%- elsif section.blocks.size == 0 -%}<div style="padding: 0px 16px;">{% render 'karthika-needed', text: 'This page has no text yet. Add it in Online Store, Pages.' %}</div>{%- endif -%}
-{%- for block in section.blocks -%}{%- if block.settings.text != blank or request.design_mode -%}<section class="bk" {{ block.shopify_attributes }}><h2>{{ block.settings.title | escape }}</h2><div class="k-rte">{{ block.settings.text }}</div>{%- if block.settings.text == blank -%}{% render 'karthika-needed', text: block.settings.note %}{%- endif -%}</section>{%- endif -%}{%- endfor -%}
-{%- if section.settings.button != blank -%}<div style="padding: 24px 16px 0px;"><a class="kp w bt0" href="{{ section.settings.button_link | default: pages.contact.url | default: '/pages/contact' }}">{{ section.settings.button | escape }}<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a></div>{%- endif -%}
-{%- if section.settings.show_help -%}<section class="bk" style="background: var(--mango); margin-top: 26px;"><h2 style="font-size: 22px;">Need help?</h2><p style="margin-bottom: 16px;">Call <a href="tel:+{{ section.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '+' }}">{{ section.settings.phone | escape }}</a> or send us a message.</p><a class="kp w bt0" href="{{ pages.contact.url | default: '/pages/contact' }}">Contact us<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a></section>{%- endif -%}<div style="height: 26px;"></div></div>
+<div class="gt" style="margin: 5.5px 0px 0px; border-radius: 31px 31px 0px 0px; padding: 24px 17.25px 82.5px;"><h1 class="big" style="margin: 0px;">{{ one | escape }}<b>{{ two | escape }}</b></h1>{%- if section.settings.intro != blank -%}<p class="in0">{{ section.settings.intro | escape }}</p>{%- endif -%}</div><div class="shp z" style="padding-left: 0px; padding-right: 0px;">
+{%- if page.content != blank -%}<div class="ptx k-rte">{{ page.content }}</div>{%- elsif section.blocks.size == 0 -%}<div style="padding: 0px 13.75px;">{% render 'karthika-needed', text: 'This page has no text yet. Add it in Online Store, Pages.' %}</div>{%- endif -%}
+{%- for block in section.blocks -%}{%- if block.settings.text != blank or request.design_mode -%}<section class="bk" {{ block.shopify_attributes }}><h2>{{ block.settings.title | escape }}</h2><div class="k-rte" style="color: var(--muted);">{{ block.settings.text }}</div>{%- if block.settings.text == blank -%}{% render 'karthika-needed', text: block.settings.note %}{%- endif -%}</section>{%- endif -%}{%- endfor -%}
+{%- if section.settings.button != blank -%}<div style="padding: 20.75px 13.75px 0px;"><a class="kp w bt0" href="{{ section.settings.button_link | default: pages.contact.url | default: '/pages/contact' }}">{{ section.settings.button | escape }}<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a></div>{%- endif -%}
+{%- if section.settings.show_help -%}<section class="bk" style="background: var(--mango); margin-top: 22.25px;"><h2 style="font-size: 19.25px;">Need help?</h2><p style="margin-bottom: 13.75px;">Call <a href="tel:+{{ section.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '+' }}">{{ section.settings.phone | escape }}</a> or send us a message.</p><a class="kp w bt0" href="{{ pages.contact.url | default: '/pages/contact' }}">Contact us<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></a></section>{%- endif -%}<div style="height: 22.25px;"></div></div>
 {% schema %}
 {
   "name": "Karthika text page",

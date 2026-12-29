@@ -1,38 +1,47 @@
 {
   "sections": {
     "main": {
-      "settings": {},
+      "settings": {
+        "intro": "Quick answers about orders, delivery and points."
+      },
       "type": "karthika-faqs",
       "blocks": {
         "b1": {
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "note": "Answer needed from Karthika: delivery areas and fees."
+            "answer": "<p>All over Singapore. We do not send orders outside Singapore.</p>"
           }
         },
         "b2": {
           "type": "question",
           "settings": {
-            "question": "Is there a minimum order?",
-            "note": "Answer needed from Karthika: minimum order."
+            "question": "How much is delivery?",
+            "answer": "<p>$10. It is free when your order is above $100. Delivery to Sentosa Cove is $10.</p>"
           }
         },
         "b3": {
           "type": "question",
           "settings": {
-            "question": "How can I pay?",
-            "note": "Answer needed from Karthika: payment methods."
+            "question": "When will my order come?",
+            "answer": "<p>We aim to send it by the next day, and within 4 days at most. We deliver on weekends too.</p>"
           }
         },
         "b4": {
           "type": "question",
           "settings": {
-            "question": "Can I return an item?",
-            "note": "Answer needed from Karthika: returns and refunds."
+            "question": "How can I pay?",
+            "answer": "<p>Cash on delivery. You pay in cash when your order arrives.</p>"
           }
         },
         "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return an item?",
+            "answer": "<p>Yes, within 3 days after delivery, if it is unused and in its original condition. You pay for the return transport.</p>"
+          }
+        },
+        "b6": {
           "type": "question",
           "settings": {
             "question": "How do points work?",
@@ -45,7 +54,8 @@
         "b2",
         "b3",
         "b4",
-        "b5"
+        "b5",
+        "b6"
       ]
     }
   },

@@ -1,3 +1,4 @@
+{%- # karthika sizes 2 -%}
 {%- assign words = section.settings.words | downcase | split: ',' -%}{%- assign shown = 0 -%}
 {%- capture cards -%}{%- paginate collection.products by 250 -%}{%- assign ready = collection.products | where: 'available', true -%}{%- assign gone = collection.products | where: 'available', false -%}{%- assign all = ready | concat: gone -%}{%- for product in all -%}{%- liquid
   assign fits = false
@@ -16,7 +17,7 @@
   endif
   assign shown = shown | plus: 1
 -%}{% render 'karthika-card', product: product %}{%- endfor -%}{%- endpaginate -%}{%- endcapture -%}
-{%- if shown > 0 -%}<div class="ch"><h2>{{ section.settings.heading | escape }}</h2></div><div class="gr">{{ cards }}</div>{%- endif -%}<div style="height: 26px;"></div>
+{%- if shown > 0 -%}<div class="ch"><h2>{{ section.settings.heading | escape }}</h2></div><div class="gr sm">{{ cards }}</div>{%- endif -%}<div style="height: 22.25px;"></div>
 {% schema %}
 {
   "name": "Karthika season products",

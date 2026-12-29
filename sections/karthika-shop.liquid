@@ -1,3 +1,4 @@
+{%- # karthika sizes 2 -%}
 {%- comment -%} "All products". Shows on /collections/all only; every other collection uses the category page. {%- endcomment -%}
 {%- if collection.handle == 'all' and current_tags == blank -%}
 {%- liquid
@@ -6,12 +7,12 @@
 -%}
 <div class="cpg"><div class="zone"><h1>{{ section.settings.heading | escape }}</h1><p class="sub">{{ section.settings.sub | escape }}</p></div>
 {%- if current_page == 1 -%}
-{%- if section.settings.line_2 != blank -%}<div class="one1"><a class="bn one" href="{{ section.settings.link | default: p.url | default: routes.collections_url }}" style="background: linear-gradient(115deg, rgb(255, 214, 118), rgb(255, 194, 60));"><h3 class="s">{{ section.settings.line_1 | escape | newline_to_br }}<b>{{ section.settings.line_2 | escape }}</b></h3>{%- unless p.featured_image -%}<div class="slot pk two" data-picture-slot="contain" style="--c: #f7e3c8; width: 72px; aspect-ratio: 72 / 88;"></div>{%- endunless -%}<div class="slot pk{% unless p.featured_image %} jar{% endunless %}" data-picture-slot="contain" style="--c: #8a3d1c; width: 104px; aspect-ratio: 104 / 128;">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 320 | image_tag: loading: 'eager', alt: '' }}{%- else -%}Banner<br>photo{%- endif -%}</div><span class="gp gl">{{ section.settings.cta | escape }}<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></span></a></div>{%- endif -%}
+{%- if section.settings.line_2 != blank -%}<div class="one1"><a class="bn one" href="{{ section.settings.link | default: p.url | default: routes.collections_url }}" style="background: linear-gradient(115deg, rgb(255, 214, 118), rgb(255, 194, 60));"><h3 class="s">{{ section.settings.line_1 | escape | newline_to_br }}<b>{{ section.settings.line_2 | escape }}</b></h3>{%- capture words -%}{{ section.settings.line_1 }} {{ section.settings.line_2 }}{%- endcapture -%}{%- capture art -%}{% render 'karthika-art-name', text: section.settings.line_2 %}{%- endcapture -%}{%- assign art = art | strip -%}{%- if art == blank -%}{%- capture art -%}{% render 'karthika-art-name', text: words %}{%- endcapture -%}{%- assign art = art | strip -%}{%- endif -%}{%- if art != blank or p.featured_image -%}<span class="bp2">{%- if art != blank -%}{% render 'karthika-art', name: art, load: 'eager' %}{%- else -%}{{ p.featured_image | image_url: width: 480 | image_tag: loading: 'eager', alt: '' }}{%- endif -%}</span>{%- endif -%}<span class="gp gl">{{ section.settings.cta | escape }}<i>{% render 'karthika-icon', name: 'arrow-right' %}</i></span></a></div>{%- endif -%}
 <section class="gsec"><div class="cw4">
 {%- if section.settings.menu != blank -%}{%- assign icons = section.settings.icons | split: ',' -%}
-{%- for link in section.settings.menu.links -%}{%- assign n = forloop.index0 | modulo: 4 -%}{%- assign glyph = icons[forloop.index0] | default: 'basket' | strip -%}<a class="ct" href="{{ link.url }}" style="--a: {{ tints[n] }};"><span class="bx gl"><span class="slot" data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1;">{% render 'karthika-icon', name: glyph, bare: true %}</span></span>{{ link.title | escape }}</a>{%- endfor -%}
+{%- for link in section.settings.menu.links -%}{%- assign n = forloop.index0 | modulo: 4 -%}{%- assign glyph = icons[forloop.index0] | default: 'basket' | strip -%}<a class="ct" href="{{ link.url }}" style="--a: {{ tints[n] }};"><span class="bx gl"><span class="slot cpx">{%- capture art -%}{% render 'karthika-type-art', type: link.title %}{%- endcapture -%}{%- assign art = art | strip -%}{%- if art != blank -%}{% render 'karthika-art', name: art %}{%- else -%}{% render 'karthika-icon', name: glyph, bare: true %}{%- endif -%}</span></span>{{ link.title | escape }}</a>{%- endfor -%}
 {%- else -%}{%- assign n0 = 0 -%}
-{%- for type in shop.types -%}{%- if type == blank -%}{%- continue -%}{%- endif -%}{%- assign n = n0 | modulo: 4 -%}{%- assign n0 = n0 | plus: 1 -%}{%- capture glyph -%}{% render 'karthika-type-icon', type: type %}{%- endcapture -%}{%- assign glyph = glyph | strip -%}<a class="ct" href="{{ type | url_for_type }}" style="--a: {{ tints[n] }};"><span class="bx gl"><span class="slot" data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1;">{% render 'karthika-icon', name: glyph, bare: true %}</span></span>{{ type | escape }}</a>{%- endfor -%}
+{%- for type in shop.types -%}{%- if type == blank -%}{%- continue -%}{%- endif -%}{%- assign n = n0 | modulo: 4 -%}{%- assign n0 = n0 | plus: 1 -%}{%- capture glyph -%}{% render 'karthika-type-icon', type: type %}{%- endcapture -%}{%- assign glyph = glyph | strip -%}<a class="ct" href="{{ type | url_for_type }}" style="--a: {{ tints[n] }};"><span class="bx gl"><span class="slot cpx">{%- capture art -%}{% render 'karthika-type-art', type: type %}{%- endcapture -%}{%- assign art = art | strip -%}{%- if art != blank -%}{% render 'karthika-art', name: art %}{%- else -%}{% render 'karthika-icon', name: glyph, bare: true %}{%- endif -%}</span></span>{{ type | escape }}</a>{%- endfor -%}
 {%- endif -%}
 </div></section>
 {%- for block in section.blocks -%}{%- liquid
@@ -23,7 +24,7 @@
 {%- endfor -%}
 {%- endif -%}
 {%- paginate collection.products by section.settings.per_page -%}
-<section class="st1"><div class="ch"><h2>More products</h2></div><div class="gr" data-k-grid>{%- for product in collection.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}</section>
+<section class="st1"><div class="ch"><h2>More products</h2></div><div class="gr sm" data-k-grid>{%- for product in collection.products -%}{% render 'karthika-card', product: product %}{%- endfor -%}</div>{%- if paginate.next -%}<a class="lm" href="{{ paginate.next.url }}" data-k-more-link>Load more</a>{%- endif -%}</section>
 {%- endpaginate -%}
 </div>
 {%- endif -%}

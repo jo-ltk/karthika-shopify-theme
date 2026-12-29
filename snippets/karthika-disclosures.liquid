@@ -1,6 +1,7 @@
+{%- # karthika sizes 2 -%}
 {%- doc -%}
   Shopify product disclosures (warnings by law, for example allergy notes). Same data as the old product page.
   @param {product} product
 {%- enddoc -%}
 {%- assign disclosures = product.metafields.shopify.disclosure.value -%}
-{%- for disclosure in disclosures -%}{%- assign surfaces = disclosure.display_preferences.value.surfaces -%}{%- if surfaces contains 'product_page' -%}<section class="bk k-notice" style="margin: 12px 8px 0; border-radius: 32px">{%- if disclosure.title.value != blank -%}<h2>{{ disclosure.title.value | escape }}</h2>{%- endif -%}{%- if disclosure.symbol.value != blank -%}{{ disclosure.symbol.value | image_url: width: 120 | image_tag: width: 40, loading: 'lazy', alt: '' }}{%- endif -%}<div class="k-rte" style="color: var(--muted)">{{ disclosure.content | metafield_tag }}</div></section>{%- endif -%}{%- endfor -%}
+{%- for disclosure in disclosures -%}{%- assign surfaces = disclosure.display_preferences.value.surfaces -%}{%- if surfaces contains 'product_page' -%}<section class="bk k-notice" style="margin: 10.25px 7px 0; border-radius: 27.5px">{%- if disclosure.title.value != blank -%}<h2>{{ disclosure.title.value | escape }}</h2>{%- endif -%}{%- if disclosure.symbol.value != blank -%}{{ disclosure.symbol.value | image_url: width: 120 | image_tag: width: 40, loading: 'lazy', alt: '' }}{%- endif -%}<div class="k-rte" style="color: var(--muted)">{{ disclosure.content | metafield_tag }}</div></section>{%- endif -%}{%- endfor -%}
