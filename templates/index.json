@@ -432,7 +432,8 @@
           "settings": {
             "product": "kerala-breakfast-combo",
             "bg": "#ffd2c1",
-            "picture": "q-breakfast"
+            "picture": "q-breakfast",
+            "text": "Breakfast combo"
           }
         }
       },
@@ -500,7 +501,8 @@
             "text": "Every lower price",
             "icon": "tag",
             "link": "/collections/all?view=specials",
-            "tint": "#ffe7ae"
+            "tint": "#ffe7ae",
+            "picture": "groceries"
           }
         },
         "b3": {
@@ -713,7 +715,8 @@
           "fresh-oranges",
           "tender-coconut"
         ],
-        "sub": "Fresh for the morning"
+        "sub": "Fresh for the morning",
+        "picture": "fruitveg"
       }
     },
     "promo_dates": {
