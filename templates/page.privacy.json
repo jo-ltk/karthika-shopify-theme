@@ -7,7 +7,8 @@
         "intro": "How we look after your details.",
         "button": "Your privacy choices",
         "button_link": "/pages/data-sharing-opt-out",
-        "show_help": false
+        "show_help": false,
+        "policy": "privacy"
       },
       "type": "karthika-info"
     }

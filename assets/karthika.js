@@ -20,6 +20,11 @@
   const money = (cents) => (app.dataset.money || '$0.00').replace('0.00', (cents / 100).toFixed(2));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  /* ---------- no internet: every request that fails says so in clear words ---------- */
+  const OFF = 'No internet connection. Check it and try again.';
+  let lost = false;
+  const ask = (url, o) => fetch(url, o).catch(() => { lost = true; throw new Error(OFF); });
+
   /* ---------- small message at the bottom ---------- */
   let toastTimer;
   const say = (text, bad) => {
@@ -180,7 +185,7 @@
   };
   const send = async (path, body) => {
     const ids = LIVE();
-    const res = await fetch(root + path, {
+    const res = await ask(root + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ ...body, sections: ids, sections_url: location.pathname }),
@@ -245,8 +250,9 @@
     const grid = $('[data-k-wish-grid]');
     if (!grid) return;
     const all = wish.all(), none = $('[data-k-wish-none]'), some = $('[data-k-wish-some]');
-    const cards = (await Promise.all(all.map((h) => fetch(`${root}products/${encodeURIComponent(h)}?section_id=karthika-one-card`).then((r) => (r.ok ? r.text() : '')).catch(() => ''))))
+    const cards = (await Promise.all(all.map((h) => ask(`${root}products/${encodeURIComponent(h)}?section_id=karthika-one-card`).then((r) => (r.ok ? r.text() : '')).catch(() => ''))))
       .map((t) => $('.pc', new DOMParser().parseFromString(t, 'text/html'))).filter(Boolean);
+    if (lost && !cards.length) { lost = false; return say(OFF, true); }
     grid.replaceChildren(...cards);
     if (none) none.hidden = cards.length > 0;
     if (some) some.hidden = !cards.length;
@@ -264,7 +270,7 @@
     $$('[data-k-meter]', box).forEach((e) => { e.style.width = (rows.length ? on.length / rows.length * 100 : 0) + '%'; });
     $('.sal', box)?.setAttribute('aria-checked', on.length === rows.length && rows.length ? 'true' : 'false');
     const b = $('[data-k-add-list]', box);
-    if (b) { b.disabled = !on.length; if (b.dataset.kAddList === 'dish') b.textContent = on.length === rows.length ? 'Add all to cart' : 'Add ' + on.length + ' to cart'; }
+    if (b) { b.disabled = !on.length; if (b.dataset.kAddList === 'dish') b.textContent = !rows.length ? 'All sold out' : on.length === rows.length ? 'Add all to cart' : 'Add ' + on.length + ' to cart'; }
   };
   const addList = async (btn) => {
     const box = btn.closest('[data-k-list]'), rows = $$('.it[data-variant][aria-checked="true"]:not([aria-disabled="true"])', box);
@@ -302,33 +308,37 @@
     const parts = term.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/(oes|s)$/, '') : w));
     if (!parts.length) return null;
     try {
-      const r = await fetch(`${root}search/suggest.json?q=${encodeURIComponent(term)}&resources[type]=product&resources[limit]=6&resources[options][fields]=title,product_type,tag`);
+      const r = await ask(`${root}search/suggest.json?q=${encodeURIComponent(term)}&resources[type]=product&resources[limit]=6&resources[options][fields]=title,product_type,tag`);
       const list = r.ok ? (await r.json()).resources.results.products : [];
       const fits = list.filter((p) => { const t = [p.title, p.type, ...(p.tags || [])].join(' ').toLowerCase(); return parts.every((w) => t.includes(w)); });
-      const hit = fits.find((p) => p.available) || fits[0];
-      const f = hit && await fetch(`${root}products/${hit.handle}.js`);
+      /* a word in the name counts more than a tag ("fresh coconut" is not a tender coconut drink), then in stock, then the shortest name */
+      const inName = (p) => parts.every((w) => p.title.toLowerCase().includes(w));
+      const named = fits.filter(inName), pool = (named.length ? named : fits).sort((a, b) => (b.available - a.available) || (a.title.length - b.title.length)), hit = pool[0];
+      const f = hit && await ask(`${root}products/${hit.handle}.js`);
       return f && f.ok ? asRow(await f.json()) : null;
     } catch { return null; }
   };
+  /* "dal" fits "Dal curry" but not "kadala": a word has to start there */
+  const says = (text, word) => { const w = word.trim().toLowerCase().normalize('NFC'); let i = w ? text.indexOf(w) : -1; while (i > 0 && /[\p{L}\p{M}]/u.test(text[i - 1])) i = text.indexOf(w, i + 1); return i >= 0; };
   const findDish = async (text, photo, form) => {
     const url = form.dataset.dishUrl;
     if (url) {
       const f = new FormData(); f.append('dish', text); if (photo) f.append('photo', photo);
-      const r = await fetch(url, { method: 'POST', body: f });
+      const r = await ask(url, { method: 'POST', body: f });
       if (!r.ok) throw new Error('dish');
       return r.json();
     }
-    const say1 = text.toLowerCase(), terms = (readJSON('[data-k-dish-terms]') || []).find((x) => x.words.some((w) => say1.includes(w)));
-    const saved = (readJSON('[data-k-dishes]') || []).some((x) => x.words.some((w) => w && say1.includes(w.toLowerCase())));
+    const say1 = text.toLowerCase().normalize('NFC'), terms = (readJSON('[data-k-dish-terms]') || []).find((x) => x.words.some((w) => says(say1, w)));
+    const saved = (readJSON('[data-k-dishes]') || []).some((x) => x.words.some((w) => says(say1, w)));
     if (terms && !saved) {
       const items = (await Promise.all(terms.terms.map(lookUp))).filter(Boolean).filter((p, n, l) => l.findIndex((x) => x.variant === p.variant) === n);
       if (items.length) return { title: text, groups: [{ title: 'Found in this store', items }] };
     }
-    const low = text.toLowerCase(), d = (readJSON('[data-k-dishes]') || []).find((x) => x.words.some((w) => w && low.includes(w.toLowerCase())));
+    const low = say1, d = (readJSON('[data-k-dishes]') || []).find((x) => x.words.some((w) => says(low, w)));
     if (d) return { title: text, groups: d.groups };
     const q = low.replace(/\bfor \d+\b/g, '').replace(/[^\p{L}\p{M}\p{N} ]/gu, ' ').trim();
     if (!q) return { title: text, groups: [] };
-    const r = await fetch(`${root}search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=10`);
+    const r = await ask(`${root}search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=10`);
     const list = r.ok ? (await r.json()).resources.results.products : [];
     const full = await Promise.all(list.map((p) => fetch(`${root}products/${p.handle}.js`).then((x) => (x.ok ? x.json() : null)).catch(() => null)));
     const items = full.filter(Boolean).map(asRow);
@@ -348,10 +358,11 @@
     const step = calm() ? 150 : 750, dots = $$('.sts p', box);
     dots.forEach((p, i) => setTimeout(() => p.classList.add('dn'), step * (i + 1)));
     const show = (n) => $$('[data-k-view]', box).forEach((v) => { v.hidden = v.dataset.kView !== n; });
-    let out = null;
+    let out = null; lost = false;
     try { [out] = await Promise.all([findDish(text, photo, form), wait(step * 3 + 350)]); } catch { await wait(step * 3); }
     if (me !== run) return;
     const groups = (out && out.groups || []).filter((g) => g.items.length);
+    if (!groups.length && lost) { closeDish(); return say(OFF, true); }
     if (!groups.length) return show('none');
     $('.lst', box).replaceChildren(...groups.map((g) => {
       const w = document.createElement('div'), h = document.createElement('h3'), b = document.createElement('div');
@@ -367,9 +378,10 @@
     if (!lines.length) { $('textarea', form).focus(); return; }
     if (btn.dataset.busy) return;
     btn.dataset.busy = '1'; form.setAttribute('aria-busy', 'true');
-    const found = [];
+    const found = []; lost = false;
     for (let i = 0; i < lines.length; i += 5) found.push(...await Promise.all(lines.slice(i, i + 5).map(lookUp)));
     delete btn.dataset.busy; form.removeAttribute('aria-busy');
+    if (lost) return say(OFF, true);
     const box = $('#k-tpl-list-found').content.cloneNode(true).firstElementChild, grp = $('.grp', box), yes = [], no = [], gone = [];
     found.forEach((p, i) => { if (!p) no.push(lines[i]); else if (!p.available) gone.push(p); else if (!yes.some((x) => x.variant === p.variant)) yes.push(p); });
     const line = (title, note, href, word) => {
@@ -399,6 +411,7 @@
     typeTimer = setTimeout(async () => {
       const me = ++typeNo;
       const r = await fetch(`${root}search/suggest?q=${encodeURIComponent(q)}&resources[type]=product,query&resources[limit]=6&section_id=karthika-typing`).catch(() => null);
+      if (!r && me === typeNo) say(OFF, true);
       if (!r || !r.ok || me !== typeNo) return;
       const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
       out.replaceChildren(...($('[data-k-result]', doc)?.childNodes || []));
@@ -453,16 +466,18 @@
   };
   const closeFilm = () => { $('.k-film', app)?.remove(); document.documentElement.style.overflow = ''; };
   const playFilm = (card) => {
-    const src = $('video', card), box = document.createElement('div'), name = $('span', card).textContent, link = card.getAttribute('href');
-    if (!src) return;
+    const src = $('video', card), tube = card.dataset.kYoutube, box = document.createElement('div'), name = $('span', card).textContent, link = 'kGo' in card.dataset ? card.getAttribute('href') : '';
+    if (!src && !tube) return;
     closeFilm();
     box.className = 'k-film'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', name);
-    const v = src.cloneNode(true); v.muted = false; v.controls = true; v.loop = false; v.removeAttribute('class'); v.removeAttribute('muted');
+    let v;
+    if (src) { v = src.cloneNode(true); v.muted = false; v.controls = true; v.loop = false; v.removeAttribute('class'); v.removeAttribute('muted'); }
+    else { v = document.createElement('iframe'); v.title = name; v.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; v.allowFullscreen = true; v.referrerPolicy = 'strict-origin-when-cross-origin'; v.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(tube) + '?autoplay=1&playsinline=1&rel=0'; }
     const x = document.createElement('button'); x.className = 'gb gl'; x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.dataset.kFilmClose = ''; x.innerHTML = '<span class="ic" aria-hidden="true">\ue4f6</span>';
-    const go = document.createElement(link && link !== '#' ? 'a' : 'button'); go.className = 'kp w bt0'; go.textContent = 'Get the items';
-    if (link && link !== '#') go.href = link; else { go.type = 'button'; go.addEventListener('click', (e) => { e.stopPropagation(); closeFilm(); cook(name, null, $('.askb') || card); }); }
+    const go = document.createElement(link ? 'a' : 'button'); go.className = 'kp w bt0'; go.textContent = 'Get the items';
+    if (link) go.href = link; else { go.type = 'button'; go.addEventListener('click', (e) => { e.stopPropagation(); closeFilm(); cook(name, null, $('.askb') || card); }); }
     box.append(v, x, go); app.append(box); document.documentElement.style.overflow = 'hidden'; x.focus({ preventScroll: true });
-    v.play().catch(() => {});
+    if (src) v.play().catch(() => {});
   };
 
   /* ---------- one listener for every tap ---------- */
@@ -553,7 +568,7 @@
     if (t.closest('[data-k-share]')) {
       e.preventDefault();
       const d = { title: document.title, url: location.href };
-      if (navigator.share) navigator.share(d).catch(() => {}); else navigator.clipboard?.writeText(d.url).then(() => say('Link copied'));
+      if (navigator.share) navigator.share(d).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(() => say('Link copied')).catch(() => say('Copy the link from the address bar', true)); else say('Copy the link from the address bar', true);
       return;
     }
     if (t.closest('[data-k-clear]')) { e.preventDefault(); const i = $('.bx1 input[type=search]'); i.value = ''; typed(i); i.focus(); return; }
@@ -573,8 +588,8 @@
         $('[data-k-grid]').append(...$('[data-k-grid]', doc).children);
         const more = $('[data-k-more-link]', doc);
         if (more) next.replaceWith(more); else next.remove();
-        paintCards(); paintWish();
-      } catch { location.href = next.href; }
+        paintCards(); paintWish(); rest($('[data-k-grid]'));
+      } catch { if (navigator.onLine) location.href = next.href; else { delete next.dataset.busy; say(OFF, true); } }
       return;
     }
     /* product photo, large */
@@ -625,6 +640,7 @@
     if (a.matches('[data-k-back]') && document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); return history.back(); }
     if (a.matches('.dk2 a') && a.pathname === location.pathname && !a.hash) { e.preventDefault(); return scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
     if (a.matches('.mid, .dk2 [data-k-tab=search]')) store.set('karthika-cir', 1, sessionStorage);
+    if (a.origin === location.origin && !a.hash && navigator.onLine === false) { e.preventDefault(); return say(OFF, true); }
     if (a.origin === location.origin && !a.hash) loading(a.href);
   });
 
@@ -656,7 +672,7 @@
         const good = listed ? listed.applicable !== false : used.some((x) => String(x.title || x.code || '').toLowerCase() === low);
         if (good) paintSections(d.sections); else if (!listed || listed.applicable === false) await send('cart/update.js', { discount: '' }).then((x) => paintSections(x.sections));
         yes.hidden = !good; no.hidden = good; void f.offsetWidth; f.classList.add(good ? 'ok' : 'er');
-      } catch (x) { no.hidden = false; f.classList.add('er'); }
+      } catch (x) { if (x.message === OFF) say(OFF, true); else { no.hidden = false; f.classList.add('er'); } }
       delete f.dataset.busy;
       return;
     }
@@ -701,6 +717,37 @@
     const u = new URL(location.href); u.searchParams.set('variant', v.id); location.replace(u);
   };
 
+  /* ---------- motion only where it is seen ---------- */
+  const seen = window.IntersectionObserver ? new IntersectionObserver((list) => list.forEach((x) => { x.target.classList.toggle('k-off', !x.isIntersecting); }), { rootMargin: '40px 0px' }) : null;
+  const rest = (r = app) => { if (seen && !calm()) $$('.pst, .kx-tick, .prm, .air, .cg, .ofr, .pc:not(.sold)', r).forEach((e) => seen.observe(e)); };
+  /* a phone that cannot keep up while scrolling gets less motion for this visit */
+  const measure = () => {
+    if (calm()) return;
+    if (store.get('karthika-calm', sessionStorage)) { app.classList.add('k-calm'); return; }
+    let slow = 0, all = 0, last = 0, on = false;
+    const tick = (t) => {
+      if (last) { all++; if (t - last > 34) slow++; }
+      last = t;
+      if (all < 90) { if (on) requestAnimationFrame(tick); return; }
+      removeEventListener('scroll', start);
+      if (slow > 30) { app.classList.add('k-calm'); store.set('karthika-calm', 1, sessionStorage); }
+    };
+    let end;
+    const start = () => { clearTimeout(end); end = setTimeout(() => { on = false; last = 0; }, 160); if (!on && all < 90) { on = true; requestAnimationFrame(tick); } };
+    setTimeout(() => addEventListener('scroll', start, { passive: true }), 3000);
+  };
+  /* the next page starts to load when the finger touches its link */
+  const early = new Set();
+  addEventListener('pointerdown', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.origin !== location.origin || a.target === '_blank' || a.matches('[data-k-sheet], [data-k-zoom], [data-k-dish], [data-k-video], [data-k-more-link], [data-k-panel], [data-k-back]') || navigator.connection?.saveData) return;
+    const u = a.href.split('#')[0];
+    if (early.has(u) || u === location.href.split('#')[0] || /\/(cart|checkout|account|customer_authentication|cdn)/.test(a.pathname)) return;
+    early.add(u);
+    if (window.HTMLScriptElement?.supports?.('speculationrules')) { const s = document.createElement('script'); s.type = 'speculationrules'; s.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [u], eagerness: 'immediate' }] }); document.head.append(s); }
+    else { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; l.as = 'document'; document.head.append(l); }
+  }, { passive: true });
+
   /* ---------- banners: one step every 5 seconds until touched ---------- */
   const hero = (h) => {
     const pause = +h.dataset.kSlides || 5000;
@@ -713,12 +760,13 @@
       const end = h.scrollLeft + h.clientWidth > h.scrollWidth - 6, n = end ? dots.length - 1 : Math.round(x);
       dots.forEach((d, i) => d.classList.toggle('on', i === n));
     };
-    let stop = false;
+    let stop = false, hidden = false;
+    if (window.IntersectionObserver) new IntersectionObserver((l) => { hidden = !l[l.length - 1].isIntersecting; }).observe(h);
     ['pointerdown', 'focusin'].forEach((k) => h.addEventListener(k, () => { stop = true; }, { passive: true }));
     h.addEventListener('scroll', tilt, { passive: true });
     tilt();
     setInterval(() => {
-      if (stop || calm() || document.hidden) return;
+      if (stop || hidden || calm() || document.hidden) return;
       h.scrollTo({ left: h.scrollLeft + h.clientWidth > h.scrollWidth - 6 ? 0 : h.scrollLeft + gap(), behavior: 'smooth' });
     }, pause);
   };
@@ -726,13 +774,13 @@
   /* ---------- start ---------- */
   const boot = (r = app) => {
     $$('[data-k-slides]', r).forEach(hero);
-    films(r);
+    films(r); rest(r);
     $$('[data-k-pick]', r).forEach((g) => { if (!$('.on', g)) { const b = $('button', g); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); } } });
     $$('[data-k-list]', r).forEach(tally);
     $$('[data-k-product]', r).forEach(paintBuy);
     paintCards(); paintWish(); paintCount(count);
   };
-  opening(); boot(); wishPage(); panel();
+  opening(); boot(); wishPage(); panel(); measure();
   { const r = $('[data-k-related]'); if (r) fetch(r.dataset.kRelated).then((x) => (x.ok ? x.text() : '')).then((h) => { const n = $('section', new DOMParser().parseFromString(h, 'text/html')); if (n) { r.replaceChildren(n); boot(r); } }).catch(() => {}); }
   if (store.get('karthika-cir', sessionStorage)) {
     sessionStorage.removeItem('karthika-cir');

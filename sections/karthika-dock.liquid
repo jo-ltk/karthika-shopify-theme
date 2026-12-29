@@ -43,7 +43,7 @@
 -%}
 <div id="karthika-dock" class="k-bare" data-k-live="{{ section.id }}">
 <div class="dk2 dk{% if tab == 2 %} s2{% elsif tab < 0 %} nx{% endif %}">
-<div class="ca gl dkg{% if cart.item_count == 0 %} off0{% endif %}"><span class="ths" data-k-part="thumbs">
+<div class="ca gl dkg{% if cart.item_count == 0 %} off0{% endif %}" role="region" aria-label="Cart total"><span class="ths" data-k-part="thumbs">
 {%- assign skip = cart.items.size | minus: 3 | at_least: 0 -%}
 {%- for item in cart.items offset: skip limit: 3 -%}<span class="th">{% render 'karthika-pic', image: item.image, width: '24px', height: '28.5px', px: 84, tag: 'span', seed: item.product_id, alt: '' %}</span>{%- endfor -%}
 </span><span class="tx" data-k-part="sum"><b>{{ cart.total_price | money }}</b><em>{{ cart.item_count }}{% if cart.item_count == 1 %} item{% else %} items{% endif %}{% if saved > 0 %}, save {{ saved | money }}{% endif %}</em></span><a class="vw" href="{{ routes.cart_url }}">View cart</a><button class="cao" type="button" aria-label="Show cart" data-k-cart-open hidden></button></div>

@@ -1,10 +1,11 @@
 {%- # karthika sizes 2 -%}
 {%- liquid
-  assign words = page.title | split: ' '
+  assign dish = section.settings.title | default: page.title
+  assign words = dish | split: ' '
   assign last = words.last
-  assign first = page.title | remove_last: last | strip
+  assign first = dish | remove_last: last | strip
 -%}
-{%- capture art -%}{% render 'karthika-art-name', text: page.title %}{%- endcapture -%}{%- assign art = art | strip -%}{%- unless art contains 'f-' -%}{%- assign art = '' -%}{%- endunless -%}<div data-k-list><div style="position: relative;">{%- capture look -%}display: block; width: 100%; height: 258px; object-fit: cover; background: rgb(255, 227, 216);{%- endcapture -%}{%- if section.settings.photo -%}{{ section.settings.photo | image_url: width: 860 | image_tag: loading: 'eager', alt: page.title, style: look }}{%- elsif art != blank -%}<img src="{{ 'karthika-' | append: art | append: '.webp' | asset_url }}" alt="" width="430" height="258" style="{{ look }}">{%- else -%}<div class="ps" data-picture-slot="" style="width: 100%; height: 258px; border-radius: 0px; background: rgb(255, 227, 216);">Dish photo</div>{%- endif -%}<div style="position: absolute; left: 13.75px; top: 12px;"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back>{% render 'karthika-icon', name: 'caret-left' %}</a></div></div><div class="shp z" style="margin-top: -29.25px; padding: 27.5px 0px 17.25px;"><div style="padding: 0px 13.75px 13.75px;"><h1 style="margin: 0px; font-size: 28px; line-height: 1.05; font-weight: 350; letter-spacing: -0.045em;">{{ first | escape }} <b style="font-weight: 750;">{{ last | escape }}</b></h1><p style="margin-top: 5.5px; color: var(--muted);">{{ section.settings.sub | escape }}</p></div>
+{%- capture art -%}{% render 'karthika-art-name', text: dish %}{%- endcapture -%}{%- assign art = art | strip -%}{%- unless art contains 'f-' -%}{%- assign art = 'groceries' -%}{%- endunless -%}<div data-k-list><div style="position: relative;">{%- capture look -%}display: block; width: 100%; height: 258px; object-fit: cover; background: rgb(255, 227, 216);{%- endcapture -%}{%- if section.settings.photo -%}{{ section.settings.photo | image_url: width: 860 | image_tag: loading: 'eager', alt: dish, style: look }}{%- elsif art != blank -%}<img src="{{ 'karthika-' | append: art | append: '.webp' | asset_url }}" alt="" width="430" height="258" style="{{ look }}">{%- else -%}<div class="ps" data-picture-slot="" style="width: 100%; height: 258px; border-radius: 0px; background: rgb(255, 227, 216);">Dish photo</div>{%- endif -%}<div style="position: absolute; left: 13.75px; top: 12px;"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back>{% render 'karthika-icon', name: 'caret-left' %}</a></div></div><div class="shp z" style="margin-top: -29.25px; padding: 27.5px 0px 17.25px;"><div style="padding: 0px 13.75px 13.75px;"><h1 style="margin: 0px; font-size: 28px; line-height: 1.05; font-weight: 350; letter-spacing: -0.045em;">{{ first | escape }} <b style="font-weight: 750;">{{ last | escape }}</b></h1><p style="margin-top: 5.5px; color: var(--muted);">{{ section.settings.sub | escape }}</p></div>
 {%- if section.settings.products != blank -%}<div class="grp gl" style="margin: 0px 13.75px 12px; border-radius: 24px; overflow: hidden;">{%- for product in section.settings.products -%}{% render 'karthika-tick', product: product %}{%- endfor -%}</div>{%- endif -%}
 {%- if page.content != blank or request.design_mode -%}<section class="bk"><h2>How to cook</h2><div class="k-rte">{{ page.content }}</div>{%- if page.content == blank -%}{% render 'karthika-needed', text: 'Recipe steps needed from Karthika.' %}{%- endif -%}</section>{%- endif -%}</div>
 {%- if section.settings.products != blank -%}<div class="stb"><span class="tx"><b data-k-sum>{{ 0 | money }}</b><span data-k-items></span></span><button class="cta" type="button" data-k-add-list>Add all to cart</button></div>{%- endif -%}</div>
@@ -12,6 +13,12 @@
 {
   "name": "Karthika recipe",
   "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Name of the dish",
+      "info": "Leave empty to use the title of the page."
+    },
     {
       "type": "text",
       "id": "sub",

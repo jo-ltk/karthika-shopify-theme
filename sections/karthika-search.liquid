@@ -1,5 +1,5 @@
 <div class="sb2"><a class="gb gl" href="{{ routes.root_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a><form class="bx1" action="{{ routes.search_url }}" method="get" role="search"><input type="hidden" name="type" value="product"><input type="search" name="q" aria-label="Search" placeholder="Search products" value="{{ search.terms | escape }}" autocomplete="off"{% unless search.performed %} data-k-focus{% endunless %}><button class="xx" type="button" aria-label="Clear" data-k-clear{% if search.terms == blank %} hidden{% endif %}><span class="ic" aria-hidden="true">&#xe4f6;</span></button><button class="sbn" type="submit" aria-label="Search"><span class="ic" aria-hidden="true">&#xe30c;</span></button></form></div>
-<div data-k-typed></div>
+{%- unless search.performed and search.results_count > 0 -%}<h1 class="k-vh">Search</h1>{%- endunless -%}<div data-k-typed role="region" aria-label="Suggestions" aria-live="polite"></div>
 <div data-k-idle>
 {%- if search.performed and search.results_count > 0 -%}
 <div class="pt"><h1 style="font-size: 20px">Showing results for “{{ search.terms | escape }}”</h1></div>

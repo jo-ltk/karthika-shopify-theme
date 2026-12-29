@@ -47,12 +47,62 @@
       endif
       if template.name == 'page' and page.handle == 'contact'
         case template.suffix
+          when 'about-us'
+            assign head_title = 'About Karthika'
+          when 'coin-deposit'
+            assign head_title = 'Coin deposit and exchange'
+          when 'restaurant'
+            assign head_title = 'For restaurants'
+          when 'points'
+            assign head_title = 'Points and membership'
+          when 'terms'
+            assign head_title = 'Terms and conditions'
+          when 'privacy'
+            assign head_title = 'Privacy policy'
+          when 'brands'
+            assign head_title = 'Brands'
+          when 'recipe'
+            assign head_title = 'Recipe'
+          when 'festival-box'
+            assign head_title = 'Festival box'
           when 'help'
             assign head_title = 'Help and support'
           when 'faqs'
             assign head_title = 'Common questions'
           when 'delivery'
             assign head_title = 'Delivery and returns'
+        endcase
+      endif
+      if template.name == 'collection' and collection.handle == 'all' and current_tags == blank
+        case template.suffix
+          when 'specials'
+            assign head_title = 'Specials'
+          when 'season'
+            assign head_title = 'Pongal'
+          else
+            assign head_title = 'All products'
+        endcase
+      endif
+      # every page has a description: the one written in Shopify, else one made from facts of the page
+      assign head_text = page_description
+      if head_text == blank
+        case template.name
+          when 'index'
+            assign head_text = 'Indian groceries from Karthika Supermarket, 34 Buffalo Road, Singapore. Rice, spices, fresh fruits and vegetables, dairy and snacks. Pay cash on delivery.'
+          when 'collection'
+            assign head_text = head_title | append: ' at Karthika Supermarket, Singapore. ' | append: collection.products_count | append: ' products. Delivery all over Singapore, free above $100.'
+          when 'product'
+            assign head_text = product.title | append: ', ' | append: product.type | append: ', at Karthika Supermarket, Singapore. Pay cash on delivery.'
+          when 'list-collections'
+            assign head_text = 'All categories of Karthika Supermarket: fresh fruits, vegetables, rice, spices, dairy, snacks and drinks.'
+          when 'blog'
+            assign head_text = 'Recipes, new products and store news from Karthika Supermarket in Little India, Singapore.'
+          when 'article'
+            assign head_text = article.excerpt_or_content | strip_html | strip_newlines | truncate: 155
+          when 'cart'
+            assign head_text = 'Your cart at Karthika Supermarket. Choose the day and time, pay cash on delivery.'
+          else
+            assign head_text = head_title | append: '. Karthika Supermarket, 34 Buffalo Road, Singapore 219796. Call (65) 6297 7533.'
         endcase
       endif
     -%}
@@ -63,15 +113,14 @@
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
+    <meta name="description" content="{{ head_text | strip | escape }}">
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', title: head_title, text: head_text %}
     {% render 'karthika-seo' %}
 
     <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-    {{ 'karthika-host-grotesk.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {%- comment -%} The same address as in karthika.css (no version number), or the font would load twice {%- endcomment -%}
+    {{ 'karthika-host-grotesk.woff2' | asset_url | split: '?' | first | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'karthika-icons-2.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'karthika.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'karthika-shopify.css' | asset_url | stylesheet_tag }}
@@ -147,7 +196,7 @@
 {%- if template.name == 'index' -%}{% render 'karthika-opening' %}{%- endif -%}
 <div class="{% if template.name == 'list-collections' %}scrn fx catx{% else %}scroll scrn{% endif %} still">
 {%- if full_header -%}{% section 'karthika-header' %}{%- endif -%}
-<main id="MainContent" tabindex="-1" data-template="{{ template.name | default: 'policy' }}">{{ content_for_layout }}</main>
+<main id="MainContent" tabindex="-1" data-template="{{ template.name | default: 'policy' }}">{%- if template.name == 'index' -%}<h1 class="k-vh">Karthika Supermarket, Indian groceries in Singapore</h1>{%- endif -%}{{ content_for_layout }}</main>
 {%- if with_footer -%}{% section 'karthika-footer' %}{%- endif -%}
 {%- unless template.name == 'list-collections' -%}<div class="sp2 k-sp"></div>{%- endunless -%}
 </div>

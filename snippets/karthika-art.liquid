@@ -3,5 +3,26 @@
   @param {string} name
   @param {string} [class]
   @param {string} [load] - "eager" for pictures in the first screen
+  @param {string} [sizes] - how wide it is shown, for example "53px". The phone then loads only that size
 {%- enddoc -%}
-{%- if name != blank -%}{%- capture file -%}karthika-{{ name }}.webp{%- endcapture -%}<img src="{{ file | asset_url }}" alt="" width="300" height="300" loading="{{ load | default: 'lazy' }}"{% if class %} class="{{ class }}"{% endif %}>{%- endif -%}
+{%- if name != blank -%}
+{%- liquid
+  assign shown = sizes
+  if shown == blank
+    case class
+      when 'prb'
+        assign shown = '(min-width: 430px) 416px, 97vw'
+      when 'prp'
+        assign shown = '165px'
+      when 'dpx'
+        assign shown = '72px'
+      when 'tgp'
+        assign shown = '84px'
+      when 'vpx'
+        assign shown = '200px'
+      else
+        assign shown = '135px'
+    endcase
+  endif
+-%}
+{%- capture file -%}karthika-{{ name }}.webp{%- endcapture -%}{%- assign address = file | asset_url -%}<img src="{{ address }}&width=360" srcset="{{ address }}&width=80 80w, {{ address }}&width=120 120w, {{ address }}&width=180 180w, {{ address }}&width=260 260w, {{ address }}&width=360 360w, {{ address }}&width=500 500w{% if class == 'prb' %}, {{ address }}&width=800 800w, {{ address }}&width=1024 1024w{% endif %}" sizes="{{ shown }}" alt="" width="300" height="300" loading="{{ load | default: 'lazy' }}"{% if class %} class="{{ class }}"{% endif %}>{%- endif -%}

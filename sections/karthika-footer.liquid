@@ -9,10 +9,7 @@
   assign menu_key = 'menu_' | append: i
   assign head_key = 'head_' | append: i
   assign menu = section.settings[menu_key]
-  if menu == blank and i == 1
-    assign menu = linklists['main-menu']
-  endif
--%}{%- if menu != blank -%}<div><h3>{{ section.settings[head_key] | escape }}</h3>{%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}</div>{%- elsif i == 2 -%}<div><h3>{{ section.settings.head_2 | escape }}</h3><a href="{% render 'karthika-link', to: 'account' %}">{% if customer %}Account{% else %}Login / Register{% endif %}</a><a href="{{ routes.cart_url }}">My Cart</a><a href="{% render 'karthika-link', to: 'account' %}#orders">History</a>{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}{%- if pages['data-sharing-opt-out'].url != blank -%}<a href="{{ pages['data-sharing-opt-out'].url }}">{{ pages['data-sharing-opt-out'].title | escape }}</a>{%- endif -%}</div>{%- endif -%}{%- endfor -%}</div>
+-%}{%- if menu != blank -%}<div><h3>{{ section.settings[head_key] | escape }}</h3>{%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}</div>{%- elsif i == 1 -%}<div><h3>{{ section.settings.head_1 | escape }}</h3><a href="{{ routes.root_url }}">Home</a><a href="{{ pages['about-us'].url | default: '/pages/contact?view=about-us' }}">About us</a><a href="{{ routes.all_products_collection_url }}">Shop</a><a href="{{ pages.contact.url | default: '/pages/contact' }}">Contact us</a><a href="{{ pages.faqs.url | default: '/pages/contact?view=faqs' }}">FAQs</a><a href="{{ pages.delivery.url | default: '/pages/contact?view=delivery' }}">Delivery and returns</a><a href="{{ pages['coin-deposit'].url | default: '/pages/contact?view=coin-deposit' }}">Coin deposit</a><a href="{{ pages.restaurants.url | default: '/pages/contact?view=restaurant' }}">For restaurants</a>{%- assign news = blogs.news -%}{%- if news.articles_count > 0 -%}<a href="{{ news.url }}">{{ news.title | escape }}</a>{%- endif -%}</div>{%- elsif i == 2 -%}<div><h3>{{ section.settings.head_2 | escape }}</h3><a href="{% render 'karthika-link', to: 'account' %}">{% if customer %}Account{% else %}Login / Register{% endif %}</a><a href="{{ routes.cart_url }}">My Cart</a><a href="{% render 'karthika-link', to: 'account' %}#orders">History</a><a href="{% render 'karthika-link', to: 'wishlist' %}">Wishlist</a>{%- if shop.terms_of_service == blank -%}<a href="{{ pages.terms.url | default: '/pages/contact?view=terms' }}">Terms and conditions</a>{%- endif -%}{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}{%- if pages['data-sharing-opt-out'].url != blank -%}<a href="{{ pages['data-sharing-opt-out'].url }}">{{ pages['data-sharing-opt-out'].title | escape }}</a>{%- endif -%}</div>{%- endif -%}{%- endfor -%}</div>
 <p>© {{ shop.name | escape }}</p></footer>
 {% schema %}
 {
@@ -54,7 +51,8 @@
     {
       "type": "link_list",
       "id": "menu_1",
-      "label": "First list"
+      "label": "First list",
+      "info": "Empty: the pages of the shop."
     },
     {
       "type": "text",

@@ -1,4 +1,4 @@
-{%- if section.blocks.size > 0 -%}{%- capture row -%}{%- for block in section.blocks -%}<span>{% render 'karthika-icon', name: block.settings.icon %}{{ block.settings.text | escape }}</span>{%- endfor -%}{%- endcapture -%}<a class="kx-tick" href="{{ section.settings.link | default: '#' }}"><span class="kx-tr">{{ row }}</span><span class="kx-tr" aria-hidden="true">{{ row }}</span></a>{%- endif -%}
+{%- if section.blocks.size > 0 -%}{%- capture row -%}{%- for block in section.blocks -%}<span>{% render 'karthika-icon', name: block.settings.icon %}{{ block.settings.text | escape }}</span>{%- endfor -%}{%- endcapture -%}<a class="kx-tick" href="{{ section.settings.link | default: '/pages/contact?view=delivery' }}"><span class="kx-tr">{{ row }}</span><span class="kx-tr" aria-hidden="true">{{ row }}</span></a>{%- endif -%}
 {% schema %}
 {
   "name": "Karthika moving strip",

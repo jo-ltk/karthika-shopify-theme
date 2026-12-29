@@ -1,9 +1,9 @@
 {%- comment -%} Short videos. With a video file the card plays quietly while it is on the screen, a tap opens it large with sound. Without one the card shows the picture and opens the items of the dish. {%- endcomment -%}
-{%- if section.blocks.size > 0 -%}<section class="st1"><div class="ch"><div><h2>{{ section.settings.heading | escape }}</h2>{% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}</div></div><div class="rl">
-{%- for block in section.blocks -%}{%- assign s = block.settings -%}{%- capture art -%}{% render 'karthika-art-name', text: s.title %}{%- endcapture -%}{%- assign art = s.picture | default: art | strip -%}
-<a class="rel{% if s.video == blank %} k-still{% endif %}" href="{{ s.link | default: '#' }}"{% if s.video != blank %} data-k-video{% elsif s.link == blank %} data-k-dish="{{ s.title | escape }}"{% endif %} {{ block.shopify_attributes }}>
-{%- if s.photo -%}{{ s.photo | image_url: width: 420 | image_tag: loading: 'lazy', class: 'vpx', alt: '' }}{%- elsif s.video != blank and art == blank -%}{{ s.video.preview_image | image_url: width: 420 | image_tag: loading: 'lazy', class: 'vpx', alt: '' }}{%- else -%}{% render 'karthika-art', name: art, class: 'vpx' %}{%- endif -%}
-{%- if s.video != blank -%}{{ s.video | video_tag: image_size: '420x', muted: true, loop: true, playsinline: true, preload: 'none', controls: false, class: 'vpx k-vid' }}<em aria-hidden="true"></em>{%- endif -%}<span>{{ s.title | escape }}</span></a>
+{%- if section.blocks.size > 0 -%}<section class="st1"><div class="ch"><div><h2>{{ section.settings.heading | escape }}</h2>{% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}</div>{%- if section.settings.channel != blank -%}<a class="sa" href="{{ section.settings.channel }}" target="_blank" rel="noopener">More on YouTube<span class="ic" aria-hidden="true">&#xe06c;</span></a>{%- endif -%}</div><div class="rl">
+{%- for block in section.blocks -%}{%- assign s = block.settings -%}{%- capture art -%}{% render 'karthika-art-name', text: s.title %}{%- endcapture -%}{%- assign art = s.picture | default: art | strip -%}{%- assign tube = '' -%}{%- if s.video == blank and s.youtube.type == 'youtube' -%}{%- assign tube = s.youtube.id -%}{%- endif -%}
+<a class="rel{% if s.video == blank and tube == '' %} k-still{% endif %}" href="{{ s.link | default: routes.all_products_collection_url }}"{% if s.link != blank %} data-k-go{% endif %}{% if s.video != blank %} data-k-video{% elsif tube != '' %} data-k-video data-k-youtube="{{ tube | escape }}"{% elsif s.link == blank %} data-k-dish="{{ s.title | escape }}"{% endif %} {{ block.shopify_attributes }}>
+{%- if s.photo -%}{{ s.photo | image_url: width: 420 | image_tag: loading: 'lazy', class: 'vpx', alt: '' }}{%- elsif tube != '' -%}<img class="vpx k-yt" src="https://i.ytimg.com/vi/{{ tube | escape }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">{%- elsif s.video != blank and art == blank -%}{{ s.video.preview_image | image_url: width: 420 | image_tag: loading: 'lazy', class: 'vpx', alt: '' }}{%- else -%}{% render 'karthika-art', name: art, class: 'vpx' %}{%- endif -%}
+{%- if s.video != blank -%}{{ s.video | video_tag: image_size: '420x', muted: true, loop: true, playsinline: true, preload: 'none', controls: false, class: 'vpx k-vid' }}<em aria-hidden="true"></em>{%- elsif tube != '' -%}<em aria-hidden="true"></em>{%- endif -%}<span>{{ s.title | escape }}</span></a>
 {%- endfor -%}
 </div></section>{%- endif -%}
 {% schema %}
@@ -21,6 +21,12 @@
       "id": "sub",
       "label": "Text",
       "default": "Short cooking videos from the store"
+    },
+    {
+      "type": "url",
+      "id": "channel",
+      "label": "Link \"More on YouTube\"",
+      "info": "Empty: the link is not shown."
     }
   ],
   "blocks": [
@@ -37,6 +43,15 @@
           "type": "video",
           "id": "video",
           "label": "Video file, upright, under 30 seconds"
+        },
+        {
+          "type": "video_url",
+          "id": "youtube",
+          "label": "Or a YouTube link",
+          "accept": [
+            "youtube"
+          ],
+          "info": "Used when there is no video file. The player loads only after a tap. Use only videos of Karthika."
         },
         {
           "type": "select",

@@ -5,9 +5,70 @@
         "title_1": "Terms and",
         "title_2": "conditions",
         "intro": "The rules for shopping with us.",
-        "show_help": false
+        "show_help": true,
+        "policy": "terms"
       },
-      "type": "karthika-info"
+      "type": "karthika-info",
+      "blocks": {
+        "b1": {
+          "type": "part",
+          "settings": {
+            "title": "Delivery areas",
+            "text": "<p>We deliver all over Singapore. We do not send orders outside Singapore.</p>"
+          }
+        },
+        "b2": {
+          "type": "part",
+          "settings": {
+            "title": "Delivery fee",
+            "text": "<p>$10 for each order. Free when your order is above $100. Delivery to Sentosa Cove is $10.</p>"
+          }
+        },
+        "b3": {
+          "type": "part",
+          "settings": {
+            "title": "Delivery time",
+            "text": "<p>We aim to send your order by the next day, and within 4 days at most. We deliver on weekends too.</p>"
+          }
+        },
+        "b4": {
+          "type": "part",
+          "settings": {
+            "title": "Payment",
+            "text": "<p>Cash on delivery only. You pay in cash when your order arrives.</p>"
+          }
+        },
+        "b5": {
+          "type": "part",
+          "settings": {
+            "title": "Returns",
+            "text": "<p>Tell us within 3 days after delivery. The item must be unused and in its original condition. Pre-order items cannot be returned. You pay for the return transport.</p>"
+          }
+        },
+        "b6": {
+          "type": "part",
+          "settings": {
+            "title": "Missing items",
+            "text": "<p>Tell us within 2 days after delivery.</p>"
+          }
+        },
+        "b7": {
+          "type": "part",
+          "settings": {
+            "title": "Sold out items",
+            "text": "<p>You choose in the cart: we call you first, send a similar item, or leave it out.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
     }
   },
   "order": [

@@ -3,7 +3,8 @@
     "main": {
       "type": "karthika-account",
       "settings": {
-        "help": "/pages/contact?view=help"
+        "help": "/pages/contact?view=help",
+        "restaurant": "/pages/contact?view=restaurant"
       }
     }
   },

@@ -47,6 +47,10 @@
       assign more = word | url_for_type
   endcase
   assign shown = 0
+  assign photo = '(min-width: 430px) 125px, 29vw'
+  if section.settings.cards == 'big'
+    assign photo = '160px'
+  endif
 -%}
 {%- capture cards -%}{%- paginate group.products by per -%}{%- liquid
   assign list = group.products
@@ -82,7 +86,7 @@
       endif
   endcase
   assign shown = shown | plus: 1
--%}{% render 'karthika-card', product: product %}{%- endfor -%}{%- endpaginate -%}{%- endcapture -%}
+-%}{% render 'karthika-card', product: product, sizes: photo %}{%- endfor -%}{%- endpaginate -%}{%- endcapture -%}
 {%- if shown > 0 or request.design_mode -%}
 <section class="{{ box }}"><div class="ch"><div><h2>{{ section.settings.heading | default: group.title | escape }}</h2>{% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}</div><a class="sa" href="{{ more | default: routes.all_products_collection_url }}" aria-label="See all {{ section.settings.heading | default: group.title | escape }}">See all<span class="ic" aria-hidden="true">&#xe06c;</span></a></div><div class="{{ row }}">
 {{ cards }}

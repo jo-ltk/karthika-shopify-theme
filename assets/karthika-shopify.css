@@ -131,3 +131,43 @@ body{margin:0;overflow-x:clip}
 .k .bk>.k-rte p{line-height:1.5}
 .app .scroll>main[data-template="index"]{display:block}
 .k .sm .pc .of{left:6px;top:6px;padding:3px 6px;border-radius:9px;font-size:10px;line-height:13px;letter-spacing:-.01em;white-space:nowrap}
+
+/* ---- photos of the store fill their box ---- */
+.k .pc .wl:has(.slot.pk>img){padding:0;overflow:hidden}
+.k .pc .wl .slot.pk:has(>img){position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none;border-radius:inherit;mix-blend-mode:normal}
+.k .slot.pk>img{width:100%;height:100%;object-fit:cover}
+.app .gal:has(.slot.pk>img){height:auto;padding:8px 14px 24px}
+.app .gal:has(.slot.pk>img):after{display:none}
+.app .gal .slot.pk:has(>img){width:100%!important;aspect-ratio:4/3!important;border-radius:28px;mix-blend-mode:normal}
+.app .gal:has(.slot.pk>img) .zm{right:24px;bottom:34px;z-index:2}
+.app .gal:has(.slot.pk>img) .of{left:24px;top:18px;z-index:2}
+.k .ths0>*:has(img){padding:0;overflow:hidden}
+.k .ph0:has(img),.k .tw0:has(img){padding:0;overflow:hidden}
+.k .ths0 .slot.pk:has(>img),.k .ph0 .slot.pk:has(>img),.k .tw0 .slot.pk:has(>img),.k .ca .th .slot.pk:has(>img){width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:inherit;mix-blend-mode:normal}
+.k-over .slot.pk>img{object-fit:contain}
+
+/* the slot is a grid: without this a tall photo keeps its own height and shows only its top */
+.k .slot.pk:has(>img){position:relative}
+.k .slot.pk>img{position:absolute;inset:0}
+
+/* ---- production fixes ---- */
+.k .ft .cols h3{color:#ffd06a}
+/* endless motion rests while nobody sees it. karthika.js puts k-off on parts that are off the screen */
+.k-off :is(.fal i,.gar,.gar i,.pm,.pf0,.sun,.kx-tr,.prs,.ball .in i,.ball .ic,.ct .bx,.p1 .ic,.ofr b),.k-off :is(.gar,.ball .in):before,.k-off :is(.gar,.ball .in):after,.k-off .ofr:after,.k-off.ofr b,.k-off.ofr:after,.k-off.kx-tick .kx-tr,.k-off.prm .prs{animation-play-state:paused!important}
+/* slow phones: karthika.js measures the scrolling once. The still picture stays, only the small extras stop */
+.k-calm :is(.fal,.pf0){display:none}
+.k-calm :is(.gar i,.pm,.prs,.ct .bx,.p1 .ic,.ball .in i,.mid .ball .ic),.k-calm :is(.gar,.ball .in):before,.k-calm :is(.gar,.ball .in):after,.k-calm .ofr:after{animation:none!important}
+.k .k-vh,.k-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.k .cxp h2.k-cth{margin:0 0 12px;font-size:21.75px;line-height:1.1;font-weight:700;letter-spacing:-.035em}
+.k .cxp h3{margin:22.25px 0 10.25px;font-size:15.75px;font-weight:700;letter-spacing:-.02em}
+.k .askb:not(:has(.cam)) input[type=text]{padding-left:13.75px}
+.k .slot.k-letter{display:grid;place-items:center;font-size:27.5px;font-weight:750;letter-spacing:-.04em;color:var(--leaf)}
+/* YouTube covers have black bars on top and bottom: the picture is taller than its card, so they are cut off */
+.k .rel img.k-yt{position:absolute;left:0;top:-18%;width:100%;height:136%;object-fit:cover}
+.k-film iframe{width:100%;height:100%;border:0;background:#03381f}
+.k-film:has(iframe){grid-template-rows:1fr;padding:70px 0 150px}
+/* Home, far below the first screen: the browser lays these parts out only when they come near. Parts that stick out of their own box stay as they are */
+main[data-template="index"]>.shopify-section:nth-child(n+11):not(:has(.psw,.air)){content-visibility:auto;contain-intrinsic-size:auto 250px}
+/* a finger needs at least 24 px */
+.k .bx1 input[type=search]{min-height:32px}
+.k .cn .lk{display:inline-block;padding:6px 8px;margin:-6px -8px}

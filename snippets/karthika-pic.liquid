@@ -7,7 +7,9 @@
   @param {string} [alt]
   @param {string} [note] - small words on the stand-in pack
   @param {string} [tag] - "span" inside buttons and links, else "div"
-  @param {boolean} [first] - true for the first photo of the page
+  @param {boolean} [first] - true for photos that are seen without scrolling
+  @param {boolean} [lead] - true for the one main photo of the page: it loads before everything else
+  @param {string} [sizes] - how wide the photo is shown
   @param {number} [seed] - picks the colour of the stand-in pack
 {%- enddoc -%}
 {%- liquid
@@ -19,12 +21,24 @@
   assign rush = 'auto'
   if first
     assign load = 'eager'
+  endif
+  if lead
+    assign load = 'eager'
     assign rush = 'high'
+  endif
+  # small photos: the thumbnails are never wider than this
+  assign shown = sizes | default: '64px'
+  assign list = '64,96,128,192'
+  if w2 >= 200
+    assign list = '96,128,180,240,320,480'
+  endif
+  if w2 >= 800
+    assign list = '360,480,640,800,1100,1290'
   endif
 -%}
 <{{ el }} class="slot pk" data-picture-slot="contain" style="--c: color-mix(in oklab, {{ tones[n] }} 74%, #fffaf0); width: {{ width }}; {% if height %}height: {{ height }}{% else %}aspect-ratio: 5 / 6{% endif %}">
   {%- if image -%}
-    {{- image | image_url: width: w2 | image_tag: loading: load, fetchpriority: rush, alt: alt -}}
+    {{- image | image_url: width: w2 | image_tag: loading: load, fetchpriority: rush, alt: alt, widths: list, sizes: shown -}}
   {%- else -%}
     {{- note | newline_to_br -}}
   {%- endif -%}

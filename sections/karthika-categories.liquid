@@ -2,10 +2,10 @@
 {%- assign tints = '#dff0d5,#ffedbf,#d3ecd9,#ffe3d8,#ebe5f6' | split: ',' -%}
 <div class="zone hct"><section id="categories"><div class="ch"><div><h2>{{ section.settings.heading | escape }}</h2>{% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}</div><a class="sa" href="{{ routes.collections_url }}" aria-label="See all categories">See all<span class="ic" aria-hidden="true">&#xe06c;</span></a></div><div class="cg">
 {%- for block in section.blocks -%}
-{%- assign tint = forloop.index0 | modulo: 5 -%}{%- assign group = block.settings.collection -%}{%- assign name = block.settings.title | default: group.title -%}
+{%- assign tint = forloop.index0 | modulo: 5 -%}{%- assign load = 'lazy' -%}{%- if forloop.index < 7 -%}{%- assign load = 'eager' -%}{%- endif -%}{%- assign group = block.settings.collection -%}{%- assign name = block.settings.title | default: group.title -%}
 {%- capture art -%}{% render 'karthika-art-name', text: name %}{%- endcapture -%}{%- assign art = block.settings.picture | default: art | strip -%}
 <a class="ct" href="{{ block.settings.link | default: group.url | default: routes.collections_url }}" style="--a: {{ tints[tint] }}" {{ block.shopify_attributes }}><span class="bx gl"><span class="slot cpx">
-{%- if block.settings.photo -%}{{ block.settings.photo | image_url: width: 180 | image_tag: loading: 'eager', alt: '' }}{%- elsif art != blank -%}{% render 'karthika-art', name: art, load: 'eager' %}{%- else -%}{% render 'karthika-icon', name: block.settings.icon, bare: true %}{%- endif -%}
+{%- if block.settings.photo -%}{{ block.settings.photo | image_url: width: 180 | image_tag: loading: load, alt: '' }}{%- elsif art != blank -%}{% render 'karthika-art', name: art, load: load, sizes: '54px' %}{%- else -%}{% render 'karthika-icon', name: block.settings.icon, bare: true %}{%- endif -%}
 </span></span>{{ name | escape }}</a>
 {%- endfor -%}
 </div></section></div>

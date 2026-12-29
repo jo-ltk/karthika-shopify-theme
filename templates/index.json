@@ -779,7 +779,9 @@
         "b3",
         "b4"
       ],
-      "settings": {}
+      "settings": {
+        "channel": "https://www.youtube.com/channel/UCe27Z8udaV6PPRn3sTgQToQ"
+      }
     },
     "searches": {
       "type": "karthika-searches",
