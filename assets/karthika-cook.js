@@ -146,26 +146,45 @@
     };
     const go = (d) => {
       const n = L().length; at = (at + d + n) % n; off = {}; turns++;
-      $$('.ckv, .ckl', box).forEach((e) => { e.classList.remove('wa', 'wb'); void e.getBoundingClientRect(); e.classList.add(turns % 2 ? 'wa' : 'wb'); e.classList.toggle('rv', d < 0); });
+      const windEls = $$('.ckv, .ckl', box);
+      windEls.forEach((e) => { e.classList.remove('wa', 'wb'); e.classList.toggle('rv', d < 0); });
+      requestAnimationFrame(() => windEls.forEach((e) => e.classList.add(turns % 2 ? 'wa' : 'wb')));
       paint();
     };
     const touch = () => { stop = true; T.forEach(clearTimeout); box.classList.remove('demo'); };
+    let inView = false;
     const see = () => {
-      if (stop || calm() || document.hidden || $('.ais', app)) return;
-      const r = box.getBoundingClientRect(), H = innerHeight;
-      if (!r.height || r.top > H * .62 || r.bottom < H * .3) return;
+      if (stop || !inView || calm() || document.hidden || $('.ais', app)) return;
       /* seen for the first time: two calm turns */
       if (!spun) { spun = true; last = Date.now() + 1800; T = [700, 1750].map((ms) => setTimeout(() => { if (!stop) go(1); }, ms)); return; }
       if (Date.now() - last < 4200) return;
       last = Date.now();
       /* a finger shows the swipe, the wheel follows it */
-      box.classList.remove('demo'); void box.offsetWidth; box.classList.add('demo');
+      box.classList.remove('demo');
+      requestAnimationFrame(() => box.classList.add('demo'));
       T = [setTimeout(() => { if (!stop) pull(-60, '.5s'); }, 420), setTimeout(() => { if (stop) return; pull(0, ''); go(1); }, 940)];
     };
-    w.addEventListener('pointerdown', (e) => { touch(); pull(0, ''); downX = e.clientX; moved = false; });
-    w.addEventListener('pointermove', (e) => { if (downX == null) return; const d = e.clientX - downX; if (Math.abs(d) > 6) { moved = true; pull(Math.max(-90, Math.min(90, d)), '0s'); } });
-    const up = (e) => { if (downX == null) return; const d = e.clientX - downX, m = moved; downX = null; pull(0, ''); if (!m) return; setTimeout(() => { moved = false; }, 60); if (e.type === 'pointerup' && Math.abs(d) > 22) go(d < 0 ? 1 : -1); };
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => w.addEventListener(n, up));
+    let lastX = 0, lastT = 0, vel = 0;
+    w.addEventListener('pointerdown', (e) => { touch(); pull(0, ''); downX = e.clientX; lastX = e.clientX; lastT = performance.now(); vel = 0; moved = false; }, { passive: true });
+    w.addEventListener('pointermove', (e) => {
+      if (downX == null) return;
+      const now = performance.now(), dt = Math.max(8, now - lastT);
+      vel = (e.clientX - lastX) / dt; lastX = e.clientX; lastT = now;
+      const d = e.clientX - downX;
+      if (Math.abs(d) > 6) { moved = true; pull(Math.max(-90, Math.min(90, d)), '0s'); }
+    }, { passive: true });
+    const up = (e) => {
+      if (downX == null) return;
+      const d = e.clientX - downX, m = moved, v = vel; downX = null; pull(0, '');
+      if (!m) return;
+      setTimeout(() => { moved = false; }, 60);
+      if (e.type === 'pointerup' && (Math.abs(d) > 22 || Math.abs(v) > 0.35)) {
+        const dir = Math.abs(d) > 22 ? (d < 0 ? 1 : -1) : (v < 0 ? 1 : -1);
+        go(dir);
+        if (Math.abs(v) > 0.85) setTimeout(() => go(dir), 220); // cap momentum to at most 2 turns
+      }
+    };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => w.addEventListener(n, up, { passive: true }));
     rail.addEventListener('pointerdown', touch); $('.askb', box)?.addEventListener('pointerdown', touch);
     box.addEventListener('keydown', (e) => { if (e.target.closest('.ckw') && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); touch(); go(e.key === 'ArrowRight' ? 1 : -1); $('.ckd.on', w).focus({ preventScroll: true }); } });
     box.addEventListener('click', async (e) => {
@@ -182,7 +201,10 @@
       }
     });
     fill(); load().then((m) => { got = m; paint(); });
-    const tick = setInterval(() => (box.isConnected ? see() : clearInterval(tick)), 250);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver((entries) => { inView = !!entries[entries.length - 1]?.isIntersecting; if (inView) see(); }, { threshold: 0.35 }).observe(box);
+    } else { inView = true; }
+    if (K.sched) K.sched.addWhile(see, 500, () => box.isConnected);
   };
 
   /* ---------- the recipe page ---------- */

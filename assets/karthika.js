@@ -19,6 +19,33 @@
   const plural = (n) => n + (n === 1 ? ' item' : ' items');
   const money = (cents) => (app.dataset.money || '$0.00').replace('0.00', (cents / 100).toFixed(2));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const yieldTask = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+
+  /* ---------- shared scheduler: pauses when hidden, scrolling or touching ---------- */
+  let isTouching = false, isScrolling = false, scrollIdleTimer;
+  addEventListener('pointerdown', () => { isTouching = true; }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach((ev) => addEventListener(ev, () => { isTouching = false; }, { passive: true }));
+  const schedJobs = [];
+  const sched = {
+    add(fn, ms) { const j = { fn, ms, last: performance.now(), alive: () => true }; schedJobs.push(j); return j; },
+    addWhile(fn, ms, alive) { const j = { fn, ms, last: performance.now(), alive }; schedJobs.push(j); return j; },
+  };
+  let schedTick;
+  const runSched = () => {
+    const now = performance.now();
+    if (!document.hidden && !isTouching && !isScrolling) {
+      for (let i = schedJobs.length - 1; i >= 0; i--) {
+        const j = schedJobs[i];
+        if (!j.alive()) { schedJobs.splice(i, 1); continue; }
+        if (now - j.last >= j.ms) { j.last = now; try { j.fn(); } catch {} }
+      }
+    }
+    schedTick = setTimeout(runSched, 250);
+  };
+  runSched();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { clearTimeout(schedTick); runSched(); }
+  });
 
   /* ---------- no internet: every request that fails says so in clear words ---------- */
   const OFF = 'No internet connection. Check it and try again.';
@@ -52,7 +79,17 @@
   /* back to top: only on the way up on a long page */
   const showTop = (on) => $('.upb', app)?.classList.toggle('on', !!on);
   let lastY = Math.max(0, scrollY);
+  let cachedH = innerHeight, cachedAppLeft = 0, cachedAppWidth = 0;
+  const cacheBox = () => {
+    cachedH = innerHeight;
+    const r = app.getBoundingClientRect();
+    cachedAppLeft = r.left; cachedAppWidth = r.width;
+  };
+  cacheBox();
+  addEventListener('resize', cacheBox, { passive: true });
   const paintScroll = () => {
+    isScrolling = true; clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => { isScrolling = false; }, 160);
     const y = Math.max(0, scrollY), d = y - lastY;
     if (y < 6) page.classList.remove('min');
     else if (Math.abs(d) >= 6) page.classList.toggle('min', d > 0);
@@ -74,8 +111,8 @@
   /* ---------- turning words in the search bar ---------- */
   const words = (app.dataset.hints || '').split('|').map((s) => s.trim()).filter(Boolean);
   let wordNo = 0;
-  if (words.length > 1) setInterval(() => {
-    if (calm() || document.hidden) return;
+  if (words.length > 1) sched.add(() => {
+    if (calm()) return;
     const all = $$('.sbar .hint em', app);
     if (!all.length) return;
     all.forEach((e) => { e.className = 'out'; });
@@ -105,12 +142,12 @@
     box.addEventListener('click', () => { if (app.classList.contains('lc-a')) leave(); });
   };
 
-  /* ---------- fly to the cart ---------- */
+  /* ---------- fly to the cart (element.animate, transform + opacity only) ---------- */
   const cartPoint = () => {
-    const box = app.getBoundingClientRect(), H = innerHeight;
-    if (document.body.dataset.template === 'cart') return [box.left + 64, H - 134];
-    if ($('.stb', app)) return [box.left + box.width * 0.78, H - 134];
-    return [box.left + box.width * 0.7, H - 58];
+    const H = cachedH || innerHeight, left = cachedAppLeft, w = cachedAppWidth || app.clientWidth;
+    if (document.body.dataset.template === 'cart') return [left + 64, H - 134];
+    if ($('.stb', app)) return [left + w * 0.78, H - 134];
+    return [left + w * 0.7, H - 58];
   };
   let flyNo = 0;
   const fly = (from, picture, big) => {
@@ -118,16 +155,28 @@
     const b = from.getBoundingClientRect();
     if (!b.width) return;
     const x = b.left + b.width / 2, y = b.top + b.height / 2, to = cartPoint();
+    const dx = to[0] - x, dy = to[1] - y, s0 = big ? 2.6 : 1;
     const el = document.createElement('div'), ball = document.createElement('span');
-    el.className = 'fly ' + (flyNo++ % 2 ? 'flyB' : 'flyA');
+    el.className = 'fly';
     el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = `left:${x}px;top:${y}px;--dx:${to[0] - x}px;--dy:${to[1] - y}px;--s0:${big ? 2.6 : 1}`;
+    el.style.cssText = `position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:45;will-change:transform,opacity;transform:translate(-50%,-50%) scale(${s0})`;
     const pic = (picture || from).cloneNode(true);
     pic.removeAttribute('id');
     [...pic.childNodes].forEach((n) => { if (n.nodeType === 3 || n.nodeName === 'BR') n.remove(); });
     pic.style.width = '20px'; pic.style.height = '25px'; pic.style.aspectRatio = 'auto'; pic.style.animation = 'none';
     ball.append(pic); el.append(ball); app.append(el);
-    setTimeout(() => el.remove(), 640);
+    if (el.animate) {
+      const anim = el.animate([
+        { transform: `translate(-50%,-50%) scale(${s0})`, opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx * 0.5}px),calc(-50% + ${dy * 0.3 - 48}px)) scale(${Math.max(0.9, s0 * 0.7)})`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(0.35)`, opacity: 0.15 },
+      ], { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' });
+      anim.onfinish = () => el.remove();
+      anim.oncancel = () => el.remove();
+    } else {
+      setTimeout(() => el.remove(), 580);
+    }
+    flyNo++;
   };
   const pour = (rows) => rows.slice(0, 6).forEach((r, i) => setTimeout(() => fly(r, r), i * 80));
 
@@ -641,10 +690,10 @@
     };
     const add = () => ({ t: 'Free delivery', s: 'Add ' + money(Math.max(1, free - sum)) + ' more to get it', im: el.dataset.box, bg: '#d6f0c6', ink: '#03381f' });
     const won = () => ({ t: 'Free delivery!', s: 'Your order is above ' + money(free).replace('.00', ''), im: el.dataset.box, bg: '#ffc23c', ink: '#03381f', party: true });
-    if (el) setInterval(() => {
+    if (el) sched.add(() => {
       const was = old; old = sum;
       const bar = $('.dk2 .ca', app);
-      if (was === null || !sum || !count || on || calm() || document.hidden || !bar.offsetParent) { if (was === null) at = Date.now(); return; }
+      if (!bar || was === null || !sum || !count || on || calm() || !bar.offsetParent) { if (was === null) at = Date.now(); return; }
       if (free && sum > free && was <= free) return show(won());
       if (free && !was) return show(add());
       if (Date.now() - at < 12000 || bar.classList.contains('sm')) return;
@@ -927,7 +976,7 @@
 
   /* ---------- motion only where it is seen ---------- */
   const seen = window.IntersectionObserver ? new IntersectionObserver((list) => list.forEach((x) => { x.target.classList.toggle('k-off', !x.isIntersecting); }), { rootMargin: '40px 0px' }) : null;
-  const rest = (r = app) => { if (seen && !calm()) $$('.pst, .kx-tick, .prm, .air, .cg, .ofr, .pc:not(.sold)', r).forEach((e) => seen.observe(e)); };
+  const rest = (r = app) => { if (seen && !calm()) $$('.pst, .kx-tick, .prm, .air, .cg, .ofr, .pc:not(.sold), .sth, .cook2, .sk, .mid .ball', r).forEach((e) => seen.observe(e)); };
   /* a phone that cannot keep up while scrolling gets less motion for this visit */
   const measure = () => {
     if (calm()) return;
@@ -975,10 +1024,10 @@
     ['pointerdown', 'focusin'].forEach((k) => h.addEventListener(k, () => { stop = true; }, { passive: true }));
     h.addEventListener('scroll', tilt, { passive: true });
     tilt();
-    setInterval(() => {
-      if (stop || hidden || calm() || document.hidden) return;
+    sched.addWhile(() => {
+      if (stop || hidden || calm()) return;
       h.scrollTo({ left: h.scrollLeft + h.clientWidth > h.scrollWidth - 6 ? 0 : h.scrollLeft + gap(), behavior: 'smooth' });
-    }, pause);
+    }, pause, () => h.isConnected);
   };
 
   /* ---------- start ---------- */
@@ -1013,5 +1062,5 @@
   { const i = $('.bx1 input[type=search][data-k-focus]'); if (i && !i.value) i.focus({ preventScroll: true }); }
   document.addEventListener('shopify:section:load', (e) => boot(e.target));
 
-  window.Karthika = { kit: { $, $$, money, calm, root, app }, findDish, count: () => paintCount(count), change, addMany, fly, panel, pour, say, cook, wish, refresh: () => { paintCards(); paintWish(); } };
+  window.Karthika = { kit: { $, $$, money, calm, root, app }, sched, yieldTask, findDish, count: () => paintCount(count), change, addMany, fly, panel, pour, say, cook, wish, refresh: () => { paintCards(); paintWish(); } };
 })();
