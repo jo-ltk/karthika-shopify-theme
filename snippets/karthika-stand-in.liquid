@@ -3,7 +3,7 @@
   These are general pictures, not the real pack. FOR THE DEMO STORE ONLY: before real customers see the store,
   change "true" to "false" in the first line below. Products without a photo then show the soft pack again.
   @param {string} text - product name
-  @param {array} [tags] - product tags (checks pic-* first for O(1) lookup)
+  @param {object} [tags] - product tags (checks pic-* first for O(1) lookup)
 {%- enddoc -%}
 {%- liquid
   assign show_stand_ins = true
