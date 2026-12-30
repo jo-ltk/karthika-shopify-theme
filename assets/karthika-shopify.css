@@ -267,3 +267,83 @@ body{background:#f4f8f1}
 .k textarea,
 .k select{font-size:max(16px,1em)!important}
 
+/* ---- 2. Scroll lag: kill live blurs on touch screens, static ball/steam ---- */
+@media (hover:none){
+  .k .gl,.k .hx:before,.k .hdr:before,.k .nv.gl,.k .kp.g{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .k .gl{background:rgba(255,255,255,.96)!important}
+  .k .kp.g{background:rgba(255,255,255,.94)!important}
+  .k .hx:before,.k .hdr:before{background:rgba(244,248,241,.97)!important}
+  .k .nv.gl{background:var(--leaf)!important}
+  .k .slot.pk:has(>img){mix-blend-mode:normal!important}
+}
+
+/* glass ball & steam: soft radial/linear gradients instead of live filter:blur */
+.k .ball .in i{filter:none!important}
+.k .mid .ball .in:after{
+  filter:none!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45) 50%,transparent)!important;
+}
+.k .pst .steam i{
+  filter:none!important;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 72%)!important;
+}
+.k .cook2 .ckz i{
+  filter:none!important;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 74%)!important;
+}
+
+/* ---- 3. Endless animations: pause off-screen, play card add-button once ---- */
+.k-off :is(
+  .fal i,.gar,.gar i,.pm,.pf0,.sun,.kx-tr,.prs,
+  .ball .in i,.ball .ic,.ct .bx,.p1 .ic,.p1 img,.ofr b,
+  .sk,.stm path,.sth>i,.chat .it.now .ck,.ckz i,.akd.busy .aki,.akq.nx:before,
+  .petal i,.paper i,.grain i,.spark i,.steam i
+),
+.k-off :is(.gar,.ball .in,.sk,.ofr,.akq.nx):before,
+.k-off :is(.gar,.ball .in,.sk,.ofr):after,
+.k-off.ofr b,.k-off.ofr:after,.k-off.kx-tick .kx-tr,.k-off.prm .prs{
+  animation-play-state:paused!important;
+}
+/* add button on a card plays once instead of looping forever */
+.k .pc .ad2:not(.q) .p1 .ic,
+.k .pc .ad2:not(.q) .p1 img{
+  animation-iteration-count:1!important;
+  animation-delay:0.8s!important;
+}
+/* wind lines on dish wheel: keep at most 2 lines */
+.k .ckv path:nth-child(n+3){display:none!important}
+
+/* ---- 4. Scroll containment, scroll snap, touch-action, content-visibility ---- */
+.k .cxl,.k .cxr,.k-sheet .sht,.k-over .zbx,.app .ais .akd{overscroll-behavior:contain}
+.k :is(button,a,[role=button],.pl,.mi,.hb,.fp,.lm){touch-action:manipulation}
+.k :is(.rl,.hcp,.bwf,.bwm,.cr0){scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+main[data-template="index"]>.shopify-section:nth-child(n+11):not(:has(.psw,.air,.cook2,.bx1)){
+  content-visibility:auto;
+  contain-intrinsic-size:auto 500px;
+}
+
+/* ---- 5. Touch feel: crisp press feedback & shared spring ---- */
+.k :is(button,.kp,.pl,.mi,.hb,.fp,.sgo):active{
+  transform:scale(.96);
+  transition:transform 120ms cubic-bezier(.2,0,0,1);
+}
+.k .ad2 .pill,.k .ad2 .mi,.k .ad2 .n{
+  transition-timing-function:var(--k-spring);
+}
+.k-sheet,.k-over,.app .ais{
+  transition-timing-function:var(--k-spring);
+}
+/* ensure touch areas are at least 44x44px */
+.k .hb,.k .tb2 .gb,.k .k-film .gb{min-width:44px;min-height:44px}
+
+/* ---- 6. Reduced motion: stop decorative particles, opening, auto-turn ---- */
+@media (prefers-reduced-motion:reduce){
+  .k :is(.fal,.pf0,.ckv,.ckz,.stm,.sth>i){display:none!important}
+  .k :is(.lch,.kx-tr,.prs,.ct .bx,.p1 .ic,.p1 img,.ball .in i,.ball .ic){animation:none!important}
+  .k *, .k *::before, .k *::after{scroll-behavior:auto!important}
+}
+
+
