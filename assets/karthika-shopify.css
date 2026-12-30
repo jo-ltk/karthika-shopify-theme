@@ -253,7 +253,9 @@ body{background:#f4f8f1}
 .app .ais{height:100vh;height:100dvh}
 
 /* bottom safe area on dock, cart bar, sticky totals, recipe bar, toast */
-.app #karthika-dock .dk2{padding-bottom:var(--sb);padding-left:var(--sl);padding-right:var(--sr)}
+.app #karthika-dock .dk2{bottom:0;padding-bottom:0;padding-left:var(--sl);padding-right:var(--sr)}
+.app #karthika-dock .nv.gl{height:calc(79px + var(--sb));padding-bottom:calc(10.25px + var(--sb))}
+.app #karthika-dock .mid{bottom:calc(37.75px + var(--sb))}
 .k.app .stb{bottom:0;height:calc(89.5px + var(--sb));padding-bottom:calc(15.5px + var(--sb));padding-left:calc(20.75px + var(--sl));padding-right:calc(13.75px + var(--sr))}
 .app .ais .abar{padding-bottom:calc(10px + var(--sb))}
 .app .tst{bottom:calc(101.5px + var(--sb))}

@@ -216,6 +216,12 @@
 .k .ytc b{display:block;margin:8px 4px 0;font-size:13.5px;line-height:1.2;font-weight:650;letter-spacing:-.02em;color:#fff}
 .k .ytm{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;margin:14px 12px 0;border-radius:23px;background:#fff;color:#8c130c;font-size:14.5px;font-weight:720;text-decoration:none}
 
+/* ---------- Bottom navbar: flush to bottom edge with safe area inside green bar ---------- */
+.app #karthika-dock .dk2{bottom:0!important;padding-bottom:0!important}
+.app #karthika-dock .nvw{margin-bottom:-1px}
+.app #karthika-dock .nv.gl{height:calc(79px + var(--sb,0px))!important;padding-bottom:calc(10.25px + var(--sb,0px))!important}
+.app #karthika-dock .mid{bottom:calc(37.75px + var(--sb,0px))!important}
+
 /* ---------- View transitions: product photo grows into product page ---------- */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
