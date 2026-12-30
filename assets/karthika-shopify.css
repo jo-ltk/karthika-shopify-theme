@@ -215,3 +215,55 @@ main[data-template="index"]>.shopify-section:nth-child(n+11):not(:has(.psw,.air)
 /* a finger needs at least 24 px */
 .k .bx1 input[type=search]{min-height:32px}
 .k .cn .lk{display:inline-block;padding:6px 8px;margin:-6px -8px}
+
+/* =====================================================================
+   SPEED & IPHONE FIXES (appended after locked karthika.css)
+   ===================================================================== */
+
+/* ---- 1. iPhone safe areas, solid status-bar background, viewport ---- */
+:root{
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
+  --sl:env(safe-area-inset-left,0px);
+  --sr:env(safe-area-inset-right,0px);
+  --k-spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1);
+}
+html{background:#f4f8f1;scroll-padding-top:calc(76px + var(--st))}
+body{background:#f4f8f1}
+@media (min-width:481px){html{background:#dfe9d8}}
+
+/* side insets for landscape on notched phones */
+.app.k.phone{padding-left:var(--sl);padding-right:var(--sr)}
+
+/* top safe area on sticky headers, page bars, sheets, overlays, opening */
+.k .hx{padding-top:calc(12px + var(--st))}
+.k .hdr{padding-top:calc(15.5px + var(--st))}
+.k .sst{padding-top:calc(4px + var(--st))}
+.app .bwh{padding-top:var(--st)}
+.app .bwh .sst{padding-top:4px}
+.k .tb2{padding-top:calc(10px + var(--st))}
+.app .ais .aih{padding-top:calc(10px + var(--st))}
+.k-sheet{padding-top:var(--st);padding-bottom:var(--sb)}
+.k-over{padding-top:var(--st);padding-bottom:var(--sb)}
+.k-film{padding-top:var(--st);padding-bottom:var(--sb)}
+.k-film .gb{top:calc(14px + var(--st));right:calc(14px + var(--sr))}
+.k-load{height:100vh;height:100svh;padding-top:var(--st);padding-bottom:var(--sb)}
+.app .lch{height:100vh;height:100svh;padding-top:var(--st);padding-bottom:var(--sb)}
+.app .ais{height:100vh;height:100dvh}
+
+/* bottom safe area on dock, cart bar, sticky totals, recipe bar, toast */
+.app #karthika-dock .dk2{padding-bottom:var(--sb);padding-left:var(--sl);padding-right:var(--sr)}
+.k.app .stb{bottom:0;height:calc(89.5px + var(--sb));padding-bottom:calc(15.5px + var(--sb));padding-left:calc(20.75px + var(--sl));padding-right:calc(13.75px + var(--sr))}
+.app .ais .abar{padding-bottom:calc(10px + var(--sb))}
+.app .tst{bottom:calc(101.5px + var(--sb))}
+.app .sp2.k-sp{height:calc(103.25px + var(--sb))}
+.app.has-cart .sp2.k-sp,.app:has(.stb) .sp2.k-sp{height:calc(163.5px + var(--sb))}
+
+/* closed opening & overlays never bleed into the status bar */
+.app .lch[hidden],.k-sheet[hidden],.k-over[hidden],.k-film[hidden],.k-load[hidden]{display:none!important}
+
+/* prevent iPhone/mobile zoom on focus: all inputs at least 16px, never block zoom */
+.k input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+.k textarea,
+.k select{font-size:max(16px,1em)!important}
+
