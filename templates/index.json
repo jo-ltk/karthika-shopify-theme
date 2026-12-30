@@ -21,9 +21,13 @@
             "picture": "q-onam",
             "tone": "#cfe9c4",
             "title_1": "Kerala favourites",
+            "collection_1": "demo-kerala",
             "title_2": "Matta rice",
+            "collection_2": "demo-rice-matta",
             "title_3": "Tea time snacks",
-            "title_4": "For the curry"
+            "collection_3": "demo-confectioneries-snacks",
+            "title_4": "For the curry",
+            "collection_4": "demo-groceries-masala-powders"
           }
         },
         "b2": {
@@ -35,9 +39,13 @@
             "picture": "q-breakfast",
             "tone": "#ffd98a",
             "title_1": "Ponni and idli rice",
+            "collection_1": "demo-ponni-idli-rice",
             "title_2": "Masala and podi",
+            "collection_2": "demo-groceries-masala-powders",
             "title_3": "Pickles and rice paste",
-            "title_4": "Tiffin mixes"
+            "collection_3": "demo-groceries-pickles",
+            "title_4": "Tiffin mixes",
+            "collection_4": "demo-groceries-instant-mix"
           }
         },
         "b3": {
@@ -49,9 +57,13 @@
             "picture": "dairy",
             "tone": "#cfe6f5",
             "title_1": "Dairy",
+            "collection_1": "demo-dairy",
             "title_2": "Prata and paratha",
+            "collection_2": "demo-frozen-prata-chappati",
             "title_3": "Frozen from Kerala",
-            "title_4": "More ghee"
+            "collection_3": "demo-kerala-frozen",
+            "title_4": "More ghee",
+            "collection_4": "demo-dairy-ghee"
           }
         },
         "b4": {
@@ -63,8 +75,11 @@
             "picture": "pooja",
             "tone": "#ffcfa3",
             "title_1": "Every day pooja",
+            "collection_1": "demo-pooja-items",
             "title_2": "Agarbathi and dhoop",
-            "title_3": "Stands and holders"
+            "collection_2": "demo-pooja-items-agarbathi",
+            "title_3": "Stands and holders",
+            "collection_3": "demo-pooja-items-lamps-vilaku"
           }
         },
         "b5": {
@@ -76,8 +91,11 @@
             "picture": "o-five",
             "tone": "#ffe08a",
             "title_1": "Kitchen under $5",
+            "collection_1": "demo-kitchen-under-5",
             "title_2": "Snacks under $5",
-            "title_3": "Home and care under $5"
+            "collection_2": "demo-snacks-under-5",
+            "title_3": "Home and care under $5",
+            "collection_3": "demo-home-under-5"
           }
         },
         "b6": {
@@ -89,8 +107,11 @@
             "picture": "p-pongal",
             "tone": "#ffc23c",
             "title_1": "For the pongal pot",
+            "collection_1": "demo-pongal",
             "title_2": "Sweets for guests",
+            "collection_2": "demo-confectioneries-chocolates-and-sweets",
             "title_3": "For the pooja",
+            "collection_3": "demo-pooja-items",
             "until": "2027-01-16"
           }
         }
@@ -103,7 +124,6 @@
         "b5",
         "b6"
       ],
-      "disabled": true,
       "settings": {}
     },
     "posters": {
@@ -240,165 +260,112 @@
         "b1": {
           "type": "category",
           "settings": {
-            "title": "Fresh Fruits",
-            "link": "/collections/types?q=Fresh%20Fruits",
-            "icon": "orange"
+            "title": "Baby & Child",
+            "collection": "demo-baby-and-child",
+            "icon": "baby"
           }
         },
         "b2": {
           "type": "category",
           "settings": {
-            "title": "Fresh Produce",
-            "link": "/collections/types?q=Fresh%20Produce",
-            "picture": "q-veg",
-            "icon": "carrot"
+            "title": "Baking",
+            "collection": "demo-baking",
+            "icon": "cake"
           }
         },
         "b3": {
           "type": "category",
           "settings": {
-            "title": "Rice & Grains",
-            "link": "/collections/types?q=Rice%20%26%20Grains",
-            "icon": "bowl-food"
+            "title": "Beverages",
+            "collection": "demo-beverages",
+            "icon": "coffee"
           }
         },
         "b4": {
           "type": "category",
           "settings": {
-            "title": "Spices",
-            "link": "/collections/types?q=Spices",
-            "icon": "pepper"
+            "title": "Personal Care",
+            "collection": "demo-personal-care",
+            "icon": "hand-soap"
           }
         },
         "b5": {
           "type": "category",
           "settings": {
-            "title": "Dairy",
-            "link": "/collections/types?q=Dairy",
-            "icon": "cheese"
+            "title": "Confectioneries",
+            "collection": "demo-confectioneries",
+            "icon": "cookie"
           }
         },
         "b6": {
           "type": "category",
           "settings": {
-            "title": "Snacks",
-            "link": "/collections/types?q=Snacks",
-            "icon": "cookie"
+            "title": "Dairy",
+            "collection": "demo-dairy",
+            "icon": "cheese"
           }
         },
         "b7": {
           "type": "category",
           "settings": {
-            "title": "Beverages",
-            "link": "/collections/types?q=Beverages",
-            "icon": "coffee"
+            "title": "Frozen",
+            "collection": "demo-frozen",
+            "icon": "snowflake"
           }
         },
         "b8": {
           "type": "category",
           "settings": {
-            "title": "Pickles & Oils",
-            "link": "/collections/types?q=Pickles%20%26%20Oils",
-            "picture": "a-oil",
-            "icon": "jar"
+            "title": "Fruit & Vegetables",
+            "collection": "demo-fruit-and-vegetables",
+            "icon": "carrot"
           }
         },
         "b9": {
           "type": "category",
           "settings": {
-            "title": "Bundles",
-            "link": "/collections/types?q=Bundles",
-            "picture": "box",
-            "icon": "gift"
+            "title": "Rice",
+            "collection": "demo-rice",
+            "icon": "bowl-food"
           }
         },
         "b10": {
           "type": "category",
           "settings": {
-            "title": "Kerala",
-            "link": "/collections/all/kerala",
-            "icon": "tree-palm"
+            "title": "Groceries",
+            "collection": "demo-groceries",
+            "icon": "shopping-bag"
           }
         },
         "b11": {
           "type": "category",
           "settings": {
-            "title": "Specials",
-            "link": "/collections/all?view=specials",
-            "picture": "basketfull",
-            "icon": "tag"
+            "title": "House Hold",
+            "collection": "demo-house-hold",
+            "icon": "broom"
           }
         },
         "b12": {
           "type": "category",
           "settings": {
-            "title": "All products",
-            "link": "/collections/all",
-            "picture": "groceries",
-            "icon": "basket"
+            "title": "Kitchen",
+            "collection": "demo-kitchen",
+            "icon": "cooking-pot"
           }
         },
         "b13": {
           "type": "category",
-          "disabled": true,
           "settings": {
-            "title": "Baby & Child",
-            "icon": "baby"
+            "title": "Pharmacy",
+            "collection": "demo-pharmacy",
+            "icon": "first-aid"
           }
         },
         "b14": {
           "type": "category",
-          "disabled": true,
-          "settings": {
-            "title": "Baking",
-            "icon": "cake"
-          }
-        },
-        "b15": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "title": "Personal Care",
-            "icon": "hand-soap"
-          }
-        },
-        "b16": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "title": "Frozen",
-            "icon": "snowflake"
-          }
-        },
-        "b17": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "title": "House Hold",
-            "icon": "broom"
-          }
-        },
-        "b18": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "title": "Kitchen",
-            "icon": "cooking-pot"
-          }
-        },
-        "b19": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "title": "Pharmacy",
-            "icon": "first-aid"
-          }
-        },
-        "b20": {
-          "type": "category",
-          "disabled": true,
           "settings": {
             "title": "Pooja Items",
+            "collection": "demo-pooja-items",
             "icon": "flower-lotus"
           }
         }
@@ -417,13 +384,7 @@
         "b11",
         "b12",
         "b13",
-        "b14",
-        "b15",
-        "b16",
-        "b17",
-        "b18",
-        "b19",
-        "b20"
+        "b14"
       ],
       "settings": {}
     },
@@ -488,6 +449,7 @@
       "settings": {
         "heading": "Best sellers this week",
         "picture": "basketfull",
+        "collection": "demo-best-sellers",
         "cards": "small_two_rows",
         "limit": 9
       }
@@ -506,12 +468,16 @@
             "to": 11,
             "steam": false,
             "name_1": "Idli rice",
+            "collection_1": "demo-ponni-idli-rice",
             "picture_1": "rice",
             "name_2": "Coffee",
+            "collection_2": "demo-beverages-coffee",
             "picture_2": "a-coffee",
             "name_3": "Instant mixes",
+            "collection_3": "demo-groceries-instant-mix",
             "picture_3": "a-dough",
             "name_4": "Ghee",
+            "collection_4": "demo-dairy-ghee",
             "picture_4": "pot"
           }
         },
@@ -526,12 +492,16 @@
             "to": 15,
             "steam": false,
             "name_1": "Matta rice",
+            "collection_1": "demo-rice-matta",
             "picture_1": "q-rice",
             "name_2": "Pickles",
+            "collection_2": "demo-groceries-pickles",
             "picture_2": "o-five",
             "name_3": "Masala",
+            "collection_3": "demo-groceries-masala-powders",
             "picture_3": "q-spices",
             "name_4": "Coconut",
+            "collection_4": "demo-coconut-shelf",
             "picture_4": "coconut"
           }
         },
@@ -546,12 +516,16 @@
             "to": 19,
             "steam": true,
             "name_1": "Snacks",
+            "collection_1": "demo-confectioneries-snacks",
             "picture_1": "o-chips",
             "name_2": "Biscuits",
+            "collection_2": "demo-confectioneries-cookies-and-biscuits",
             "picture_2": "starcookie",
             "name_3": "Tea",
+            "collection_3": "demo-beverages-tea",
             "picture_3": "beverages",
             "name_4": "Sweets",
+            "collection_4": "demo-confectioneries-chocolates-and-sweets",
             "picture_4": "o-sweets"
           }
         },
@@ -566,12 +540,16 @@
             "to": 5,
             "steam": false,
             "name_1": "Paratha",
+            "collection_1": "demo-frozen-prata-chappati",
             "picture_1": "f-chana",
             "name_2": "Ready to eat",
+            "collection_2": "demo-frozen-sweetmeats",
             "picture_2": "f-dal",
             "name_3": "Basmati",
+            "collection_3": "demo-rice-basmati",
             "picture_3": "rice",
             "name_4": "Cooking oil",
+            "collection_4": "demo-groceries-cooking-oil",
             "picture_4": "a-oil"
           }
         }
@@ -582,7 +560,6 @@
         "b3",
         "b4"
       ],
-      "disabled": true,
       "settings": {}
     },
     "aisles": {
@@ -598,6 +575,7 @@
             "picture": "frozen",
             "bg": "#cfe9f8",
             "ink": "#0a3d5c",
+            "collection": "demo-frozen",
             "all": "frozen"
           }
         },
@@ -611,6 +589,7 @@
             "picture": "o-five",
             "bg": "#ffdf9a",
             "ink": "#5a2b04",
+            "collection": "demo-groceries-pickles",
             "all": "pickles"
           }
         },
@@ -624,6 +603,7 @@
             "picture": "q-onam",
             "bg": "#c9ebb9",
             "ink": "#0b4a28",
+            "collection": "demo-kerala",
             "all": "Kerala"
           }
         },
@@ -637,6 +617,7 @@
             "picture": "household",
             "bg": "#bfeee6",
             "ink": "#07473f",
+            "collection": "demo-house-hold",
             "all": "cleaners"
           }
         },
@@ -650,6 +631,7 @@
             "picture": "pot",
             "bg": "#ddd5f6",
             "ink": "#33205f",
+            "collection": "demo-kitchen",
             "all": "kitchen"
           }
         },
@@ -663,6 +645,7 @@
             "picture": "pooja",
             "bg": "#ffcf9d",
             "ink": "#5e2503",
+            "collection": "demo-pooja-items",
             "all": "pooja"
           }
         },
@@ -676,6 +659,7 @@
             "picture": "rice",
             "bg": "#f3dfa8",
             "ink": "#4d3306",
+            "collection": "demo-rice",
             "all": "rice"
           }
         },
@@ -689,6 +673,7 @@
             "picture": "baby",
             "bg": "#fbd3e0",
             "ink": "#5f1433",
+            "collection": "demo-baby-and-child",
             "all": "baby"
           }
         },
@@ -702,6 +687,7 @@
             "picture": "care",
             "bg": "#c5eed6",
             "ink": "#0c4a2c",
+            "collection": "demo-personal-care",
             "all": "skin and hair"
           }
         }
@@ -730,6 +716,7 @@
           "type": "price",
           "settings": {
             "price": "$2",
+            "collection": "demo-under-2",
             "picture": "sweets",
             "bg": "#c93a26",
             "ink": "#ffffff"
@@ -739,6 +726,7 @@
           "type": "price",
           "settings": {
             "price": "$5",
+            "collection": "demo-under-5",
             "picture": "o-toffee",
             "bg": "#0b6a3c",
             "ink": "#ffffff"
@@ -748,6 +736,7 @@
           "type": "price",
           "settings": {
             "price": "$10",
+            "collection": "demo-under-10",
             "picture": "q-spices",
             "bg": "#ffc23c",
             "ink": "#13291c"
@@ -759,19 +748,26 @@
         "b2",
         "b3"
       ],
-      "disabled": true,
       "settings": {}
     },
     "festival": {
       "type": "karthika-festival",
-      "disabled": true,
-      "settings": {}
+      "settings": {
+        "products": [
+          "demo-ke-jaya-rice",
+          "demo-amul-ghee",
+          "demo-swadeshi-turmeric-powder"
+        ],
+        "collection": "demo-pongal",
+        "until": "2027-01-16"
+      }
     },
     "specials": {
       "type": "karthika-row",
       "settings": {
         "heading": "Specials",
         "picture": "o-toffee",
+        "collection": "demo-offers",
         "pick": "offer",
         "look": "mango",
         "cards": "small",
@@ -818,10 +814,10 @@
     },
     "ad": {
       "type": "karthika-ad",
-      "disabled": true,
       "settings": {
         "brand": "Taste For Life",
         "text": "Softest atta",
+        "link": "shopify://collections/vendors?q=Taste%20For%20Life",
         "bg": "#ffd2c1",
         "ink": "#5a160c",
         "tone": "#ec8f76"
@@ -833,20 +829,61 @@
         "b1": {
           "type": "brand",
           "settings": {
+            "title": "Kerala Delights",
+            "link": "shopify://collections/vendors?q=Kerala%20Delights"
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "title": "Premier",
+            "link": "shopify://collections/vendors?q=Premier"
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "title": "Swadeshi",
+            "link": "shopify://collections/vendors?q=Swadeshi"
+          }
+        },
+        "b4": {
+          "type": "brand",
+          "settings": {
+            "title": "Taste For Life",
+            "link": "shopify://collections/vendors?q=Taste%20For%20Life"
+          }
+        },
+        "b5": {
+          "type": "brand",
+          "settings": {
+            "title": "Mamaearth",
+            "link": "shopify://collections/vendors?q=Mamaearth"
+          }
+        },
+        "b6": {
+          "type": "brand",
+          "settings": {
             "title": "Karthika",
-            "link": "/collections/vendors?q=Karthika"
+            "link": "shopify://collections/vendors?q=Karthika"
           }
         }
       },
       "block_order": [
-        "b1"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
       ],
-      "disabled": true,
       "settings": {}
     },
     "day": {
       "type": "karthika-day",
-      "settings": {}
+      "settings": {
+        "menu": "karthika-categories"
+      }
     },
     "explore": {
       "type": "karthika-explore",
@@ -858,6 +895,7 @@
     },
     "fruits": {
       "type": "karthika-row",
+      "disabled": true,
       "settings": {
         "heading": "Fresh Fruits",
         "pick": "type",
@@ -868,6 +906,7 @@
     },
     "produce": {
       "type": "karthika-row",
+      "disabled": true,
       "settings": {
         "heading": "Fresh Produce",
         "pick": "type",
@@ -878,6 +917,7 @@
     },
     "spices": {
       "type": "karthika-row",
+      "disabled": true,
       "settings": {
         "heading": "Spices",
         "pick": "type",

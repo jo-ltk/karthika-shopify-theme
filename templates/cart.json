@@ -5,7 +5,9 @@
       "settings": {
         "fee": 10,
         "free_over": 100,
-        "rules": "/pages/contact?view=delivery"
+        "rules": "/pages/contact?view=delivery",
+        "collection": "demo-best-sellers",
+        "small": "demo-small-under-3"
       }
     }
   },

@@ -224,6 +224,32 @@
         "settings": {
           "offer_product_1": "fresh-oranges"
         }
+      },
+      "karthika-dock": {
+        "type": "karthika-dock",
+        "blocks": {
+          "dates": {
+            "type": "offer",
+            "settings": {
+              "product": "demo-moon-dates-processed-dates-1-get-1-free",
+              "text": "Moon Dates 500 g,",
+              "picture": "o-dates"
+            }
+          },
+          "toffee": {
+            "type": "offer",
+            "settings": {
+              "product": "demo-tiffany-deluxe-toffee-buy-1-get-1",
+              "text": "Tiffany toffee,",
+              "picture": "o-toffee"
+            }
+          }
+        },
+        "block_order": [
+          "dates",
+          "toffee"
+        ],
+        "settings": {}
       }
     }
   },

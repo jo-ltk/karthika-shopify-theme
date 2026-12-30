@@ -129,3 +129,11 @@ Choices made while moving the design into the theme, with the safest option take
 
 ## Tests
 - The category browser was run with the theme's own section, script and CSS on made-up products, outside Shopify. That test is not part of the repository.
+
+# Decisions for the sample data
+
+- This part replaces some version 3 choices above: the switched-off blocks are on, the kit's category tiles are used, and the cart bar has two offers. All of it is sample data for the demo store.
+- Sub category collections use tags (`demo-main-...`, `demo-sub-...`), so the removal script can find everything.
+- The removal script deletes a product only if it has the tag `demo` and a handle that starts with `demo-`. The menu and pages come from `demo-data.json`.
+- "Under $5" on category pages stays without a filter until the Price filter is added in Search & Discovery.
+- WebKit test: Playwright waits forever after a link is touched, because it takes the theme's prefetch for a page change. The same steps pass with plain touches.

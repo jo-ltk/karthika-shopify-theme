@@ -3,7 +3,8 @@
     "shop": {
       "settings": {
         "product": "kerala-matta-rice",
-        "link": "/collections/types?q=Rice%20%26%20Grains"
+        "link": "/collections/types?q=Rice%20%26%20Grains",
+        "menu": "karthika-categories"
       },
       "type": "karthika-shop",
       "blocks": {
