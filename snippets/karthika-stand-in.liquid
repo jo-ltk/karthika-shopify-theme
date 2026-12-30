@@ -3,28 +3,43 @@
   These are general pictures, not the real pack. FOR THE DEMO STORE ONLY: before real customers see the store,
   change "true" to "false" in the first line below. Products without a photo then show the soft pack again.
   @param {string} text - product name
+  @param {array} [tags] - product tags (checks pic-* first for O(1) lookup)
 {%- enddoc -%}
 {%- liquid
   assign show_stand_ins = true
   if show_stand_ins and text != blank
-    assign low = text | downcase | prepend: ' ' | append: ' '
-    assign rules = "kitchen:puttu maker,appa patra,appam chetty,achu alloy,murukku brass,tawa,cooker,idly pot,peeler,muram,hawkins,futura;pot:clay ,kadai,payasam,athirasa,laddu mix;care:soap,glycerine,asepso,camay;baby:baby,huggies,johnson,feeding,nipple,diaper;u_mama:mamaearth,sunscreen,serum,aloe,shampoo,lotion,face wash,moistur;household:detergent,breeze,attack,ariel,cleaner,bleach,brasso,ajax,autosol,leather,stiffener,dishwash;pharmacy:axe oil,eucalyptus,amrutanjan,counterpain,counter pain,ammeltz,sea-coconut,balm;pooja:lamp ghee,agarba,dhoop,incense,bathi,sandal cone,brass,sambrani,kungil,cotton wick,kolam,prayer item,camphor,kumkum,vibhuti,lamp;box:battery,bulb,adaptor,led light, led ,clock,torch,flashlight,hooks;baking:colour,essence,flavour,seagull,tiger ,star brand,baking,yeast,custard;u_taste:paratha,parotta,kulcha,naan, nan,prata,chapa,poori,roti;q_snacks:samosa,fries,tikki,hash brown,patty,puff,kathi,wrap,pao bhaji;frozen:green peas,lilva;q_spices:masala,sambar powder,rasam powder,dhall powder,garam;e_biryani:biryani,briyani,pulao,puliyodharai;u_parliament:dal makhani;g_vermi:noodle,laksa,vermicelli,semiya;v_tomato:tomato,soup;o_five:pickle,thokku,paste,kuzhambu,lemon;q_breakfast:thosai,dosa,uppuma,upma,palappam,idli batter,methi paratha;n_ajwa:ajwa;n_medjool:majdool,medjool,jumbo;n_dates:dates,tamarind;k_jack:jack fruit,jackfruit;k_opperi:opperi;o_chips:chips,pappad,papad;k_peanut:groundnut ball,groundnut bar,peanut,laddu,sesame bar;k_halwa:halwa;k_jalebi:jilebi,jalebi;k_toffee:sugar toys,toffee,chocolate,candy;k_wafer:wafer;k_cake:rusk,cake;k_biscuit:biscuit,digestive,bourbon,cookie;q_snacks:murukku,mixture;u_kerala:banana;n_apricot:apricot;a_oil:almond oil;n_almond:almond;n_cashew:cashew;n_raisin:raisin,currant;n_pista:pista;n_fig:dried fig;u_premier:coconut oil;a_oil: oil,olio;coconut:coconut;y_paneer:paneer;y_butter:butter;dairy:ghee,dalda,cheese,cream,yog,curd,milk;r_jeera:jeerakasala;r_matta:matta,jaya;r_basmati:basmati;r_sona:sona,thanjavur,parboiled;r_ponni:ponni;r_idli:idli,idly;r_poha:aval,poha;r_puttu:puttu,idiappam,idiyappam;g_ragi:ragi,red rice flour,bajari,bajri,bajra,kambu;r_appam:appam,rice flour;g_besan:besan,gram dhall,gram flour,sattu,beans flour;g_maida:maida,plain flour,sugar,salt;g_atta:atta,wheat flour,phulka;g_rava:rava,sooji,semolina,bread crumbs;g_sago:sago,sabudana;g_oats:oats;g_bwheat:broken wheat,barley,buck wheat,jawar;r_basmati:rice;v_eggs:egg;v_shallot:small onion,shallot;v_onion:onion;v_ginger:ginger;v_garlic:garlic;v_chilli:green chilli,green chilly;v_curryl:curry lea,bay lea;v_corl:coriander lea,mint,spinach;y_potato:potato;q_veg:drumstick,vegetable,ladies finger,okra,cabbage,mushroom,carrot,beans fresh;fruitveg:mango,alphonso,apple,fruit;d_prawn:prawn;e_fry:fish;d_chettinad:chicken;e_mutton:mutton,lamb;turmeric:turmeric;u_swadeshi:chilli,chilly,cayenne,mulaku;cinnamon:cinnamon;u_geo:coriander,cardamom,pepper,rosemary,italian,fennel,falafel,herb;q_spices:mustard,cumin,jeera,fenugreek,asafoetida;u_parliament:toor,chana,dal,dhal,moong,urad,gram,peas,beans,rajma;o_sweets:jaggery,sweet;a_coffee:coffee;beverages:tea ,tea,earl grey,roses;orange:7 up,100 plus,juice,drink,badam" | split: ';'
-    assign found = 'groceries'
-    assign done = false
-    for rule in rules
-      assign pair = rule | split: ':'
-      assign words = pair[1] | split: ','
-      for word in words
-        if low contains word
-          assign found = pair[0]
-          assign done = true
+    assign found = ''
+    if tags != blank
+      for t in tags
+        if t contains 'pic-'
+          assign part = t | remove_first: 'pic-'
+          if part != blank
+            assign found = part
+            break
+          endif
+        endif
+      endfor
+    endif
+    if found == blank
+      assign low = text | downcase | prepend: ' ' | append: ' '
+      assign rules = "kitchen:puttu maker,appa patra,appam chetty,achu alloy,murukku brass,tawa,cooker,idly pot,peeler,muram,hawkins,futura;pot:clay ,kadai,payasam,athirasa,laddu mix;care:soap,glycerine,asepso,camay;baby:baby,huggies,johnson,feeding,nipple,diaper;u_mama:mamaearth,sunscreen,serum,aloe,shampoo,lotion,face wash,moistur;household:detergent,breeze,attack,ariel,cleaner,bleach,brasso,ajax,autosol,leather,stiffener,dishwash;pharmacy:axe oil,eucalyptus,amrutanjan,counterpain,counter pain,ammeltz,sea-coconut,balm;pooja:lamp ghee,agarba,dhoop,incense,bathi,sandal cone,brass,sambrani,kungil,cotton wick,kolam,prayer item,camphor,kumkum,vibhuti,lamp;box:battery,bulb,adaptor,led light, led ,clock,torch,flashlight,hooks;baking:colour,essence,flavour,seagull,tiger ,star brand,baking,yeast,custard;u_taste:paratha,parotta,kulcha,naan, nan,prata,chapa,poori,roti;q_snacks:samosa,fries,tikki,hash brown,patty,puff,kathi,wrap,pao bhaji;frozen:green peas,lilva;q_spices:masala,sambar powder,rasam powder,dhall powder,garam;e_biryani:biryani,briyani,pulao,puliyodharai;u_parliament:dal makhani;g_vermi:noodle,laksa,vermicelli,semiya;v_tomato:tomato,soup;o_five:pickle,thokku,paste,kuzhambu,lemon;q_breakfast:thosai,dosa,uppuma,upma,palappam,idli batter,methi paratha;n_ajwa:ajwa;n_medjool:majdool,medjool,jumbo;n_dates:dates,tamarind;k_jack:jack fruit,jackfruit;k_opperi:opperi;o_chips:chips,pappad,papad;k_peanut:groundnut ball,groundnut bar,peanut,laddu,sesame bar;k_halwa:halwa;k_jalebi:jilebi,jalebi;k_toffee:sugar toys,toffee,chocolate,candy;k_wafer:wafer;k_cake:rusk,cake;k_biscuit:biscuit,digestive,bourbon,cookie;q_snacks:murukku,mixture;u_kerala:banana;n_apricot:apricot;a_oil:almond oil;n_almond:almond;n_cashew:cashew;n_raisin:raisin,currant;n_pista:pista;n_fig:dried fig;u_premier:coconut oil;a_oil: oil,olio;coconut:coconut;y_paneer:paneer;y_butter:butter;dairy:ghee,dalda,cheese,cream,yog,curd,milk;r_jeera:jeerakasala;r_matta:matta,jaya;r_basmati:basmati;r_sona:sona,thanjavur,parboiled;r_ponni:ponni;r_idli:idli,idly;r_poha:aval,poha;r_puttu:puttu,idiappam,idiyappam;g_ragi:ragi,red rice flour,bajari,bajri,bajra,kambu;r_appam:appam,rice flour;g_besan:besan,gram dhall,gram flour,sattu,beans flour;g_maida:maida,plain flour,sugar,salt;g_atta:atta,wheat flour,phulka;g_rava:rava,sooji,semolina,bread crumbs;g_sago:sago,sabudana;g_oats:oats;g_bwheat:broken wheat,barley,buck wheat,jawar;r_basmati:rice;v_eggs:egg;v_shallot:small onion,shallot;v_onion:onion;v_ginger:ginger;v_garlic:garlic;v_chilli:green chilli,green chilly;v_curryl:curry lea,bay lea;v_corl:coriander lea,mint,spinach;y_potato:potato;q_veg:drumstick,vegetable,ladies finger,okra,cabbage,mushroom,carrot,beans fresh;fruitveg:mango,alphonso,apple,fruit;d_prawn:prawn;e_fry:fish;d_chettinad:chicken;e_mutton:mutton,lamb;turmeric:turmeric;u_swadeshi:chilli,chilly,cayenne,mulaku;cinnamon:cinnamon;u_geo:coriander,cardamom,pepper,rosemary,italian,fennel,falafel,herb;q_spices:mustard,cumin,jeera,fenugreek,asafoetida;u_parliament:toor,chana,dal,dhal,moong,urad,gram,peas,beans,rajma;o_sweets:jaggery,sweet;a_coffee:coffee;beverages:tea ,tea,earl grey,roses;orange:7 up,100 plus,juice,drink,badam" | split: ';'
+      assign found = 'groceries'
+      assign done = false
+      for rule in rules
+        assign pair = rule | split: ':'
+        assign words = pair[1] | split: ','
+        for word in words
+          if low contains word
+            assign found = pair[0]
+            assign done = true
+            break
+          endif
+        endfor
+        if done
           break
         endif
       endfor
-      if done
-        break
-      endif
-    endfor
+    endif
     echo ' im i-' | append: found
   endif
 -%}

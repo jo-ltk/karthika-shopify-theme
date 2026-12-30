@@ -346,4 +346,15 @@ main[data-template="index"]>.shopify-section:nth-child(n+11):not(:has(.psw,.air,
   .k *, .k *::before, .k *::after{scroll-behavior:auto!important}
 }
 
+/* ---- 7. Font metric fallback to avoid text shift while Host Grotesk loads ---- */
+@font-face{
+  font-family:"Host Grotesk Fallback";
+  src:local("Arial"),local("Helvetica Neue"),local("Helvetica");
+  size-adjust:101%;
+  ascent-override:94%;
+  descent-override:24%;
+  line-gap-override:0%;
+}
+.k{font-family:"Host Grotesk","Host Grotesk Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+
 
