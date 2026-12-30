@@ -1,6 +1,7 @@
 {
   "sections": {
     "main": {
+      "type": "karthika-recipe",
       "settings": {
         "products": [
           "coconut-oil",
@@ -11,11 +12,49 @@
           "fresh-curd"
         ],
         "title": "Kerala curry"
+      }
+    },
+    "youtube": {
+      "type": "karthika-youtube",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "title": "Karthika Supermarket Dates"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "title": "Karthika Ad"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "title": "Onam wishes"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "title": "Karthika ad 01"
+          }
+        }
       },
-      "type": "karthika-recipe"
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "channel": "https://www.youtube.com/@karthikaenterprises"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "youtube"
   ]
 }

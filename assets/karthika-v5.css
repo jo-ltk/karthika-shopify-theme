@@ -216,6 +216,7 @@
 .ytp{position:relative;display:block;height:97px;border-radius:18px;overflow:hidden;background:#2a0604}
 .ytc.big .ytp{height:141px;border-radius:22px}
 .k .ytp img{width:100%;height:100%;object-fit:cover;display:block}
+.k .ytc:nth-child(2) .ytp img,.k .ytc:nth-child(3) .ytp img{transform:scale(1.34)}
 .ytp em{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.94)}
 .ytp em:after{content:"";position:absolute;left:18px;top:14px;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#d8221a}
 .k .ytc b{display:block;margin:8px 4px 0;font-size:13.5px;line-height:1.2;font-weight:650;letter-spacing:-.02em;color:#fff}

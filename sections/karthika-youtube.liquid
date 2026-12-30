@@ -1,0 +1,111 @@
+{%- liquid
+  assign channel = section.settings.channel | default: 'https://www.youtube.com/@karthikaenterprises'
+-%}
+<section class="yts" aria-label="Karthika on YouTube">
+  <div class="yth">
+    <span class="yti"><span class="ic" aria-hidden="true">&#xe4fc;</span></span>
+    <h2>Karthika on <b>YouTube</b></h2>
+  </div>
+  <div class="rl">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign v_url = block.settings.url | default: channel
+          assign v_title = block.settings.title | default: 'Karthika video'
+          assign yt_id = ''
+          if block.settings.url != blank
+            if block.settings.url contains 'youtu.be/'
+              assign yt_id = block.settings.url | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first
+            elsif block.settings.url contains 'v='
+              assign yt_id = block.settings.url | split: 'v=' | last | split: '&' | first | split: '#' | first
+            elsif block.settings.url contains '/shorts/'
+              assign yt_id = block.settings.url | split: '/shorts/' | last | split: '?' | first | split: '/' | first
+            endif
+          endif
+          assign fallback_idx = forloop.index | at_most: 4
+          assign fallback_asset = 'karthika-yt-' | append: fallback_idx | append: '.jpg'
+        -%}
+        <a class="ytc{% if forloop.first %} big{% endif %}" href="{{ v_url }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+          <span class="ytp">
+            {%- if block.settings.picture != blank -%}
+              {{ block.settings.picture | image_url: width: 500 | image_tag: loading: 'lazy', decoding: 'async', alt: v_title, width: 250, height: 141 }}
+            {%- elsif yt_id != '' -%}
+              <img src="https://i.ytimg.com/vi/{{ yt_id }}/hqdefault.jpg" alt="{{ v_title | escape }}" width="250" height="141" loading="lazy" decoding="async">
+            {%- else -%}
+              <img src="{{ fallback_asset | asset_url }}" alt="{{ v_title | escape }}" width="250" height="141" loading="lazy" decoding="async">
+            {%- endif -%}
+            <em aria-hidden="true"></em>
+          </span>
+          <b>{{ v_title | escape }}</b>
+        </a>
+      {%- endfor -%}
+    {%- else -%}
+      <a class="ytc big" href="{{ channel }}" target="_blank" rel="noopener">
+        <span class="ytp"><img src="{{ 'karthika-yt-1.jpg' | asset_url }}" alt="Karthika Supermarket Dates" width="250" height="141" loading="lazy" decoding="async"><em aria-hidden="true"></em></span>
+        <b>Karthika Supermarket Dates</b>
+      </a>
+      <a class="ytc" href="{{ channel }}" target="_blank" rel="noopener">
+        <span class="ytp"><img src="{{ 'karthika-yt-2.jpg' | asset_url }}" alt="Karthika Ad" width="172" height="97" loading="lazy" decoding="async"><em aria-hidden="true"></em></span>
+        <b>Karthika Ad</b>
+      </a>
+      <a class="ytc" href="{{ channel }}" target="_blank" rel="noopener">
+        <span class="ytp"><img src="{{ 'karthika-yt-3.jpg' | asset_url }}" alt="Onam wishes" width="172" height="97" loading="lazy" decoding="async"><em aria-hidden="true"></em></span>
+        <b>Onam wishes</b>
+      </a>
+      <a class="ytc" href="{{ channel }}" target="_blank" rel="noopener">
+        <span class="ytp"><img src="{{ 'karthika-yt-4.jpg' | asset_url }}" alt="Karthika ad 01" width="172" height="97" loading="lazy" decoding="async"><em aria-hidden="true"></em></span>
+        <b>Karthika ad 01</b>
+      </a>
+    {%- endif -%}
+  </div>
+  <a class="ytm" href="{{ channel }}" target="_blank" rel="noopener">More on YouTube<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a>
+</section>
+
+{% schema %}
+{
+  "name": "Karthika on YouTube",
+  "settings": [
+    {
+      "type": "url",
+      "id": "channel",
+      "label": "YouTube channel URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "YouTube video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Karthika video"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Video link"
+        },
+        {
+          "type": "image_picker",
+          "id": "picture",
+          "label": "Picture"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Karthika on YouTube",
+      "blocks": [
+        { "type": "video", "settings": { "title": "Karthika Supermarket Dates" } },
+        { "type": "video", "settings": { "title": "Karthika Ad" } },
+        { "type": "video", "settings": { "title": "Onam wishes" } },
+        { "type": "video", "settings": { "title": "Karthika ad 01" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
