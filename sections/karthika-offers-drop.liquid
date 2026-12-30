@@ -3,46 +3,82 @@
   assign p2 = section.settings.product_2
   assign v1 = p1.selected_or_first_available_variant
   assign v2 = p2.selected_or_first_available_variant
+
+  assign chosen_1 = blank
+  assign chosen_2 = blank
+  if p1 != blank and v1.available
+    assign chosen_1 = p1
+  endif
+  if p2 != blank and v2.available
+    if chosen_1 == blank
+      assign chosen_1 = p2
+    else
+      assign chosen_2 = p2
+    endif
+  endif
+
+  if chosen_1 == blank and chosen_2 == blank
+    assign fallback_col = collections['demo-offers']
+    if fallback_col == blank or fallback_col.products_count == 0
+      assign fallback_col = collections['specials']
+    endif
+    if fallback_col != blank
+      for prod in fallback_col.products limit: 12
+        assign pv = prod.selected_or_first_available_variant
+        if pv.available
+          if chosen_1 == blank
+            assign chosen_1 = prod
+          elsif chosen_2 == blank
+            assign chosen_2 = prod
+            break
+          endif
+        endif
+      endfor
+    endif
+  endif
+
   assign ids = ''
   assign total = 0
   assign count = 0
   assign names = ''
-  if p1 != blank and v1.available
-    assign ids = v1.id
-    assign total = total | plus: v1.price
+  if chosen_1 != blank
+    assign cv1 = chosen_1.selected_or_first_available_variant
+    assign ids = cv1.id
+    assign total = total | plus: cv1.price
     assign count = count | plus: 1
-    assign names = p1.title
+    assign names = chosen_1.title
   endif
-  if p2 != blank and v2.available
+  if chosen_2 != blank
+    assign cv2 = chosen_2.selected_or_first_available_variant
     if ids != ''
-      assign ids = ids | append: ',' | append: v2.id
-      assign names = names | append: ' & ' | append: p2.title
+      assign ids = ids | append: ',' | append: cv2.id
+      assign names = names | append: ' & ' | append: chosen_2.title
     else
-      assign ids = v2.id
-      assign names = p2.title
+      assign ids = cv2.id
+      assign names = chosen_2.title
     endif
-    assign total = total | plus: v2.price
+    assign total = total | plus: cv2.price
     assign count = count | plus: 1
   endif
 -%}
 {%- if count > 0 and cart.item_count == 0 -%}
 <div class="ofd" role="region" aria-label="{{ section.settings.heading | escape }}" data-k-offers-drop hidden>
   <div class="ofs">
-    {%- if p1 != blank and v1.available -%}
+    {%- if chosen_1 != blank -%}
       <span class="ofm" style="--i: 0">
-        {%- if p1.featured_image -%}
-          {{ p1.featured_image | image_url: width: 120 | image_tag: alt: p1.title, width: 46, height: 46, loading: 'lazy' }}
+        {%- if chosen_1.featured_image -%}
+          {{ chosen_1.featured_image | image_url: width: 120 | image_tag: alt: chosen_1.title, width: 46, height: 46, loading: 'eager', decoding: 'async' }}
         {%- else -%}
-          {% render 'karthika-pic', name: p1.title, width: '46px', height: '46px', px: 96, tag: 'span', alt: p1.title %}
+          {% render 'karthika-pic', name: chosen_1.title, width: '46px', height: '46px', px: 96, tag: 'span', alt: chosen_1.title %}
         {%- endif -%}
       </span>
     {%- endif -%}
-    {%- if p2 != blank and v2.available -%}
+    {%- if chosen_2 != blank -%}
       <span class="ofm" style="--i: 1">
-        {%- if p2.featured_image -%}
-          {{ p2.featured_image | image_url: width: 120 | image_tag: alt: p2.title, width: 46, height: 46, loading: 'lazy' }}
+        {%- if chosen_2.featured_image -%}
+          {{ chosen_2.featured_image | image_url: width: 120 | image_tag: alt: chosen_2.title, width: 46, height: 46, loading: 'eager', decoding: 'async' }}
         {%- else -%}
-          {% render 'karthika-pic', name: p2.title, width: '46px', height: '46px', px: 96, tag: 'span', alt: p2.title %}
+          {% render 'karthika-pic', name: chosen_2.title, width: '46px', height: '46px', px: 96, tag: 'span', alt: chosen_2.title %}
         {%- endif -%}
       </span>
     {%- endif -%}

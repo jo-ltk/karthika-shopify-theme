@@ -11,31 +11,101 @@
   const $ = (s, p = document) => p.querySelector(s);
   const $$ = (s, p = document) => [...p.querySelectorAll(s)];
 
-  /* ---------- 1. Today's offers drop bar on Home (once a day per visitor) ---------- */
+  /* ---------- 1. Today's offers drop bar on Home (once per session, direct child of body) ---------- */
+  const waitForImages = (imgs, maxMs = 1000) => new Promise((resolve) => {
+    const pending = imgs.filter((img) => !img.complete);
+    if (!pending.length) return resolve();
+    let done = false;
+    let left = pending.length;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    const timer = setTimeout(finish, maxMs);
+    pending.forEach((img) => {
+      const one = () => { left--; if (left <= 0) { clearTimeout(timer); finish(); } };
+      img.addEventListener('load', one, { once: true });
+      img.addEventListener('error', one, { once: true });
+    });
+  });
+
   const initOffersDrop = () => {
     const bar = $('[data-k-offers-drop]');
     if (!bar) return;
-    const key = 'karthika-offers-day';
-    const today = new Date().toISOString().slice(0, 10);
+
+    const replay = /[?&]replay=1\b/.test(location.search);
+    const key = 'karthika-offers-seen';
+    if (replay) {
+      try {
+        sessionStorage.removeItem('karthika-open');
+        sessionStorage.removeItem(key);
+      } catch {}
+    }
+
     const app = $('.k.app');
     const hasCart = app && app.classList.contains('has-cart');
     let seen = false;
-    try { seen = localStorage.getItem(key) === today; } catch {}
-    if (hasCart || seen) {
+    try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+    if (hasCart || (seen && !replay)) {
       bar.hidden = true;
       return;
     }
-    const markSeen = () => {
-      try { localStorage.setItem(key, today); } catch {}
+
+    // Move .ofd directly under <body> so no parent overflow/transform/filter/contain can clip falling products
+    if (bar.parentElement !== document.body) {
+      document.body.appendChild(bar);
+    }
+    // Mirror --kx on the bar if .k.app sets it (for desktop centered 390px view)
+    const syncKx = () => {
+      if (!app) return;
+      const kx = getComputedStyle(app).getPropertyValue('--kx').trim();
+      if (kx) bar.style.setProperty('--kx', kx);
     };
-    bar.hidden = false;
+    syncKx();
+    window.addEventListener('resize', syncKx, { passive: true });
+
+    const markSeen = () => {
+      try { sessionStorage.setItem(key, '1'); } catch {}
+    };
+
+    const showBar = async () => {
+      if (app && app.classList.contains('has-cart')) {
+        bar.hidden = true;
+        return;
+      }
+      const imgs = $$('img', bar);
+      await waitForImages(imgs, 1000);
+      if (app && app.classList.contains('has-cart')) return;
+      syncKx();
+      bar.hidden = false;
+      markSeen();
+    };
+
+    // Wait until opening finishes (lc-a / lc-b cleared), or 800ms after load when there is no opening
+    const hadOpening = app && (app.classList.contains('lc-a') || app.classList.contains('lc-b') || !!$('.lch', app));
+    if (hadOpening && !calm()) {
+      let triggered = false;
+      const fire = (delay) => {
+        if (triggered) return;
+        triggered = true;
+        setTimeout(showBar, delay);
+      };
+      const obs = new MutationObserver(() => {
+        if (!app.classList.contains('lc-a') && !app.classList.contains('lc-b')) {
+          obs.disconnect();
+          fire(800);
+        }
+      });
+      obs.observe(app, { attributes: true, attributeFilter: ['class'] });
+      // Safety fallback: show at 3.0s even if observer didn't fire
+      setTimeout(() => { obs.disconnect(); fire(0); }, 3000);
+    } else {
+      setTimeout(showBar, calm() ? 0 : 800);
+    }
 
     const closeBtn = $('[data-k-offers-close]', bar);
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
         markSeen();
         bar.classList.add('go');
-        setTimeout(() => { bar.hidden = true; }, calm() ? 0 : 420);
+        setTimeout(() => { bar.hidden = true; }, calm() ? 0 : 750);
       });
     }
 
@@ -62,34 +132,34 @@
           markSeen();
           addBtn.textContent = 'Added!';
           bar.classList.add('go');
-          setTimeout(() => { bar.hidden = true; }, calm() ? 0 : 420);
-          // Refresh cart state via Karthika helper or fallback fetch
-          if (window.Karthika && typeof window.Karthika.refreshCart === 'function') {
-            window.Karthika.refreshCart();
-          } else {
-            const cRes = await fetch('/cart.js', { headers: { Accept: 'application/json' } });
-            if (cRes.ok) {
-              const c = await cRes.json();
-              if (app) app.classList.toggle('has-cart', c.item_count > 0);
-              $$('[data-k-count]').forEach((el) => {
-                el.textContent = c.item_count;
-                el.classList.toggle('show', c.item_count > 0);
-              });
-              const ca = $('.dk2 .ca');
-              if (ca && c.item_count > 0) ca.classList.remove('off0');
-              const ctk = $('[data-k-truck]');
-              if (ctk && c.item_count > 0) {
-                const free = Number(ctk.dataset.free || 10000);
-                const pct = free > 0 ? Math.min(100, (c.total_price * 100) / free) : 100;
-                ctk.style.setProperty('--p', pct + '%');
-                ctk.classList.toggle('ok', c.total_price > free);
-                ctk.classList.remove('nil');
-                ctk.classList.remove('dA', 'dB');
-                void ctk.offsetWidth;
-                ctk.classList.add('dA');
-              }
-              document.dispatchEvent(new CustomEvent('karthika:cart', { detail: c }));
-              location.reload();
+          setTimeout(() => { bar.hidden = true; }, calm() ? 0 : 600);
+          const cRes = await fetch('/cart.js', { headers: { Accept: 'application/json' } });
+          if (cRes.ok) {
+            const c = await cRes.json();
+            if (app) app.classList.toggle('has-cart', c.item_count > 0);
+            $$('[data-k-count]').forEach((el) => {
+              el.textContent = c.item_count;
+              el.classList.toggle('show', c.item_count > 0);
+            });
+            const ca = $('.dk2 .ca');
+            if (ca && c.item_count > 0) {
+              ca.classList.remove('off0');
+              const sumEl = $('[data-k-part="sum"] b', ca);
+              if (sumEl) sumEl.textContent = '$' + (c.total_price / 100).toFixed(2);
+            }
+            const ctk = $('[data-k-truck]');
+            if (ctk && c.item_count > 0) {
+              const free = Number(ctk.dataset.free || 10000);
+              const pct = free > 0 ? Math.min(100, (c.total_price * 100) / free) : 100;
+              ctk.style.setProperty('--p', pct + '%');
+              ctk.classList.toggle('ok', c.total_price > free);
+              ctk.classList.remove('nil', 'dA', 'dB');
+              void ctk.offsetWidth;
+              ctk.classList.add('dA');
+            }
+            document.dispatchEvent(new CustomEvent('karthika:cart', { detail: c }));
+            if (window.Karthika && typeof window.Karthika.refreshCart === 'function') {
+              window.Karthika.refreshCart();
             }
           }
         } catch (e) {

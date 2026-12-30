@@ -896,7 +896,9 @@
     "offers_drop": {
       "type": "karthika-offers-drop",
       "settings": {
-        "heading": "Today's offers"
+        "heading": "Today's offers",
+        "product_1": "demo-amul-ghee",
+        "product_2": "demo-swadeshi-turmeric-powder"
       }
     },
     "newsletter": {
