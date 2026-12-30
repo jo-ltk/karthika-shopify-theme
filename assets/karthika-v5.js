@@ -233,11 +233,12 @@
     }
   };
 
-  /* ---------- 3. Sign-in page form -> routes.storefront_login_url ---------- */
+  /* ---------- 3. Sign-in / Sign-up page form -> routes.storefront_login_url ---------- */
   const initLoginForm = () => {
     const form = $('[data-k-login-form]');
     if (!form) return;
     const input = $('input[type="email"]', form);
+    const terms = $('[data-k-terms]', form);
     const err = $('[data-k-login-err]', form);
     const loginBase = form.dataset.loginUrl || '';
     const returnTo = new URLSearchParams(location.search).get('return_to') || form.dataset.returnTo || '/account';
@@ -253,10 +254,18 @@
         input?.focus();
         return;
       }
+      if (terms && !terms.checked) {
+        if (err) {
+          err.textContent = 'Please agree to the T & C and Privacy Policy.';
+          err.hidden = false;
+        }
+        terms.focus();
+        return;
+      }
       if (err) err.hidden = true;
       if (!loginBase) return;
       const sep = loginBase.includes('?') ? '&' : '?';
-      // Encode email alone, then add return_to per requirement
+      // Encode email alone, then add return_to=/account per shopify.dev docs
       const url = loginBase + sep + 'login_hint=' + encodeURIComponent(email) + '&return_to=' + encodeURIComponent(returnTo);
       location.href = url;
     });

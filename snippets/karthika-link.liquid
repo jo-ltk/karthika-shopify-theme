@@ -1,15 +1,62 @@
 {%- doc -%}
   Address of a page that has no fixed route in Shopify. Works even when the page is not made in the admin yet.
-  @param {string} to - "account" or "wishlist"
+  @param {string} to - "account", "login", "register", or "wishlist"
 {%- enddoc -%}
 {%- liquid
-  assign target = pages[to]
-  assign address = target.url | default: ""
-  if address != ""
-    echo address
+  if to == 'account'
+    if customer
+      assign target = pages['account']
+      assign address = target.url | default: ''
+      if address != ''
+        echo address
+      else
+        echo routes.search_url
+        echo '?view=account'
+      endif
+    else
+      assign login_page = pages['login']
+      if login_page.url != blank
+        echo login_page.url
+      else
+        assign acct_page = pages['account']
+        if acct_page.url != blank
+          echo acct_page.url
+        else
+          echo routes.search_url
+          echo '?view=account'
+        endif
+      endif
+    endif
+  elsif to == 'login'
+    assign login_page = pages['login']
+    if login_page.url != blank
+      echo login_page.url
+    else
+      echo routes.search_url
+      echo '?view=account'
+    endif
+  elsif to == 'register'
+    assign reg_page = pages['register']
+    if reg_page.url != blank
+      echo reg_page.url
+    else
+      assign login_page = pages['login']
+      if login_page.url != blank
+        echo login_page.url
+      else
+        echo routes.search_url
+        echo '?view=account'
+      endif
+    endif
   else
-    echo routes.search_url
-    echo '?view='
-    echo to
+    assign target = pages[to]
+    assign address = target.url | default: ''
+    if address != ''
+      echo address
+    else
+      echo routes.search_url
+      echo '?view='
+      echo to
+    endif
   endif
 -%}

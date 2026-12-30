@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "karthika-register",
+      "settings": {
+        "heading_prefix": "Create your",
+        "heading_bold": "account",
+        "subtitle": "Enter your email. We send you a 6 digit code to set up your account. No password needed.",
+        "button_label": "Create account",
+        "return_to": "/account"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

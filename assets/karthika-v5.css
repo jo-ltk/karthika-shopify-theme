@@ -27,6 +27,9 @@
 .k .crd.sgn .lk{color:var(--leaf);font-weight:650;text-decoration:underline;text-underline-offset:2px}
 .k .crd.sgn .k-login-err{margin:6px 0 0;font-size:12.5px;color:#b92a18;font-weight:600;text-align:left}
 .k .crd.sgn .k-login-form .kp.w{width:100%;justify-content:center;border:0;cursor:pointer}
+.k .crd.sgn .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 12px;padding:4px;border-radius:22px;background:#e8f3df}
+.k .crd.sgn .seg a{display:grid;place-items:center;height:38px;border-radius:18px;font-size:13.5px;font-weight:700;color:var(--leaf-deep);text-decoration:none;transition:background .2s,color .2s}
+.k .crd.sgn .seg a.on{background:var(--leaf);color:#fff}
 
 /* ---------- Today's offers drop bar on Home (exact v5 source match, direct child of body) ---------- */
 .ofd{position:fixed;left:calc(var(--kx,0px) + 12px);right:calc(var(--kx,0px) + 12px);bottom:calc(98px + var(--sb,0px));z-index:35;display:flex;align-items:center;gap:10px;height:74px;padding:0 10px;border-radius:37px;background:linear-gradient(180deg,#0a4a2a,#03381f);color:#fff;box-shadow:0 14px 30px rgba(3,56,31,.32);font-family:"Host Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box;animation:ofu .45s cubic-bezier(.2,1.3,.4,1) both}

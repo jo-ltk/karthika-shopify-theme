@@ -32,7 +32,25 @@ The theme **"Karthika 2026"** (`#192219381834`) is **not published**. The live t
 - **Live Lighthouse / Playwright 390×844 visual checks**: Storefront preview redirects to `/password` from CLI. Not measured in this run; please test on your iPhone / browser using the preview link above.
 - **Existing templates**: Verified all 38 active JSON templates exist; no store products, collections, prices, URLs, or apps were changed or deleted.
 
-## Exact Shopify Admin steps to brand the hosted code screen & account pages
+## Exact Shopify Admin steps to create the Sign in & Sign up pages
+A theme template (`page.login.json`, `page.register.json`) is **not** a URL by itself — Shopify needs real published pages using those templates (that is why `/pages/login` returned 404).
+1. Go to **Shopify Admin → Online Store → Pages → Add page**:
+   - **Title:** `Sign in`
+   - **Search engine listing → URL handle:** `login`
+   - **Visibility:** `Visible`
+   - **Theme template:** `login` (`templates/page.login.json`)
+   - Click **Save**.
+2. Click **Add page** again:
+   - **Title:** `Sign up`
+   - **Search engine listing → URL handle:** `register`
+   - **Visibility:** `Visible`
+   - **Theme template:** `register` (`templates/page.register.json`)
+   - Click **Save**.
+3. Test links:
+   - `/pages/login?view=login` (Sign in)
+   - `/pages/register?view=register` (Sign up)
+
+## Exact Shopify Admin steps to brand the hosted 6-digit code screen & account pages
 Shopify hosts the 6-digit email code screen and customer account pages, so they cannot live in theme Liquid:
 1. Go to **Shopify Admin → Settings → Checkout**.
 2. Click **Customize** next to your checkout configuration.

@@ -3,11 +3,18 @@
   assign terms_url = shop.terms_of_service.url | default: pages.terms.url | default: '/pages/contact?view=terms'
   assign privacy_url = shop.privacy_policy.url | default: pages.privacy.url | default: '/pages/contact?view=privacy'
   assign back_url = routes.root_url
-  if pages.account.url != blank
-    assign back_url = pages.account.url
-  endif
+  assign register_href = pages.register.url | default: '/pages/register'
+  assign login_href = pages.login.url | default: '/pages/login'
   assign return_to = section.settings.return_to | default: '/account'
 -%}
+{%- if customer -%}
+  <section class="crd sgn" aria-label="Already signed in">
+    <span class="bdg top0">{% render 'karthika-logo' %}</span>
+    <h1>You are <b>signed in</b></h1>
+    <p class="sgp">{{ customer.email | escape }}</p>
+    <a class="kp w bt0" href="{% render 'karthika-link', to: 'account' %}">Go to my account<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a>
+  </section>
+{%- else -%}
 <div class="wal" style="height: 273.5px">
   <div class="wrs" aria-hidden="true">
     <div class="wr">
@@ -41,6 +48,10 @@
 <section class="crd sgn" aria-label="Log in">
   <span class="bdg top0">{% render 'karthika-logo' %}</span>
   <h1>{{ section.settings.heading_prefix | escape }} <b>{{ section.settings.heading_bold | escape }}</b></h1>
+  <div class="seg" role="tablist" aria-label="Account mode">
+    <a class="on" href="{{ login_href }}" aria-current="page">Log in</a>
+    <a href="{{ register_href }}">Sign up</a>
+  </div>
   <p class="sgp">{{ section.settings.subtitle | escape }}</p>
 
   <form class="k-login-form" data-k-login-form data-login-url="{{ login_url }}" data-return-to="{{ return_to | escape }}" action="{{ login_url }}" method="get" novalidate>
@@ -53,18 +64,13 @@
       </label>
     </div>
     <p class="k-login-err" data-k-login-err role="alert" hidden></p>
-    <div style="margin: 12px 0 14px; text-align: left">
-      <label class="cb">
-        <input type="checkbox" name="accepts_marketing" value="1">
-        <span class="ck"></span>
-        <span>Email me with news and offers</span>
-      </label>
-    </div>
+    <div style="height: 14px"></div>
     <button class="kp w bt0" type="submit">{{ section.settings.button_label | escape }}<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></button>
   </form>
 
   <p class="cn s">By logging in you agree to our <a class="lk" href="{{ terms_url }}">T &amp; C</a> and <a class="lk" href="{{ privacy_url }}">Privacy Policy</a>.</p>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
