@@ -1,0 +1,22 @@
+{%- comment -%} Only data for karthika-cook.js: /collections/HANDLE?section_id=karthika-cook-data. Not for a template. {%- endcomment -%}
+{%- paginate collection.products by 250 -%}
+<script type="application/json" data-k-cook>[
+{%- assign first = true -%}
+{%- for product in collection.products -%}
+  {%- assign keys = '' -%}
+  {%- for tag in product.tags -%}{%- assign low = tag | downcase | handleize -%}{%- assign head = low | slice: 0, 5 -%}{%- if head == 'cook-' -%}{%- assign key = low | remove_first: 'cook-' -%}{%- assign keys = keys | append: ',' | append: key -%}{%- endif -%}{%- endfor -%}
+  {%- if keys != '' -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {%- assign v = product.selected_or_first_available_variant -%}
+    {%- capture size -%}{% render 'karthika-size', product: product, variant: v %}{%- endcapture -%}
+{"k":{{ keys | remove_first: ',' | split: ',' | json }},"v":{{ v.id }},"p":{{ v.price }},"a":{{ v.available }},"t":{{ product.title | json }},"s":{{ size | strip | json }},"i":{% if product.featured_image %}{{ product.featured_image | image_url: width: 200 | json }}{% else %}""{% endif %}}
+  {%- endif -%}
+{%- endfor -%}
+]</script>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Karthika cooking data",
+  "settings": []
+}
+{% endschema %}

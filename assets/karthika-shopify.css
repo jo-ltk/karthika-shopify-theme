@@ -144,6 +144,20 @@ body{margin:0;overflow-x:clip}
 .k .byt button.kp{width:100%}
 @media (prefers-reduced-motion:reduce){.k-wait{transition:none}}
 
+/* ---- fourth version: dish wheel and recipe page ---- */
+.app .cook2 .cka[hidden],.app .cook2 .ckr[hidden],.app .cook2 .cam[hidden]{display:none}
+.app .cook2 .ckr{min-height:88px}.app .cook2 .ckr[hidden]+.askb{margin-top:10px}
+.app .cook2 .askb:has(.cam[hidden]) input[type=text]{padding-left:16px}
+.app .ais{z-index:42}.akfs{display:contents}
+/* real product photos get round corners, cut-out pictures are not touched */
+.app .akp2 img[src*="width="],.app .cki .th2 img[src*="width="],.app .akf img[src*="width="]{object-fit:cover;border-radius:12px}
+.app .akf img[src*="width="]{border-radius:50%}
+.fly .th2,.fly .akp2{display:grid;place-items:center}.fly .th2 img,.fly .akp2 img{width:24px!important;height:24px!important;object-fit:contain}
+.app .akq:empty{pointer-events:none}
+.app .akt[aria-disabled=true]{cursor:not-allowed}.app .akt[aria-disabled=true] .ck{display:none}.app .akt[aria-disabled=true] .akp2{filter:grayscale(1);opacity:.4}
+/* demo logos */
+.app .br .slot:has(.lgi){font-size:0}
+
 /* ---------- this store: text pages, motion, small fixes ---------- */
 /* ---------- store pages: text written in Shopify, in the look of the design ---------- */
 .k .k-rte h2,.k .k-rte h3,.k .k-rte h4{margin:22.25px 0 7px;font-size:18.25px;font-weight:700;letter-spacing:-.025em}

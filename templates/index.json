@@ -707,7 +707,9 @@
     },
     "dish": {
       "type": "karthika-dish",
-      "settings": {}
+      "settings": {
+        "collection": "cooking-ingredients"
+      }
     },
     "prices": {
       "type": "karthika-prices",

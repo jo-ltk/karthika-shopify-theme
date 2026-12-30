@@ -22,7 +22,7 @@
 <article class="pc{% unless product.available %} sold{% endunless %}" style="--t: #f0f6ec"{% if product.available and choose == false %} data-variant="{{ v.id }}"{% endif %}>
   {%- if cut > 0 -%}<span class="of">{{ cut }}% OFF</span>{%- elsif try -%}<span class="bdg try">Try this</span>{%- elsif product.tags contains 'bestseller' -%}<span class="bdg">Bestseller</span>{%- elsif product.tags contains 'new' -%}<span class="bdg nw">New</span>{%- endif -%}
   <button class="hb" type="button" aria-label="Save {{ product.title | escape }}" aria-pressed="false" data-k-heart="{{ product.handle }}"><span class="ic" aria-hidden="true">&#xe2a8;</span></button>
-  <a class="wl" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{% render 'karthika-pic', image: product.featured_image, width: 'var(--pw, 63.75px)', px: 320, sizes: shown, first: first, lead: lead, seed: product.id, alt: '' %}</a>
+  <a class="wl" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{% render 'karthika-pic', image: product.featured_image, name: product.title, width: 'var(--pw, 63.75px)', px: 320, sizes: shown, first: first, lead: lead, seed: product.id, alt: '' %}</a>
   {%- if product.available -%}
     {%- if choose -%}
       <div class="ad2"><a class="pl" href="{{ product.url }}" aria-label="Choose {{ product.title | escape }}"><span class="p1"><span class="ic" aria-hidden="true">&#xe3d4;</span></span></a></div>

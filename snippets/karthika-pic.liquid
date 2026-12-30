@@ -1,6 +1,7 @@
 {%- doc -%}
   Product photo in the design's picture slot. With no photo it shows the soft stand-in pack from the design.
   @param {image} [image]
+  @param {string} [name] - product name. Without a photo it picks a fitting stand-in picture
   @param {string} width - CSS width, for example "var(--pw, 74px)"
   @param {string} [height] - CSS height. Leave empty for the 5 / 6 shape
   @param {number} [px] - width of the image file to load
@@ -36,7 +37,8 @@
     assign list = '360,480,640,800,1100,1290'
   endif
 -%}
-<{{ el }} class="slot pk" data-picture-slot="contain" style="--c: color-mix(in oklab, {{ tones[n] }} 74%, #fffaf0); width: {{ width }}; {% if height %}height: {{ height }}{% else %}aspect-ratio: 5 / 6{% endif %}">
+{%- capture stand_in -%}{%- if image == blank and name != blank -%}{% render 'karthika-stand-in', text: name %}{%- endif -%}{%- endcapture -%}
+<{{ el }} class="slot pk{{ stand_in }}" data-picture-slot="contain" style="--c: color-mix(in oklab, {{ tones[n] }} 74%, #fffaf0); width: {{ width }}; {% if height %}height: {{ height }}{% else %}aspect-ratio: 5 / 6{% endif %}">
   {%- if image -%}
     {{- image | image_url: width: w2 | image_tag: loading: load, fetchpriority: rush, alt: alt, widths: list, sizes: shown -}}
   {%- else -%}

@@ -1,0 +1,49 @@
+{%- doc -%}
+  Placeholder logos for the demo. They were drawn for the demo and are NOT the brands' own logos.
+  Pick the real logo in the brand block: it always wins. Before real customers see the store change "true" to "false".
+  @param {string} name - brand name
+{%- enddoc -%}
+{%- liquid
+  assign show_demo_logos = true
+  if show_demo_logos
+    case name
+      when 'Kerala Delights'
+        assign file = 'karthika-l-kerala.webp'
+      when 'Premier'
+        assign file = 'karthika-l-premier.webp'
+      when 'Parliament Organic'
+        assign file = 'karthika-l-parliament.webp'
+      when 'Taste For Life'
+        assign file = 'karthika-l-taste.webp'
+      when 'Swadeshi'
+        assign file = 'karthika-l-swadeshi.webp'
+      when 'Mamaearth'
+        assign file = 'karthika-l-mama.webp'
+      when 'Geo-Fresh'
+        assign file = 'karthika-l-geo.webp'
+      when 'Panama Dates'
+        assign file = 'karthika-l-panama.webp'
+      when 'Moon Dates'
+        assign file = 'karthika-l-moon.webp'
+      when 'Tiger'
+        assign file = 'karthika-l-tiger.webp'
+      when 'Amul'
+        assign file = 'karthika-dairy.webp'
+      when 'Aavin'
+        assign file = 'karthika-dairy.webp'
+      when '3 Roses'
+        assign file = 'karthika-beverages.webp'
+      when 'Seagull'
+        assign file = 'karthika-baking.webp'
+      when 'Star Brand'
+        assign file = 'karthika-cherries.webp'
+      when 'Nambisans'
+        assign file = 'karthika-pot.webp'
+      when 'Tiffany'
+        assign file = 'karthika-k-toffee.webp'
+      when 'KE'
+        assign file = 'karthika-o-chips.webp'
+    endcase
+  endif
+-%}
+{%- if file != blank -%}<img class="lgi" src="{{ file | asset_url }}" alt="" width="80" height="80" loading="lazy">{%- endif -%}

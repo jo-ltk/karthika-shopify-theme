@@ -155,7 +155,44 @@
     "demo-cycle-sandal-agarbathi": "gid://shopify/Product/15643988000842",
     "demo-karthika-dhoop-sticks": "gid://shopify/Product/15643988066378",
     "demo-karthika-sambrani-cups": "gid://shopify/Product/15643988131914",
-    "demo-ke-cotton-wick": "gid://shopify/Product/15643988164682"
+    "demo-ke-cotton-wick": "gid://shopify/Product/15643988164682",
+    "demo-swadeshi-mustard-seed-big": "gid://shopify/Product/15646203838538",
+    "demo-swadeshi-fennel-powder": "gid://shopify/Product/15646203904074",
+    "demo-ke-puttu-podi": "gid://shopify/Product/15646203936842",
+    "demo-swadeshi-chilli-powder": "gid://shopify/Product/15646204002378",
+    "demo-king-fish-slices": "gid://shopify/Product/15646204035146",
+    "demo-chicken-cut": "gid://shopify/Product/15646204133450",
+    "demo-mutton-cubes": "gid://shopify/Product/15646204198986",
+    "demo-coriander-powder": "gid://shopify/Product/15646204231754",
+    "demo-garam-masala": "gid://shopify/Product/15646204526666",
+    "demo-sambar-powder": "gid://shopify/Product/15646204559434",
+    "demo-biryani-masala": "gid://shopify/Product/15646204624970",
+    "demo-cardamom": "gid://shopify/Product/15646204657738",
+    "demo-sugar": "gid://shopify/Product/15646204756042",
+    "demo-salt": "gid://shopify/Product/15646204788810",
+    "demo-urad-dal": "gid://shopify/Product/15646204854346",
+    "demo-moong-dal": "gid://shopify/Product/15646204887114",
+    "demo-rava": "gid://shopify/Product/15646205116490",
+    "demo-roasted-vermicelli": "gid://shopify/Product/15646205149258",
+    "demo-sago": "gid://shopify/Product/15646205214794",
+    "demo-paneer": "gid://shopify/Product/15646205247562",
+    "demo-big-onion": "gid://shopify/Product/15646205313098",
+    "demo-ginger": "gid://shopify/Product/15646205345866",
+    "demo-garlic": "gid://shopify/Product/15646205411402",
+    "demo-coriander-leaves": "gid://shopify/Product/15646205444170",
+    "demo-mixed-vegetables": "gid://shopify/Product/15646205640778",
+    "demo-potato": "gid://shopify/Product/15646205706314",
+    "demo-ladies-finger": "gid://shopify/Product/15646205739082",
+    "demo-cabbage": "gid://shopify/Product/15646205804618",
+    "demo-lemon": "gid://shopify/Product/15646205837386",
+    "demo-eggs": "gid://shopify/Product/15646205870154",
+    "demo-pappadam": "gid://shopify/Product/15646205902922",
+    "demo-appam-podi": "gid://shopify/Product/15646205935690",
+    "demo-prawns": "gid://shopify/Product/15646205968458",
+    "demo-spinach": "gid://shopify/Product/15646206001226",
+    "demo-rajma": "gid://shopify/Product/15646206066762",
+    "demo-button-mushroom": "gid://shopify/Product/15646206132298",
+    "demo-cinnamon": "gid://shopify/Product/15646206165066"
   },
   "collections": {
     "demo-baby-and-child": "gid://shopify/Collection/516613898314",
@@ -241,12 +278,378 @@
     "demo-kerala-frozen": "gid://shopify/Collection/516616519754",
     "demo-kitchen-under-5": "gid://shopify/Collection/516616552522",
     "demo-snacks-under-5": "gid://shopify/Collection/516616585290",
-    "demo-home-under-5": "gid://shopify/Collection/516616618058"
+    "demo-home-under-5": "gid://shopify/Collection/516616618058",
+    "cooking-ingredients": "gid://shopify/Collection/516704665674"
   },
   "menu": "gid://shopify/Menu/269807255626",
   "pages": {
     "account": "gid://shopify/Page/170150002762",
     "wishlist": "gid://shopify/Page/170150035530"
   },
-  "complementary": 37
+  "complementary": 37,
+  "cooking": {
+    "collectionId": "gid://shopify/Collection/516704665674",
+    "collectionHandle": "cooking-ingredients",
+    "tagged": [
+      {
+        "id": "gid://shopify/Product/15643983773770",
+        "handle": "demo-baba-fish-curry-masala",
+        "tags": [
+          "cook-fish-curry-masala",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643983806538",
+        "handle": "demo-swadeshi-kashmiri-chilli-powder",
+        "tags": [
+          "cook-kashmiri-chilli",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643983839306",
+        "handle": "demo-swadeshi-turmeric-powder",
+        "tags": [
+          "cook-turmeric",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985739850",
+        "handle": "demo-kara-coconut-milk",
+        "tags": [
+          "cook-coconut-milk",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985182794",
+        "handle": "demo-premier-cold-pressed-coconut-oil",
+        "tags": [
+          "cook-coconut-oil",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985707082",
+        "handle": "demo-karthika-tamarind",
+        "tags": [
+          "cook-tamarind",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643983970378",
+        "handle": "demo-parliament-organic-toor-dal",
+        "tags": [
+          "cook-toor-dal",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643980529738",
+        "handle": "demo-parliament-organic-cow-ghee",
+        "tags": [
+          "cook-ghee",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643984298058",
+        "handle": "demo-parliament-organic-kabuli-chana",
+        "tags": [
+          "cook-kabuli-chana",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643984461898",
+        "handle": "demo-taste-for-life-atta",
+        "tags": [
+          "cook-atta",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643981774922",
+        "handle": "demo-kerala-delights-grated-coconut",
+        "tags": [
+          "cook-grated-coconut",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643982954570",
+        "handle": "demo-ke-matta-rice-1-kg",
+        "tags": [
+          "cook-matta-rice",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643982659658",
+        "handle": "demo-india-gate-classic-basmati-rice",
+        "tags": [
+          "cook-basmati-rice",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643983249482",
+        "handle": "demo-ke-ponni-rice",
+        "tags": [
+          "cook-ponni-rice",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985248330",
+        "handle": "demo-premier-sunflower-oil",
+        "tags": [
+          "cook-cooking-oil",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985281098",
+        "handle": "demo-premier-gingelly-oil",
+        "tags": [
+          "cook-gingelly-oil",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643983708234",
+        "handle": "demo-aachi-chicken-masala",
+        "tags": [
+          "cook-chicken-masala",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643983904842",
+        "handle": "demo-premier-rasam-powder",
+        "tags": [
+          "cook-rasam-powder",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985641546",
+        "handle": "demo-karthika-cumin-seeds",
+        "tags": [
+          "cook-cumin",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985608778",
+        "handle": "demo-karthika-fenugreek-seeds",
+        "tags": [
+          "cook-fenugreek",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643982299210",
+        "handle": "demo-karthika-dried-red-chilli",
+        "tags": [
+          "cook-dry-red-chilli",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643984363594",
+        "handle": "demo-karthika-jaggery",
+        "tags": [
+          "cook-jaggery",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643984068682",
+        "handle": "demo-parliament-organic-chana-dal",
+        "tags": [
+          "cook-chana-dal",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643984429130",
+        "handle": "demo-karthika-green-gram",
+        "tags": [
+          "cook-green-gram",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643978006602",
+        "handle": "demo-karthika-full-cream-milk",
+        "tags": [
+          "cook-milk",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15396312318026",
+        "handle": "fresh-curd",
+        "tags": [
+          "cook-curd",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643980562506",
+        "handle": "demo-amul-salted-butter",
+        "tags": [
+          "cook-butter",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643977449546",
+        "handle": "demo-karthika-kerala-dust-tea",
+        "tags": [
+          "cook-tea-powder",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643977515082",
+        "handle": "demo-premier-wayanadan-filter-coffee",
+        "tags": [
+          "cook-coffee-powder",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985084490",
+        "handle": "demo-karthika-cashew-nuts",
+        "tags": [
+          "cook-cashew",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643985150026",
+        "handle": "demo-karthika-raisins",
+        "tags": [
+          "cook-raisins",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643981840458",
+        "handle": "demo-karthika-small-onion",
+        "tags": [
+          "cook-small-onion",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15396311367754",
+        "handle": "fresh-red-vine-tomatoes",
+        "tags": [
+          "cook-tomato",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643982069834",
+        "handle": "demo-karthika-green-chilli",
+        "tags": [
+          "cook-green-chilli",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643982102602",
+        "handle": "demo-karthika-curry-leaves",
+        "tags": [
+          "cook-curry-leaves",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643982135370",
+        "handle": "demo-karthika-drumstick",
+        "tags": [
+          "cook-drumstick",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643981021258",
+        "handle": "demo-best-plain-roti-prata",
+        "tags": [
+          "cook-parotta",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643981512778",
+        "handle": "demo-karthika-idli-dosa-batter",
+        "tags": [
+          "cook-idli-dosa-batter",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15396312154186",
+        "handle": "black-pepper",
+        "tags": [
+          "cook-black-pepper",
+          "cooking"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15643981217866",
+        "handle": "demo-karthika-frozen-drumstick",
+        "tags": [
+          "cook-drumstick",
+          "cooking"
+        ]
+      }
+    ],
+    "samples": [
+      "demo-swadeshi-mustard-seed-big",
+      "demo-swadeshi-fennel-powder",
+      "demo-ke-puttu-podi",
+      "demo-swadeshi-chilli-powder",
+      "demo-king-fish-slices",
+      "demo-chicken-cut",
+      "demo-mutton-cubes",
+      "demo-coriander-powder",
+      "demo-garam-masala",
+      "demo-sambar-powder",
+      "demo-biryani-masala",
+      "demo-cardamom",
+      "demo-sugar",
+      "demo-salt",
+      "demo-urad-dal",
+      "demo-moong-dal",
+      "demo-rava",
+      "demo-roasted-vermicelli",
+      "demo-sago",
+      "demo-paneer",
+      "demo-big-onion",
+      "demo-ginger",
+      "demo-garlic",
+      "demo-coriander-leaves",
+      "demo-mixed-vegetables",
+      "demo-potato",
+      "demo-ladies-finger",
+      "demo-cabbage",
+      "demo-lemon",
+      "demo-eggs",
+      "demo-pappadam",
+      "demo-appam-podi",
+      "demo-prawns",
+      "demo-spinach",
+      "demo-rajma",
+      "demo-button-mushroom",
+      "demo-cinnamon"
+    ]
+  }
 }

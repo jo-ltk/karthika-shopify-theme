@@ -276,7 +276,7 @@
     $$('[data-k-meter]', box).forEach((e) => { e.style.width = (rows.length ? on.length / rows.length * 100 : 0) + '%'; });
     $('.sal', box)?.setAttribute('aria-checked', on.length === rows.length && rows.length ? 'true' : 'false');
     const b = $('[data-k-add-list]', box);
-    if (b) { b.disabled = !on.length; if (b.dataset.kAddList === 'dish') b.textContent = !rows.length ? 'All sold out' : on.length === rows.length ? 'Add all to cart' : 'Add ' + on.length + ' to cart'; }
+    if (b) { b.disabled = !on.length; }
   };
   const addList = async (btn) => {
     const box = btn.closest('[data-k-list]'), rows = $$('.it[data-variant][aria-checked="true"]:not([aria-disabled="true"])', box);
@@ -291,12 +291,12 @@
   };
 
   /* ---------- "What are you cooking?" ----------
+     karthika-cook.js has the recipes, the wheel and the recipe page. It is loaded with the wheel, or here when it is needed.
+     findDish answers for dishes without a recipe:
      1. If data-dish-url is set on .askb, the dish (and photo) is sent there. It must answer
         {title, groups:[{title, items:[{variant, title, size, price, available, image}]}]}  (price in cents)
      2. If not, the dishes saved in Shopify are used (JSON in [data-k-dishes]).
      3. If no dish fits, the store search is used. */
-  let run = 0;
-  const closeDish = () => { run++; $('.tst', app)?.remove(); $('.ais', app)?.remove(); document.documentElement.style.overflow = ''; };
   const dishRow = (p) => {
     const b = $('#k-tpl-row').content.firstElementChild.cloneNode(true);
     b.dataset.variant = p.variant; b.dataset.price = p.price;
@@ -334,13 +334,8 @@
       if (!r.ok) throw new Error('dish');
       return r.json();
     }
-    const say1 = text.toLowerCase().normalize('NFC'), terms = (readJSON('[data-k-dish-terms]') || []).find((x) => x.words.some((w) => says(say1, w)));
-    const saved = (readJSON('[data-k-dishes]') || []).some((x) => x.words.some((w) => says(say1, w)));
-    if (terms && !saved) {
-      const items = (await Promise.all(terms.terms.map(lookUp))).filter(Boolean).filter((p, n, l) => l.findIndex((x) => x.variant === p.variant) === n);
-      if (items.length) return { title: text, groups: [{ title: 'Found in this store', items }] };
-    }
-    const low = say1, d = (readJSON('[data-k-dishes]') || []).find((x) => x.words.some((w) => says(low, w)));
+    const low = text.toLowerCase().normalize('NFC');
+    const d = (readJSON('[data-k-dishes]') || []).find((x) => x.words.some((w) => says(low, w)));
     if (d) return { title: text, groups: d.groups };
     const q = low.replace(/\bfor \d+\b/g, '').replace(/[^\p{L}\p{M}\p{N} ]/gu, ' ').trim();
     if (!q) return { title: text, groups: [] };
@@ -350,33 +345,22 @@
     const items = full.filter(Boolean).map(asRow);
     return { title: text, groups: items.length ? [{ title: 'Found in this store', items }] : [] };
   };
-  const cook = async (text, photo, form) => {
-    text = text.trim();
-    if (!text) return;
-    if (photo && !form.dataset.dishUrl) { say('Type the name of the dish to get its items'); $('input[type=text]', form)?.focus(); return; }
-    closeDish();
-    const me = ++run, box = $('#k-tpl-dish').content.firstElementChild.cloneNode(true);
-    $$('[data-k-title]', box).forEach((e) => { e.textContent = text; });
-    if (photo) { const i = $('[data-k-photo]', box); i.src = URL.createObjectURL(photo); i.hidden = false; }
-    app.append(box); document.documentElement.style.overflow = 'hidden';
-    paintCount(count);
-    $('.gb', box).focus({ preventScroll: true });
-    const step = calm() ? 150 : 750, dots = $$('.sts p', box);
-    dots.forEach((p, i) => setTimeout(() => p.classList.add('dn'), step * (i + 1)));
-    const show = (n) => $$('[data-k-view]', box).forEach((v) => { v.hidden = v.dataset.kView !== n; });
-    let out = null; lost = false;
-    try { [out] = await Promise.all([findDish(text, photo, form), wait(step * 3 + 350)]); } catch { await wait(step * 3); }
-    if (me !== run) return;
-    const groups = (out && out.groups || []).filter((g) => g.items.length);
-    if (!groups.length && lost) { closeDish(); return say(OFF, true); }
-    if (!groups.length) return show('none');
-    $('.lst', box).replaceChildren(...groups.map((g) => {
-      const w = document.createElement('div'), h = document.createElement('h3'), b = document.createElement('div');
-      h.textContent = g.title; b.className = 'grp gl'; b.append(...g.items.map(dishRow)); w.append(h, b); return w;
-    }));
-    $('[data-k-found]', box).textContent = plural(groups.reduce((a, g) => a + g.items.length, 0)) + ' found in this store';
-    show('list'); tally(box);
+  let cookFile;
+  const kitchen = () => {
+    const K = window.Karthika;
+    if (K.kitchen) return Promise.resolve(K.kitchen);
+    if (!cookFile) cookFile = new Promise((ok, no) => {
+      const f = document.createElement('script');
+      f.src = $('#k-cook').dataset.js; f.onload = () => ok(K.kitchen); f.onerror = () => { cookFile = null; no(new Error('Please try again')); };
+      document.head.append(f);
+    });
+    return cookFile;
   };
+  const cook = (text, photo, form) => {
+    if (navigator.onLine === false) return say(OFF, true);
+    return kitchen().then((k) => k.open(text, photo, form)).catch((e) => say(e.message, true));
+  };
+  const closeDish = () => { $('.tst', app)?.remove(); window.Karthika.kitchen?.close(); };
 
   /* ---------- paste a list: one item in each line, each line is looked up in this store ---------- */
   const findList = async (form) => {
@@ -878,7 +862,8 @@
     if (f.matches('.askb')) {
       e.preventDefault();
       const i = $('input[type=text]', f);
-      return cook(i.value || i.placeholder, null, f);
+      if (!i.value.trim()) { i.focus(); return; }
+      return cook(i.value, null, f);
     }
     if (f.matches('[data-k-list-form]')) { e.preventDefault(); return findList(f); }
     /* promo code: Shopify checks it. A wrong code is taken away again */
@@ -1028,5 +1013,5 @@
   { const i = $('.bx1 input[type=search][data-k-focus]'); if (i && !i.value) i.focus({ preventScroll: true }); }
   document.addEventListener('shopify:section:load', (e) => boot(e.target));
 
-  window.Karthika = { change, addMany, fly, panel, pour, say, cook, wish, refresh: () => { paintCards(); paintWish(); } };
+  window.Karthika = { kit: { $, $$, money, calm, root, app }, findDish, count: () => paintCount(count), change, addMany, fly, panel, pour, say, cook, wish, refresh: () => { paintCards(); paintWish(); } };
 })();

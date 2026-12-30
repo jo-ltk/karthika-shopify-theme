@@ -12,12 +12,18 @@ check();
 const products = all('products', 'id handle tags', 'tag:demo').filter((p) => p.handle.startsWith('demo-') && p.tags.includes('demo'));
 const collections = all('collections', 'id handle').filter((c) => c.handle.startsWith('demo-'));
 const pages = Object.entries(made.pages || {});
-console.log(`products ${products.length}, collections ${collections.length}, menu ${made.menu ? 'Karthika categories' : 'none'}, pages ${pages.map((p) => p[0]).join(', ') || 'none'}`);
+const cooking = made.cooking || {};
+console.log(`products ${products.length}, collections ${collections.length}, cooking ${cooking.collectionId ? 'Cooking ingredients' : 'none'}, menu ${made.menu ? 'Karthika categories' : 'none'}, pages ${pages.map((p) => p[0]).join(', ') || 'none'}`);
 if (!process.argv.includes('--yes')) { console.log('Nothing was deleted. Add --yes to delete.'); process.exit(0); }
 
 const one = (name, id) => { const r = gql(`mutation($id: ID!) { ${name}(id: $id) { userErrors { message } } }`, { id }, true)[name]; if (r.userErrors.length) console.log(name, r.userErrors[0].message); };
 if (made.menu) one('menuDelete', made.menu);
 for (const [, id] of pages) one('pageDelete', id);
+if (cooking.collectionId) {
+  const r = gql('mutation($input: CollectionDeleteInput!) { collectionDelete(input: $input) { userErrors { field message } } }', { input: { id: cooking.collectionId } }, true).collectionDelete;
+  if (r.userErrors.length) console.log('collectionDelete', r.userErrors[0].message);
+}
+if (cooking.tagged?.length) batch(cooking.tagged, 20, { id: 'ID!', tags: '[String!]!' }, (i) => `tagsRemove(id: $id${i}, tags: $tags${i}) { userErrors { field message } }`);
 batch(collections.map((c) => ({ input: { id: c.id } })), 10, { input: 'CollectionDeleteInput!' }, (i) => `collectionDelete(input: $input${i}) { userErrors { field message } }`);
 batch(products.map((p) => ({ input: { id: p.id } })), 10, { input: 'ProductDeleteInput!' }, (i) => `productDelete(input: $input${i}) { userErrors { field message } }`);
 fs.rmSync(MANIFEST, { force: true });

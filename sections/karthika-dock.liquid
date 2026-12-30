@@ -51,7 +51,7 @@
 <div class="dk2 dk{% if tab == 2 %} s2{% elsif tab < 0 %} nx{% endif %}">
 <div class="ca gl dkg{% if cart.item_count == 0 %} off0{% endif %}" role="region" aria-label="Cart total"><span class="ths" data-k-part="thumbs">
 {%- assign skip = cart.items.size | minus: 3 | at_least: 0 -%}
-{%- for item in cart.items offset: skip limit: 3 -%}<span class="th">{% render 'karthika-pic', image: item.image, width: '24px', height: '28.5px', px: 84, tag: 'span', seed: item.product_id, alt: '' %}</span>{%- endfor -%}
+{%- for item in cart.items offset: skip limit: 3 -%}<span class="th">{% render 'karthika-pic', image: item.image, name: item.product.title, width: '24px', height: '28.5px', px: 84, tag: 'span', seed: item.product_id, alt: '' %}</span>{%- endfor -%}
 </span><span class="tx"><span class="k-bare" data-k-part="sum"><b>{{ cart.total_price | money }}</b><em>{%- if free_from > 0 -%}{%- if cart.total_price > free_from -%}You get free delivery{%- else -%}{{ left | money }} to free delivery{%- endif -%}{%- else -%}{{ cart.item_count }}{% if cart.item_count == 1 %} item{% else %} items{% endif %}{%- endif -%}</em></span>{%- if free_from > 0 -%}<i class="cfp{% if cart.total_price > free_from %} ok{% endif %}" style="--p: {{ far }}%" data-k-far></i>{%- endif -%}</span><a class="vw" href="{{ routes.cart_url }}">View cart</a><button class="cao" type="button" aria-label="Show cart" data-k-cart-open hidden></button>
 <div class="cad" aria-hidden="true" data-k-ad data-free="{{ free_from }}" data-box="{{ 'karthika-box.webp' | asset_url }}"><img alt="" width="60" height="60"><span><b></b><small></small></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <script type="application/json" data-k-ads>[
@@ -258,8 +258,104 @@
               "label": "coconut"
             },
             {
+              "value": "d-avial",
+              "label": "d-avial"
+            },
+            {
+              "value": "d-butterchicken",
+              "label": "d-butterchicken"
+            },
+            {
+              "value": "d-chettinad",
+              "label": "d-chettinad"
+            },
+            {
+              "value": "d-kadala",
+              "label": "d-kadala"
+            },
+            {
+              "value": "d-kurma",
+              "label": "d-kurma"
+            },
+            {
+              "value": "d-lemonrice",
+              "label": "d-lemonrice"
+            },
+            {
+              "value": "d-molee",
+              "label": "d-molee"
+            },
+            {
+              "value": "d-moru",
+              "label": "d-moru"
+            },
+            {
+              "value": "d-mushroom",
+              "label": "d-mushroom"
+            },
+            {
+              "value": "d-palak",
+              "label": "d-palak"
+            },
+            {
+              "value": "d-paneer",
+              "label": "d-paneer"
+            },
+            {
+              "value": "d-prawn",
+              "label": "d-prawn"
+            },
+            {
+              "value": "d-proast",
+              "label": "d-proast"
+            },
+            {
+              "value": "d-rajma",
+              "label": "d-rajma"
+            },
+            {
+              "value": "d-rasam",
+              "label": "d-rasam"
+            },
+            {
               "value": "dairy",
               "label": "dairy"
+            },
+            {
+              "value": "e-biryani",
+              "label": "e-biryani"
+            },
+            {
+              "value": "e-c65",
+              "label": "e-c65"
+            },
+            {
+              "value": "e-chicken",
+              "label": "e-chicken"
+            },
+            {
+              "value": "e-egg",
+              "label": "e-egg"
+            },
+            {
+              "value": "e-fish",
+              "label": "e-fish"
+            },
+            {
+              "value": "e-fry",
+              "label": "e-fry"
+            },
+            {
+              "value": "e-mutton",
+              "label": "e-mutton"
+            },
+            {
+              "value": "e-muttonbiryani",
+              "label": "e-muttonbiryani"
+            },
+            {
+              "value": "e-pepper",
+              "label": "e-pepper"
             },
             {
               "value": "f-chana",
@@ -286,6 +382,10 @@
               "label": "f-payasam"
             },
             {
+              "value": "f-sambar",
+              "label": "f-sambar"
+            },
+            {
               "value": "factory",
               "label": "factory"
             },
@@ -296,6 +396,42 @@
             {
               "value": "fruitveg",
               "label": "fruitveg"
+            },
+            {
+              "value": "g-atta",
+              "label": "g-atta"
+            },
+            {
+              "value": "g-besan",
+              "label": "g-besan"
+            },
+            {
+              "value": "g-bwheat",
+              "label": "g-bwheat"
+            },
+            {
+              "value": "g-maida",
+              "label": "g-maida"
+            },
+            {
+              "value": "g-oats",
+              "label": "g-oats"
+            },
+            {
+              "value": "g-ragi",
+              "label": "g-ragi"
+            },
+            {
+              "value": "g-rava",
+              "label": "g-rava"
+            },
+            {
+              "value": "g-sago",
+              "label": "g-sago"
+            },
+            {
+              "value": "g-vermi",
+              "label": "g-vermi"
             },
             {
               "value": "gift",
@@ -322,8 +458,120 @@
               "label": "household"
             },
             {
+              "value": "k-biscuit",
+              "label": "k-biscuit"
+            },
+            {
+              "value": "k-cake",
+              "label": "k-cake"
+            },
+            {
+              "value": "k-halwa",
+              "label": "k-halwa"
+            },
+            {
+              "value": "k-jack",
+              "label": "k-jack"
+            },
+            {
+              "value": "k-jalebi",
+              "label": "k-jalebi"
+            },
+            {
+              "value": "k-opperi",
+              "label": "k-opperi"
+            },
+            {
+              "value": "k-peanut",
+              "label": "k-peanut"
+            },
+            {
+              "value": "k-toffee",
+              "label": "k-toffee"
+            },
+            {
+              "value": "k-wafer",
+              "label": "k-wafer"
+            },
+            {
               "value": "kitchen",
               "label": "kitchen"
+            },
+            {
+              "value": "l-geo",
+              "label": "l-geo"
+            },
+            {
+              "value": "l-kerala",
+              "label": "l-kerala"
+            },
+            {
+              "value": "l-mama",
+              "label": "l-mama"
+            },
+            {
+              "value": "l-moon",
+              "label": "l-moon"
+            },
+            {
+              "value": "l-panama",
+              "label": "l-panama"
+            },
+            {
+              "value": "l-parliament",
+              "label": "l-parliament"
+            },
+            {
+              "value": "l-premier",
+              "label": "l-premier"
+            },
+            {
+              "value": "l-swadeshi",
+              "label": "l-swadeshi"
+            },
+            {
+              "value": "l-taste",
+              "label": "l-taste"
+            },
+            {
+              "value": "l-tiger",
+              "label": "l-tiger"
+            },
+            {
+              "value": "n-ajwa",
+              "label": "n-ajwa"
+            },
+            {
+              "value": "n-almond",
+              "label": "n-almond"
+            },
+            {
+              "value": "n-apricot",
+              "label": "n-apricot"
+            },
+            {
+              "value": "n-cashew",
+              "label": "n-cashew"
+            },
+            {
+              "value": "n-dates",
+              "label": "n-dates"
+            },
+            {
+              "value": "n-fig",
+              "label": "n-fig"
+            },
+            {
+              "value": "n-medjool",
+              "label": "n-medjool"
+            },
+            {
+              "value": "n-pista",
+              "label": "n-pista"
+            },
+            {
+              "value": "n-raisin",
+              "label": "n-raisin"
             },
             {
               "value": "o-chips",
@@ -434,6 +682,42 @@
               "label": "q-weekend"
             },
             {
+              "value": "r-appam",
+              "label": "r-appam"
+            },
+            {
+              "value": "r-basmati",
+              "label": "r-basmati"
+            },
+            {
+              "value": "r-idli",
+              "label": "r-idli"
+            },
+            {
+              "value": "r-jeera",
+              "label": "r-jeera"
+            },
+            {
+              "value": "r-matta",
+              "label": "r-matta"
+            },
+            {
+              "value": "r-poha",
+              "label": "r-poha"
+            },
+            {
+              "value": "r-ponni",
+              "label": "r-ponni"
+            },
+            {
+              "value": "r-puttu",
+              "label": "r-puttu"
+            },
+            {
+              "value": "r-sona",
+              "label": "r-sona"
+            },
+            {
               "value": "rice",
               "label": "rice"
             },
@@ -468,6 +752,90 @@
             {
               "value": "turmeric",
               "label": "turmeric"
+            },
+            {
+              "value": "u-geo",
+              "label": "u-geo"
+            },
+            {
+              "value": "u-kerala",
+              "label": "u-kerala"
+            },
+            {
+              "value": "u-mama",
+              "label": "u-mama"
+            },
+            {
+              "value": "u-moon",
+              "label": "u-moon"
+            },
+            {
+              "value": "u-panama",
+              "label": "u-panama"
+            },
+            {
+              "value": "u-parliament",
+              "label": "u-parliament"
+            },
+            {
+              "value": "u-premier",
+              "label": "u-premier"
+            },
+            {
+              "value": "u-swadeshi",
+              "label": "u-swadeshi"
+            },
+            {
+              "value": "u-taste",
+              "label": "u-taste"
+            },
+            {
+              "value": "v-chilli",
+              "label": "v-chilli"
+            },
+            {
+              "value": "v-corl",
+              "label": "v-corl"
+            },
+            {
+              "value": "v-curryl",
+              "label": "v-curryl"
+            },
+            {
+              "value": "v-eggs",
+              "label": "v-eggs"
+            },
+            {
+              "value": "v-garlic",
+              "label": "v-garlic"
+            },
+            {
+              "value": "v-ginger",
+              "label": "v-ginger"
+            },
+            {
+              "value": "v-onion",
+              "label": "v-onion"
+            },
+            {
+              "value": "v-shallot",
+              "label": "v-shallot"
+            },
+            {
+              "value": "v-tomato",
+              "label": "v-tomato"
+            },
+            {
+              "value": "y-butter",
+              "label": "y-butter"
+            },
+            {
+              "value": "y-paneer",
+              "label": "y-paneer"
+            },
+            {
+              "value": "y-potato",
+              "label": "y-potato"
             }
           ]
         },
