@@ -236,9 +236,10 @@ body{background:#f4f8f1}
 .app.k.phone{padding-left:var(--sl);padding-right:var(--sr)}
 
 /* top safe area on sticky headers, page bars, sheets, overlays, opening */
-.k .hx{padding-top:calc(12px + var(--st))}
+.k .stp0{height:calc(72.25px + var(--st));padding-top:calc(6px + var(--st))}
 .k .hdr{padding-top:calc(15.5px + var(--st))}
-.k .sst{padding-top:calc(4px + var(--st))}
+.k .sst{padding-top:4px}
+.k .stuck .sst{padding-top:calc(6px + var(--st))}
 .app .bwh{padding-top:var(--st)}
 .app .bwh .sst{padding-top:4px}
 .k .tb2{padding-top:calc(10px + var(--st))}

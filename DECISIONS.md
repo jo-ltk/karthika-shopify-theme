@@ -137,3 +137,14 @@ Choices made while moving the design into the theme, with the safest option take
 - The removal script deletes a product only if it has the tag `demo` and a handle that starts with `demo-`. The menu and pages come from `demo-data.json`.
 - "Under $5" on category pages stays without a filter until the Price filter is added in Search & Discovery.
 - WebKit test: Playwright waits forever after a link is touched, because it takes the theme's prefetch for a page change. The same steps pass with plain touches.
+
+# Decisions for speed and iPhone work, 30 December 2026
+
+- PUBLISH was "no". All uploads went to unpublished theme `192219381834` ("Karthika 2026"). The live theme `148178534474` was never pushed to.
+- Baseline tag: `before-speed` (commit `3f0550c`), including pulled theme settings from `192219381834`. Work is on branch `karthika-speed`.
+- `assets/karthika.css` was not modified at all (`git diff before-speed -- assets/karthika.css` is empty). All CSS fixes were appended to `assets/karthika-shopify.css`.
+- Lighthouse mobile against the shared preview URL (`?preview_theme_id=192219381834&pb=0`) could not run because the storefront redirects unauthenticated visitors to `/password`. Instead, Chromium via Playwright at `390×844` with `4×` CPU slowdown against `http://127.0.0.1:9294` (`shopify theme dev`) and `shopify theme profile` were used, and reported honestly in `SPEED.md`.
+- Home safe-area top inset was moved from `.hx` to `.stp0` (the topmost green location bar) with `height: calc(72.25px + var(--st))` after visual verification with fake insets (`--st: 59px; --sb: 34px`) caught a gap inside the header.
+- Inputs are forced to `font-size: max(16px, 1em)` unconditionally (not only under `@supports (-webkit-touch-callout: none)`) so mobile browsers never auto-zoom on focus.
+- Section Rendering API lazy-loading of far-down Home sections was skipped for now because Home already uses `content-visibility: auto; contain-intrinsic-size: auto 500px` and `karthika-cook.js` lazy-loading, avoiding extra section-fetch complexity and layout risk.
+- View transitions (`@view-transition { navigation: auto; }`) were already in `assets/karthika-shopify.css` with `.dk2` standing still and reduced-motion respected, so they were left untouched.

@@ -1,58 +1,52 @@
-# Good morning
+# Good morning — Karthika 2026 Speed & iPhone Pass
 
-**The demo store now has sample data, and every version 3 block shows in "Karthika 2026".** The theme is **not published**.
+The theme **"Karthika 2026"** (`#192219381834`) is **not published**. The live theme (`#148178534474`) was never touched.
 
-**Preview:** https://karthika-demo-cjracfc7.myshopify.com?preview_theme_id=192219381834
-(log in to Shopify admin first)
+**Preview:** https://karthika-demo-cjracfc7.myshopify.com?preview_theme_id=192219381834&pb=0  
+(log in to Shopify admin first)  
 **Edit:** https://karthika-demo-cjracfc7.myshopify.com/admin/themes/192219381834/editor
 
-## What I added to the store
-- **156 sample products**, tagged `demo`. 6 are sold out. They have no photos, so all show the same purple pack.
-- **84 collections**, handles start with `demo-`: 14 main and 54 sub categories, plus best sellers, new, offers, price, Pongal and Kerala ones.
-- **Menu "Karthika categories".** Your other menus are unchanged.
-- **Pages** "Account" and "Wishlist".
-- **"Goes well with"** products on 37 sample products. "Buy together" uses them too.
+## Before and after (390×844, 4× CPU slowdown, Chromium)
 
-No existing product, collection, menu or page was changed.
+> Lighthouse mobile (5 runs median) is **not measured** because the storefront preview redirects to `/password`. Numbers below are from Playwright Chromium (4× CPU slowdown) on the local dev server (`127.0.0.1:9294`) and `shopify theme profile`. See `SPEED.md` for every page. Playwright is **not** a real iPhone.
 
-**Sample products and collections are published to the Online Store, not only to this preview.** Your live theme can show them too, for example in search and "all products". I did not check the live theme with them.
+| Metric | Before | After |
+|---|---:|---:|
+| Home requests | 309 | **163** (−47%) |
+| Home transfer (local dev) | 10,281 KB | **8,242 KB** (−20%) |
+| Home LCP (`IMG.bgp`) | 2,304 ms | 2,472 ms |
+| Home CLS | 0.0018 | 0.0018 |
+| Home running infinite animations | 60 | **47** |
+| Category running infinite animations | 20 | **5** (−75%) |
+| Product LCP / CLS | 1,336 ms / 0.0030 | **1,252 ms / 0.0014** |
+| Cart LCP | 1,300 ms | **1,132 ms** |
+| Inputs under 16 px (Home, Search) | 2 | **0** |
+| Home scroll + wheel max long task | 291 ms | **218 ms** (−25%) |
+| Home scroll + wheel total long tasks | 2,456 ms | **2,233 ms** (−9%) |
+| Category scroll + add long tasks | 0 | **0** |
+| Console errors (5 pages) | 2 | **0** |
+| Sideways scroll (360–1440 & landscape) | None | **None** |
+| `prefers-reduced-motion: reduce` | — | **0 infinite anims, opening hidden** |
+| Home Liquid time (`shopify theme profile`) | 398.3 ms | 416.4 ms (±jitter; demo products lack `pic-*` tags) |
+| Category Liquid time | 55.1 ms | 64.9 ms |
 
-## What I changed in the theme settings
-- Switched on: chips, Shop by the moment, small prices, Pongal, brand banner, brands.
-- Connected: best sellers, specials, Aisle of the day, category pages, cart shelves.
-- Two cart bar offers: Moon Dates and Tiffany toffee.
-- **Replaced your own settings:** your category tiles are now the design's 14 tiles, and your one "Karthika" brand is now six sample brands.
-- **Switched off, not deleted:** your Fresh Fruits, Fresh Produce and Spices rows.
+## What changed
+- **iPhone safe areas & viewport** (`assets/karthika-shopify.css`): added `--st`, `--sb`, `--sl`, `--sr` using `env(safe-area-inset-*)`; applied top inset to `.stp0` (with matching height), `.hdr`, stuck `.sst`, `.bwh`, `.tb2`, `.ais .aih`, sheets, zoom, video, loading and opening; bottom inset to dock, `.stb`, `.ais .abar`, `.tst`, and bottom spacer; `100dvh`/`100svh`; solid `#f4f8f1` background; `scroll-padding-top`; `display: none` on closed overlays/opening; **all inputs ≥ 16 px**.
+- **Scroll smoothness** (`assets/karthika-shopify.css`): disabled `backdrop-filter` on touch screens (`@media (hover: none)`) for `.gl`, `.hx:before`, `.hdr:before`, `.nv.gl`, `.kp.g` with solid high-opacity fallbacks; replaced live `filter: blur` on the glass ball and steam with static gradients; disabled `mix-blend-mode` on product photos on touch screens; paused all `infinite` animations off-screen via `.k-off`; made card add-button animate once instead of forever; capped wheel wind lines to 2; added `overscroll-behavior: contain`, scroll snap, `touch-action: manipulation`, and `content-visibility: auto; contain-intrinsic-size: auto 500px`.
+- **Shared scheduler & touch feel** (`assets/karthika.js`, `assets/karthika-cook.js`): replaced separate `setInterval` loops with one shared scheduler that pauses when the tab is hidden, scrolling or touching; replaced `cook.js` 250 ms polling with `IntersectionObserver` and added gentle wheel drag momentum capped at 2 turns; switched fly-to-cart to `element.animate()` (`transform` + `opacity` only); cached window size out of scroll handlers; added `:active` scale `.96` (120 ms), shared CSS `linear()` spring, and 44×44 px minimum touch areas.
+- **Faster load & Liquid** (`sections/karthika-dish.liquid`, `sections/karthika-categories.liquid`, `sections/karthika-search.liquid`, `snippets/karthika-stand-in.liquid`, `snippets/karthika-pic.liquid`, `snippets/karthika-card.liquid`): lazy-loaded `karthika-cook.js` when the wheel comes near or is touched; added O(1) `pic-*` tag lookup before the 200-word scan; skipped `karthika-art-name` when a category picture is already chosen; added `inputmode="search"` and `enterkeyhint="search"`; added a `size-adjust` fallback font for Host Grotesk.
 
-## What you must click
-1. **Price filter:** open the free Search & Discovery app, then Filters, and add **Price**. Until then the "Under $5" button on category pages does nothing.
-2. **Currency:** the store currency is Singapore dollars (SGD). My preview was treated as a US visitor and showed converted prices (11.50 became 9.00). Open the preview from Singapore and check that prices match Admin. The "$100 free delivery" text is a fixed number and does not convert.
-3. **Still open from before:** delivery rates ($10, free above $100), Cash on Delivery, one test order.
+## What was tried and changed back
+- First safe-area pass put `padding-top: var(--st)` on `.hx` on Home, which created a gap between the logo and search bar while `.stp0` sat above it. Fixed by moving `--st` to `.stp0` (`height: calc(72.25px + var(--st))`).
+- `snippets/karthika-pic.liquid` and `snippets/karthika-stand-in.liquid` used `@param {array} [tags]`, which `shopify theme check` flagged; changed to `{object}`.
 
-The **Pongal block and chip end on 16 January 2027.**
+## How to go back
+- **Git:** `git checkout before-speed`
+- **Theme settings/files:** push from `before-speed` to theme `192219381834` (never use `--live`).
 
-## What I checked
-- **Against the kit's pictures at 390 x 844:** Home, all categories, category pages, product and cart have the same layout. Products, photos and posters differ. Nothing needed fixing except the Pongal products, which I now choose by name.
-- **New blocks:** chips, moments, aisles, Show 12 more, category browser, Buy together, cart shelves and the cart bar offer work in Chrome and in WebKit (Safari's engine). Only "Under $5" fails, because of the Price filter.
-- **Older shopping test:** 53 of 55 steps pass in Chrome. The other 2 expect the old 20 products: one expects no basmati rice, one expects the curd on page 1 of all products.
-- **No sideways scroll** at 360, 430, 768 and 1440 (Chrome). Theme check has no errors. `karthika.css` is unchanged.
-
-**Not checked:** the Brand button, signed-in account, a real order, a real iPhone, the theme editor.
-
-## Remove the sample data later
-Do this in order, in the project folder:
-
-1. Put the theme settings back. This also undoes later changes to these files:
-   `git checkout demo-before -- templates config`
-   `shopify theme push --store karthika-demo-cjracfc7.myshopify.com --theme 192219381834 --only "templates/*.json" --only config/settings_data.json`
-2. See what would be deleted (deletes nothing): `node scripts/demo-data/remove.mjs`
-3. Delete it. **This cannot be undone:** `node scripts/demo-data/remove.mjs --yes`
-
-I ran step 2 and it lists the right items. I have not run steps 1 and 3. Keep `scripts/demo-data/demo-data.json`, the script needs it. If the login has expired, run `shopify store auth` again.
-
-## Publish, and go back
-**Remove the sample data before you publish for real customers.**
-**Publish:** Online Store, Themes, "Karthika 2026", Publish.
-**Go back after publishing:** publish "Karthika Supermarket" (ID `148178534474`).
-
-Work is on branch `karthika-v3`, on this computer only. The sample data scripts, the new theme settings and these notes are not committed yet.
+## Test this on your iPhone (Safari **and** opened from Instagram)
+1. Is the top free of the notch, on Home, a category and a recipe?
+2. Scroll Home fast up and down. Does anything stick?
+3. Turn the wheel, add a dish, open the cart.
+4. Tap the search field. Does the page zoom?
+5. Same again with Low Power Mode on.
