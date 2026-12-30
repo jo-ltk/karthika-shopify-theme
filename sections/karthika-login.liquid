@@ -1,0 +1,110 @@
+{%- liquid
+  assign login_url = routes.storefront_login_url
+  assign terms_url = shop.terms_of_service.url | default: pages.terms.url | default: '/pages/contact?view=terms'
+  assign privacy_url = shop.privacy_policy.url | default: pages.privacy.url | default: '/pages/contact?view=privacy'
+  assign back_url = routes.root_url
+  if pages.account.url != blank
+    assign back_url = pages.account.url
+  endif
+  assign return_to = section.settings.return_to | default: '/account'
+-%}
+<div class="wal" style="height: 273.5px">
+  <div class="wrs" aria-hidden="true">
+    <div class="wr">
+      <span style="background: #ffe3d8"><img src="{{ 'karthika-dairy.webp' | asset_url }}" alt="" width="48" height="54" loading="eager"></span>
+      <span style="background: #ffd676"><img src="{{ 'karthika-u-swadeshi.webp' | asset_url }}" alt="" width="48" height="54" loading="eager"></span>
+      <span style="background: #dff0d5"><img src="{{ 'karthika-u-parliament.webp' | asset_url }}" alt="" width="48" height="54" loading="eager"></span>
+      <span style="background: #ddd3f0"><img src="{{ 'karthika-g-atta.webp' | asset_url }}" alt="" width="48" height="54" loading="eager"></span>
+      <span style="background: #ffffff"><img src="{{ 'karthika-n-dates.webp' | asset_url }}" alt="" width="48" height="54" loading="eager"></span>
+      <span style="background: #d3ecd9"><img src="{{ 'karthika-u-mama.webp' | asset_url }}" alt="" width="48" height="54" loading="eager"></span>
+    </div>
+    <div class="wr rv">
+      <span style="background: #ddd3f0"><img src="{{ 'karthika-o-chips.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffffff"><img src="{{ 'karthika-u-premier.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #d3ecd9"><img src="{{ 'karthika-k-toffee.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffedbf"><img src="{{ 'karthika-turmeric.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffe3d8"><img src="{{ 'karthika-beverages.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffd676"><img src="{{ 'karthika-k-halwa.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+    </div>
+    <div class="wr">
+      <span style="background: #ffedbf"><img src="{{ 'karthika-a-oil.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffe3d8"><img src="{{ 'karthika-k-jack.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffd676"><img src="{{ 'karthika-rice.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #dff0d5"><img src="{{ 'karthika-orange.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ddd3f0"><img src="{{ 'karthika-n-ajwa.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+      <span style="background: #ffffff"><img src="{{ 'karthika-q-snacks.webp' | asset_url }}" alt="" width="48" height="54" loading="lazy"></span>
+    </div>
+  </div>
+  <a class="gb gl" href="{{ back_url }}" aria-label="Back" data-k-back><span class="ic" aria-hidden="true">&#xe138;</span></a>
+</div>
+
+<section class="crd sgn" aria-label="Log in">
+  <span class="bdg top0">{% render 'karthika-logo' %}</span>
+  <h1>{{ section.settings.heading_prefix | escape }} <b>{{ section.settings.heading_bold | escape }}</b></h1>
+  <p class="sgp">{{ section.settings.subtitle | escape }}</p>
+
+  <form class="k-login-form" data-k-login-form data-login-url="{{ login_url }}" data-return-to="{{ return_to | escape }}" action="{{ login_url }}" method="get" novalidate>
+    <div class="fgr">
+      <label class="fi">
+        Email
+        <span class="bx0">
+          <input type="email" name="login_hint" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+        </span>
+      </label>
+    </div>
+    <p class="k-login-err" data-k-login-err role="alert" hidden></p>
+    <div style="margin: 12px 0 14px; text-align: left">
+      <label class="cb">
+        <input type="checkbox" name="accepts_marketing" value="1">
+        <span class="ck"></span>
+        <span>Email me with news and offers</span>
+      </label>
+    </div>
+    <button class="kp w bt0" type="submit">{{ section.settings.button_label | escape }}<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></button>
+  </form>
+
+  <p class="cn s">By logging in you agree to our <a class="lk" href="{{ terms_url }}">T &amp; C</a> and <a class="lk" href="{{ privacy_url }}">Privacy Policy</a>.</p>
+</section>
+
+{% schema %}
+{
+  "name": "Karthika login",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Welcome to"
+    },
+    {
+      "type": "text",
+      "id": "heading_bold",
+      "label": "Heading bold word",
+      "default": "Karthika"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Type your email. We send you a 6 digit code. No password needed."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Continue"
+    },
+    {
+      "type": "text",
+      "id": "return_to",
+      "label": "Return URL after login",
+      "default": "/account"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika login"
+    }
+  ]
+}
+{% endschema %}

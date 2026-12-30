@@ -1,5 +1,5 @@
 {%- comment -%} What are you cooking? The dish wheel. karthika-cook.js turns it and opens the recipe page. Products come from the collection in the settings, matched by tags such as "cook-ginger". Saved dishes (metaobjects) and an AI service still work for dishes without a recipe. {%- endcomment -%}
-<section class="cook2" id="ai" data-k-wheel data-tabs="{{ section.settings.tabs | escape }}"{% if section.settings.collection != blank %} data-cook-url="{{ section.settings.collection.url }}"{% endif %} style="--ckb: #ffd3bd"><div class="ckh"><h2>{{ section.settings.line_1 | escape }} <b>{{ section.settings.line_2 | escape }}</b></h2></div><div class="ckt"><button type="button" aria-pressed="true"><img src="{{ 'karthika-e-chicken.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Non-veg</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-d-palak.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Veg curries</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-q-breakfast.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Breakfast</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-q-rice.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Rice</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-q-veg.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Vegetables</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-o-sweets.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Sweets</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-beverages.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Tea</button></div>
+<section class="cook2" id="ai" data-k-wheel data-recipes-url="{{ 'karthika-recipes-v5.json' | asset_url }}" data-sg-img="{{ 'karthika-e-fish.webp' | asset_url }}" data-tabs="{{ section.settings.tabs | escape }}"{% if section.settings.collection != blank %} data-cook-url="{{ section.settings.collection.url }}"{% endif %} style="--ckb: #ffd3bd"><div class="ckh"><h2>{{ section.settings.line_1 | escape }} <b>{{ section.settings.line_2 | escape }}</b></h2></div><div class="ckt"><button type="button" aria-pressed="true"><img src="{{ 'karthika-e-chicken.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Non-veg</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-d-palak.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Veg curries</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-q-breakfast.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Breakfast</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-q-rice.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Rice</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-q-veg.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Vegetables</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-o-sweets.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Sweets</button><button type="button" aria-pressed="false"><img src="{{ 'karthika-beverages.webp' | asset_url }}" alt="" width="26" height="26" loading="lazy">Tea</button></div>
 <div class="ckp"><span class="ckv" aria-hidden="true"><svg viewBox="0 0 376 113" preserveAspectRatio="none"><path class="p0" d="M396 88C330 40 262 22 188 24C116 26 60 46 -14 92" pathLength="100"/><path class="p1" d="M404 66C340 34 286 40 232 44C150 50 96 70 60 62C40 57 42 40 58 42C70 44 66 58 52 58" pathLength="100"/><path class="p2" d="M398 106C322 74 270 66 196 68C118 70 52 84 -16 112" pathLength="100"/><path class="p3" d="M392 44C330 14 250 6 190 10C128 14 78 26 -10 66" pathLength="100"/></svg></span><span class="ckl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="ckw"><button class="ckd cu on" type="button" style="--x: 0px; --y: 0px; --s: 1; --r: 0deg; --v: 1; --z: 5; --dc: #ffd3bd" aria-label="Kerala fish curry"><img src="{{ 'karthika-e-fish.webp' | asset_url }}" alt="" width="121" height="121" loading="lazy"></button><button class="ckd cu" type="button" style="--x: 86.75px; --y: 19.75px; --s: 0.62; --r: 38deg; --v: 1; --z: 4; --dc: #ffdcae" aria-label="Chicken curry"><img src="{{ 'karthika-e-chicken.webp' | asset_url }}" alt="" width="121" height="121" loading="lazy"></button><button class="ckd cu" type="button" style="--x: 144.5px; --y: 28.5px; --s: 0.42; --r: 76deg; --v: 1; --z: 3; --dc: #f3cdb9" aria-label="Mutton curry"><img src="{{ 'karthika-e-mutton.webp' | asset_url }}" alt="" width="121" height="121" loading="lazy"></button><button class="ckd cu" type="button" style="--x: -144.5px; --y: 28.5px; --s: 0.42; --r: -76deg; --v: 1; --z: 3; --dc: #e6dccb" aria-label="Pepper chicken"><img src="{{ 'karthika-e-pepper.webp' | asset_url }}" alt="" width="121" height="121" loading="lazy"></button><button class="ckd cu" type="button" style="--x: -86.75px; --y: 19.75px; --s: 0.62; --r: -38deg; --v: 1; --z: 4; --dc: #f7d5ae" aria-label="Mutton biryani"><img src="{{ 'karthika-e-muttonbiryani.webp' | asset_url }}" alt="" width="121" height="121" loading="lazy"></button><span class="ckz" aria-hidden="true"><i></i><i></i><i></i></span><span class="ckf" aria-hidden="true"></span></div>
 <div class="ckn"><button class="ckm" type="button"><b>Kerala fish curry</b><small>40 minutes, see the recipe</small></button><button class="cka" type="button" hidden></button></div>
 <div class="ckr"></div>
@@ -23,10 +23,38 @@
 {%- endfor -%}]</script>
 {%- endif -%}
 </section>
+{%- if section.settings.show_youtube -%}
+<section class="yts" aria-label="Karthika on YouTube">
+  <div class="yth">
+    <span class="yti"><span class="ic" aria-hidden="true">&#xe4fc;</span></span>
+    <h2>Karthika on <b>YouTube</b></h2>
+  </div>
+  {%- if section.blocks.size > 0 -%}
+  <div class="rl">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'video' -%}
+      <a class="ytc{% if forloop.first %} big{% endif %}" href="{{ block.settings.url | default: section.settings.youtube_channel | default: 'https://www.youtube.com/@karthikaenterprises/videos' }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+        <span class="ytp">
+          {%- if block.settings.cover -%}
+            {{ block.settings.cover | image_url: width: 500 | image_tag: loading: 'lazy', alt: block.settings.title, width: 250, height: 141 }}
+          {%- else -%}
+            <img src="{{ 'karthika-e-fish.webp' | asset_url }}" alt="" width="250" height="141" loading="lazy">
+          {%- endif -%}
+          <em aria-hidden="true"></em>
+        </span>
+        <b>{{ block.settings.title | escape }}</b>
+      </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+  <a class="ytm" href="{{ section.settings.youtube_channel | default: 'https://www.youtube.com/@karthikaenterprises/videos' }}" target="_blank" rel="noopener">More on YouTube<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a>
+</section>
+{%- endif -%}
 <script>
 (function(){
-  var u={{ 'karthika-cook.js' | asset_url | json }},loaded=0,el=document.getElementById('ai');
-  function go(){if(loaded)return;loaded=1;var s=document.createElement('script');s.src=u;s.defer=true;document.head.appendChild(s);}
+  var u={{ 'karthika-cook.js' | asset_url | json }},u5={{ 'karthika-ai-v5.js' | asset_url | json }},loaded=0,el=document.getElementById('ai');
+  function go(){if(loaded)return;loaded=1;var s=document.createElement('script');s.src=u;s.defer=true;document.head.appendChild(s);var s5=document.createElement('script');s5.src=u5;s5.defer=true;document.head.appendChild(s5);}
   if(!el){return;}
   if('IntersectionObserver'in window){
     var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();go();}},{rootMargin:'600px 0px'});
@@ -80,6 +108,41 @@
       "id": "dish_url",
       "label": "Address of the AI service, if there is one",
       "info": "Leave empty to use the recipes, the saved dishes and the store search."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_youtube",
+      "label": "Show Karthika on YouTube block",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "youtube_channel",
+      "label": "YouTube channel URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "YouTube video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Video title",
+          "default": "Karthika recipe video"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Video URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover",
+          "label": "Cover photo"
+        }
+      ]
     }
   ]
 }

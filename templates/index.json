@@ -708,7 +708,8 @@
     "dish": {
       "type": "karthika-dish",
       "settings": {
-        "collection": "cooking-ingredients"
+        "collection": "cooking-ingredients",
+        "show_youtube": false
       }
     },
     "prices": {
@@ -778,6 +779,7 @@
     },
     "videos": {
       "type": "karthika-videos",
+      "disabled": true,
       "blocks": {
         "b1": {
           "type": "video",
@@ -891,6 +893,12 @@
       "type": "karthika-explore",
       "settings": {}
     },
+    "offers_drop": {
+      "type": "karthika-offers-drop",
+      "settings": {
+        "heading": "Today's offers"
+      }
+    },
     "newsletter": {
       "type": "karthika-newsletter",
       "settings": {}
@@ -950,6 +958,7 @@
     "fruits",
     "day",
     "explore",
-    "newsletter"
+    "newsletter",
+    "offers_drop"
   ]
 }

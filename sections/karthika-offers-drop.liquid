@@ -1,0 +1,97 @@
+{%- liquid
+  assign p1 = section.settings.product_1
+  assign p2 = section.settings.product_2
+  assign v1 = p1.selected_or_first_available_variant
+  assign v2 = p2.selected_or_first_available_variant
+  assign ids = ''
+  assign total = 0
+  assign count = 0
+  assign names = ''
+  if p1 != blank and v1.available
+    assign ids = v1.id
+    assign total = total | plus: v1.price
+    assign count = count | plus: 1
+    assign names = p1.title
+  endif
+  if p2 != blank and v2.available
+    if ids != ''
+      assign ids = ids | append: ',' | append: v2.id
+      assign names = names | append: ' & ' | append: p2.title
+    else
+      assign ids = v2.id
+      assign names = p2.title
+    endif
+    assign total = total | plus: v2.price
+    assign count = count | plus: 1
+  endif
+-%}
+{%- if count > 0 and cart.item_count == 0 -%}
+<div class="ofd" role="region" aria-label="{{ section.settings.heading | escape }}" data-k-offers-drop hidden>
+  <div class="ofs">
+    {%- if p1 != blank and v1.available -%}
+      <span class="ofm" style="--i: 0">
+        {%- if p1.featured_image -%}
+          {{ p1.featured_image | image_url: width: 120 | image_tag: alt: p1.title, width: 46, height: 46, loading: 'lazy' }}
+        {%- else -%}
+          {% render 'karthika-pic', name: p1.title, width: '46px', height: '46px', px: 96, tag: 'span', alt: p1.title %}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+    {%- if p2 != blank and v2.available -%}
+      <span class="ofm" style="--i: 1">
+        {%- if p2.featured_image -%}
+          {{ p2.featured_image | image_url: width: 120 | image_tag: alt: p2.title, width: 46, height: 46, loading: 'lazy' }}
+        {%- else -%}
+          {% render 'karthika-pic', name: p2.title, width: '46px', height: '46px', px: 96, tag: 'span', alt: p2.title %}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </div>
+  <span class="oft">
+    <b>{{ section.settings.heading | escape }}</b>
+    <small>
+      {%- if section.settings.offer_text != blank -%}
+        {{ section.settings.offer_text | escape }} &middot; {{ total | money }}
+      {%- else -%}
+        {{ names | truncate: 28 | escape }} &middot; {{ total | money }}
+      {%- endif -%}
+    </small>
+  </span>
+  <button class="ofa" type="button" data-k-offers-add data-variants="{{ ids }}">Add {{ total | money }}</button>
+  <button class="ofn" type="button" aria-label="Not now" data-k-offers-close><span class="ic" aria-hidden="true">&#xe4f6;</span></button>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Karthika today's offers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Today's offers"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Offer product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Offer product 2"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer text (only if store really runs it)",
+      "info": "Leave empty to show product names and real price."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karthika today's offers"
+    }
+  ]
+}
+{% endschema %}

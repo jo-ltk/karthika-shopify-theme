@@ -124,7 +124,9 @@
     {{ 'karthika-icons-3.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'karthika.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'karthika-shopify.css' | asset_url | stylesheet_tag }}
+    {{ 'karthika-v5.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'karthika.js' | asset_url }}" defer></script>
+    <script src="{{ 'karthika-v5.js' | asset_url }}" defer></script>
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
@@ -181,7 +183,7 @@
   endif
   if template.name == 'page'
     case template.suffix
-      when 'account', 'wishlist', 'help', 'recipe', 'list', 'festival-box', 'buy-again', 'pickup', 'location', 'language', 'restaurant', 'season', 'back-in-stock'
+      when 'account', 'wishlist', 'help', 'recipe', 'list', 'festival-box', 'buy-again', 'pickup', 'location', 'language', 'restaurant', 'season', 'back-in-stock', 'login'
         assign full_header = false
         assign with_footer = false
       when 'points'

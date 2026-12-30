@@ -631,8 +631,8 @@
   const toSub = (box, no, soft) => {
     const list = $('.bwr', box), sec = no === '0' ? $('.bws', box) : $(`.bws[data-no="${no}"]`, box);
     if (!sec) return false;
-    hold = Date.now() + (soft ? 900 : 300); markSub(box, sec); fill(sec);
-    list.scrollTo({ top: no === '0' ? 0 : sec.offsetTop - 2, behavior: soft && !calm() ? 'smooth' : 'auto' });
+    hold = Date.now() + 300; markSub(box, sec); fill(sec);
+    list.scrollTo({ top: no === '0' ? 0 : sec.offsetTop - 2, behavior: 'auto' });
     return true;
   };
   const browser = () => {
@@ -670,7 +670,7 @@
       box.replaceWith(fresh); $('.bwm', fresh).scrollLeft = strip;
       if (push) history.pushState({ k: 1 }, '', u);
       document.title = document.title.replace(box.dataset.title, fresh.dataset.title);
-      browser(); seeRow($('.bwm', fresh), $('.bwm .on', fresh), true); showTop(false); barOpen = true; paintBar(false);
+      browser(); seeRow($('.bwm', fresh), $('.bwm .on', fresh), false); showTop(false); barOpen = true; paintBar(false);
     } catch { location.href = href; }
   };
   addEventListener('popstate', () => { if ($('[data-k-browser]', app) && !location.hash) mainTo(location.href, false); });

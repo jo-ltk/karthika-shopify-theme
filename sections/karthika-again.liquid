@@ -1,5 +1,5 @@
 {%- if section.settings.for_guests or customer -%}
-<section class="oa"><span class="opx">{% render 'karthika-art', name: 'groceries', sizes: '54px' %}</span><div class="tx"><h2>Order again</h2>{% if customer %}Your usual items, ready to add{% else %}Sign in to reorder your favourites{% endif %}</div>{%- if customer -%}<a class="kp w" href="{% if section.settings.link != blank %}{{ section.settings.link }}{% else %}{% render 'karthika-link', to: 'account' %}#orders{% endif %}">Open</a>{%- else -%}<a class="kp w" href="{{ routes.storefront_login_url }}">Sign in</a>{%- endif -%}</section>
+<section class="oa"><span class="opx">{% render 'karthika-art', name: 'groceries', sizes: '54px' %}</span><div class="tx"><h2>Order again</h2>{% if customer %}Your usual items, ready to add{% else %}Sign in to reorder your favourites{% endif %}</div>{%- if customer -%}<a class="kp w" href="{% if section.settings.link != blank %}{{ section.settings.link }}{% else %}{% render 'karthika-link', to: 'account' %}#orders{% endif %}">Open</a>{%- else -%}<a class="kp w" href="{{ pages.login.url | default: '/pages/login' }}">Sign in</a>{%- endif -%}</section>
 {%- endif -%}
 {% schema %}
 {
