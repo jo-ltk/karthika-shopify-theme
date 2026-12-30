@@ -271,13 +271,105 @@
     $('.akd', chat).classList.remove('busy'); now.textContent = `${d.m} minutes, ${items.length} things`;
     $('.aks', chat).innerHTML = `<div class="srv"><span>For</span>${[2, 4, 6, 8].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === serves}">${n}</button>`).join('')}<span>people</span></div>`;
     $('.akg4', chat).remove();
-    chat.insertAdjacentHTML('beforeend', `<div class="kb">${SPARK}<p>${gone ? `${items.length - gone} of ${items.length} are on our shelves today.` : `All ${items.length} are on our shelves.`}${home ? ` I left ${home} unticked, most kitchens have them.` : ''}</p></div>${GROUPS.map((h, g) => { const l = items.filter((x) => x.g === g); return l.length ? `<h4>${h}</h4><div class="akg${g === 4 ? ' kn' : ''}">${l.map((x) => tile(x, items.indexOf(x))).join('')}</div>` : ''; }).join('')}<h4>How to cook it</h4><ol class="stp2">${d.st.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><h4>Cook something else</h4>${more(POP.filter((k) => k !== key).slice(0, 8), '')}${(() => { const w = $('[data-k-wheel]'); if (!w || !w.dataset.yt1) return ''; const ch = esc(w.dataset.ytChannel || 'https://www.youtube.com/@karthikaenterprises'); const vids = [['Karthika Supermarket Dates', w.dataset.yt1, 'big'], ['Karthika Ad', w.dataset.yt2, ''], ['Onam wishes', w.dataset.yt3, ''], ['Karthika ad 01', w.dataset.yt4, '']]; return `<section class="yts" aria-label="Karthika on YouTube"><div class="yth"><span class="yti"><span class="ic" aria-hidden="true">&#xe4fc;</span></span><h2>Karthika on <b>YouTube</b></h2></div><div class="rl">${vids.map(([t, src, cls]) => `<a class="ytc ${cls}" href="${ch}" target="_blank" rel="noopener"><span class="ytp"><img src="${esc(src)}" alt="${esc(t)}" width="250" height="141" loading="lazy"><em aria-hidden="true"></em></span><b>${esc(t)}</b></a>`).join('')}</div><a class="ytm" href="${ch}" target="_blank" rel="noopener">More on YouTube<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a></section>`; })()}`);
+    const ytHtml = () => { const w = $('[data-k-wheel]'); if (!w || !w.dataset.yt1) return ''; const ch = esc(w.dataset.ytChannel || 'https://www.youtube.com/@karthikaenterprises'); const vids = [['Karthika Supermarket Dates', w.dataset.yt1, 'big'], ['Karthika Ad', w.dataset.yt2, ''], ['Onam wishes', w.dataset.yt3, ''], ['Karthika ad 01', w.dataset.yt4, '']]; return `<section class="yts" aria-label="Karthika on YouTube"><div class="yth"><span class="yti"><span class="ic" aria-hidden="true">&#xe4fc;</span></span><h2>Karthika on <b>YouTube</b></h2></div><div class="rl">${vids.map(([t, src, cls]) => `<a class="ytc ${cls}" href="${ch}" target="_blank" rel="noopener"><span class="ytp"><img src="${esc(src)}" alt="${esc(t)}" width="250" height="141" loading="lazy"><em aria-hidden="true"></em></span><b>${esc(t)}</b></a>`).join('')}</div><a class="ytm" href="${ch}" target="_blank" rel="noopener">More on YouTube<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a></section>`; };
+    const mixHtml = `<div class="mxb" data-k-mxb><div class="mxs" role="group" aria-label="How do you want to cook?"><i></i><button type="button" aria-pressed="true" data-k-mx="mix">Ready mix</button><button type="button" aria-pressed="false" data-k-mx="scratch">From scratch</button></div><div class="mxr"><span class="mxt"><b>Use a ready curry mix</b><small>Third-party curry mix brand, or switch to From scratch for individual spices.</small></span></div></div>`;
+    chat.insertAdjacentHTML('beforeend', `${mixHtml}<div class="kb">${SPARK}<p>${gone ? `${items.length - gone} of ${items.length} are on our shelves today.` : `All ${items.length} are on our shelves.`}${home ? ` I left ${home} unticked, most kitchens have them.` : ''}</p></div>${GROUPS.map((h, g) => { const l = items.filter((x) => x.g === g); return l.length ? `<h4>${h}</h4><div class="akg${g === 4 ? ' kn' : ''}">${l.map((x) => tile(x, items.indexOf(x))).join('')}</div>` : ''; }).join('')}<h4>How to cook it</h4><ol class="stp2">${d.st.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><h4>Cook something else</h4>${more(POP.filter((k) => k !== key).slice(0, 8), '')}${ytHtml()}`);
     chat.scrollTo(0, 0);
-    list(box, chat, items, () => serves, (n) => { serves = n; });
+    list(box, chat, items, () => serves, (n) => { serves = n; }, d.t, d.im);
+  };
+
+  const ytBlock = () => { const w = $('[data-k-wheel]'); if (!w || !w.dataset.yt1) return ''; const ch = esc(w.dataset.ytChannel || 'https://www.youtube.com/@karthikaenterprises'); const vids = [['Karthika Supermarket Dates', w.dataset.yt1, 'big'], ['Karthika Ad', w.dataset.yt2, ''], ['Onam wishes', w.dataset.yt3, ''], ['Karthika ad 01', w.dataset.yt4, '']]; return `<section class="yts" aria-label="Karthika on YouTube"><div class="yth"><span class="yti"><span class="ic" aria-hidden="true">&#xe4fc;</span></span><h2>Karthika on <b>YouTube</b></h2></div><div class="rl">${vids.map(([t, src, cls]) => `<a class="ytc ${cls}" href="${ch}" target="_blank" rel="noopener"><span class="ytp"><img src="${esc(src)}" alt="${esc(t)}" width="250" height="141" loading="lazy"><em aria-hidden="true"></em></span><b>${esc(t)}</b></a>`).join('')}</div><a class="ytm" href="${ch}" target="_blank" rel="noopener">More on YouTube<i><span class="ic" aria-hidden="true">&#xe06c;</span></i></a></section>`; };
+
+  const openCheckModal = (dishTitle, items, packs, onDone) => {
+    let sheet = document.getElementById('k-ais-check');
+    if (sheet) sheet.remove();
+    const rows = items.map((x, idx) => ({
+      idx,
+      ing: x.name || (x.p && x.p.t) || 'Item',
+      title: (x.p && x.p.t) || x.name || 'Item',
+      variantId: x.p && x.p.v ? x.p.v : null,
+      price: x.p ? x.p.p : 0,
+      image: (x.p && x.p.i) || '',
+      available: !!(x.p && x.p.a),
+      qty: x.on && x.p && x.p.a ? packs(x) : 0,
+      size: (x.p && x.p.s) || '',
+    }));
+    let replacingIdx = -1;
+    sheet = document.createElement('div');
+    sheet.id = 'k-ais-check';
+    sheet.className = 'k vfo';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', 'Check your list');
+    sheet.innerHTML = `<button class="vfb" type="button" aria-label="Close" data-vf-x></button><div class="vfx"><header style="padding-left:20px"><div><h2>Check your list</h2><p>${esc(dishTitle || 'Your recipe')}, picked by AI</p></div><button class="vfc" type="button" aria-label="Close" data-vf-x><span class="ic" aria-hidden="true">&#xe4f6;</span></button></header><form class="vfz" data-vf-f><span class="ic" aria-hidden="true">&#xe30c;</span><input type="text" enterkeyhint="search" autocomplete="off" aria-label="Search the whole store" placeholder="Add anything from the store…" data-vf-q><button type="button" aria-label="Clear" data-vf-clr hidden><span class="ic" aria-hidden="true">&#xe4f6;</span></button></form><div class="vfl"><div data-vf-sr hidden></div><div data-vf-ul></div><p class="vfa">AI can make mistakes. If you have an allergy, read the pack.</p></div><div class="abar gl dkg"><span class="tx"><b data-vf-tot>$0.00</b><span data-vf-cnt>0 items</span></span><button type="button" data-vf-go>Looks right, add</button></div></div>`;
+    (app || document.body).appendChild(sheet);
+
+    const closeSheet = () => { sheet.remove(); };
+    $$('[data-vf-x]', sheet).forEach((b) => b.addEventListener('click', closeSheet));
+
+    const draw = () => {
+      const ul = $('[data-vf-ul]', sheet);
+      ul.innerHTML = '<ul>' + rows.map((r, i) => `<li class="vfr${r.qty === 0 ? ' no' : ''}" style="--i:${i}"><span class="vfi">${r.image ? `<img src="${esc(r.image)}" alt="" width="52" height="52">` : ''}<i class="ck"></i></span><span class="vfn"><b>${esc(r.ing)}</b><small>${esc(r.title)}${r.size ? ', ' + esc(r.size) : ''}</small>${r.available ? '' : '<em>Sold out</em>'}<button class="vfw" type="button" data-vf-chg="${i}">Change</button></span><span class="vfq"><strong>${r.price ? money(r.price * Math.max(1, r.qty)) : '—'}</strong><span class="vfs"><button type="button" aria-label="One less" data-vf-sub="${i}"><span class="ic" aria-hidden="true">&#xe32a;</span></button><b>${r.qty}</b><button type="button" aria-label="One more" data-vf-add="${i}"><span class="ic" aria-hidden="true">&#xe3d4;</span></button></span></span></li>`).join('') + '</ul>';
+      let tot = 0, cnt = 0;
+      rows.forEach((r) => { if (r.qty > 0 && r.variantId && r.available) { tot += r.price * r.qty; cnt += r.qty; } });
+      $('[data-vf-tot]', sheet).textContent = money(tot);
+      $('[data-vf-cnt]', sheet).textContent = cnt === 1 ? '1 item' : `${cnt} items`;
+      $('[data-vf-go]', sheet).disabled = cnt === 0;
+      $$('[data-vf-sub]', ul).forEach((b) => b.addEventListener('click', () => { const i = +b.dataset.vfSub; rows[i].qty = Math.max(0, rows[i].qty - 1); draw(); }));
+      $$('[data-vf-add]', ul).forEach((b) => b.addEventListener('click', () => { const i = +b.dataset.vfAdd; rows[i].qty++; draw(); }));
+      $$('[data-vf-chg]', ul).forEach((b) => b.addEventListener('click', () => { replacingIdx = +b.dataset.vfChg; const inp = $('[data-vf-q]', sheet); inp.value = rows[replacingIdx].ing; inp.focus(); inp.dispatchEvent(new Event('input')); }));
+    };
+
+    const qInput = $('[data-vf-q]', sheet), qClr = $('[data-vf-clr]', sheet), sr = $('[data-vf-sr]', sheet), ulWrap = $('[data-vf-ul]', sheet);
+    let qTimer = null;
+    const doSearch = async (val) => {
+      const term = (val || '').trim();
+      qClr.hidden = !term;
+      if (!term) { sr.hidden = true; sr.innerHTML = ''; ulWrap.hidden = false; replacingIdx = -1; return; }
+      ulWrap.hidden = true; sr.hidden = false; sr.innerHTML = '<h3>Searching store…</h3>';
+      try {
+        const res = await fetch(`/search/suggest.json?q=${encodeURIComponent(term)}&resources[type]=product&resources[limit]=6`, { headers: { Accept: 'application/json' } });
+        const data = await res.json();
+        const hits = (data && data.resources && data.resources.results && data.resources.results.products) || [];
+        if (!hits.length) {
+          sr.innerHTML = `<div class="vzn"><b>We couldn't find "${esc(term)}"</b><button type="button" data-vf-ask>Ask the store to get it</button><form class="k-ask-form" action="/contact#contact_form" method="post" accept-charset="UTF-8" hidden data-vf-af><input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓"><input type="email" name="contact[email]" placeholder="Your email" required inputmode="email"><textarea name="contact[body]" rows="2" required>Please check if you have: ${esc(term)}</textarea><button type="submit">Send request</button></form></div>`;
+          $('[data-vf-ask]', sr).addEventListener('click', (ev) => { ev.currentTarget.hidden = true; $('[data-vf-af]', sr).hidden = false; });
+          return;
+        }
+        sr.innerHTML = `<h3>${replacingIdx >= 0 ? 'Choose a replacement' : 'From the store'}</h3><ul>` + hits.map((h, i) => `<li class="vzl" style="--i:${i}"><span class="vfi">${h.image ? `<img src="${esc(h.image)}" alt="" width="44" height="44">` : ''}</span><span class="vfn"><b>${esc(h.title)}</b><small>${money(Math.round(parseFloat(h.price || '0') * 100))}</small></span><button type="button" data-vf-p="${i}">${replacingIdx >= 0 ? 'Use this' : 'Add'}</button></li>`).join('') + '</ul>';
+        $$('[data-vf-p]', sr).forEach((b) => b.addEventListener('click', async () => {
+          const h = hits[+b.dataset.vfP]; if (!h) return;
+          b.disabled = true; b.textContent = '…';
+          const pj = await fetch(h.url.split('?')[0] + '.js').then((r) => r.json()).catch(() => null);
+          const v = pj && (pj.variants.find((x) => x.available) || pj.variants[0]);
+          const obj = { ing: h.title, title: h.title, variantId: v ? v.id : null, price: v ? v.price : Math.round(parseFloat(h.price || '0') * 100), image: h.image || '', available: v ? v.available : h.available !== false, qty: 1, size: '' };
+          if (replacingIdx >= 0 && rows[replacingIdx]) rows[replacingIdx] = obj; else rows.push(obj);
+          replacingIdx = -1; qInput.value = ''; qClr.hidden = true; sr.hidden = true; ulWrap.hidden = false; draw();
+        }));
+      } catch { sr.innerHTML = '<h3>Search unavailable</h3>'; }
+    };
+    qInput.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => doSearch(qInput.value), 220); });
+    $('[data-vf-f]', sheet).addEventListener('submit', (e) => { e.preventDefault(); doSearch(qInput.value); });
+    qClr.addEventListener('click', () => { qInput.value = ''; doSearch(''); });
+
+    $('[data-vf-go]', sheet).addEventListener('click', async (ev) => {
+      const goBtn = ev.currentTarget;
+      const sum = new Map();
+      rows.forEach((r) => { if (r.qty > 0 && r.variantId && r.available) sum.set(r.variantId, (sum.get(r.variantId) || 0) + r.qty); });
+      if (!sum.size) return;
+      goBtn.disabled = true; goBtn.textContent = 'Adding…';
+      try {
+        await K.addMany([...sum].map(([id, n]) => ({ id, n })));
+        sheet.classList.add('dn');
+        if (onDone) onDone();
+        setTimeout(closeSheet, calm() ? 0 : 420);
+      } catch (e) { goBtn.disabled = false; goBtn.textContent = 'Looks right, add'; K.say(e.message, true); }
+    });
+    draw();
   };
 
   const tile = (x, i) => `<button class="akt" type="button" role="checkbox" aria-checked="${x.on}" aria-label="${esc(x.p ? x.p.t : x.name)}" data-i="${i}" style="--i: ${i}"${x.p && x.p.a ? '' : ' aria-disabled="true"'}><i class="ck"></i><span class="akp2">${art(x.k, x.p)}</span><b>${esc(x.name)}</b><em></em><span class="akr"><strong>${x.p ? money(x.p.p) : ''}</strong><small></small></span></button>`;
-  const list = (box, chat, items, serves, setServes) => {
+  const list = (box, chat, items, serves, setServes, dishTitle) => {
     const packs = (x) => (x.f && serves() > 4 ? 2 : 1);
     box.insertAdjacentHTML('beforeend', '<div class="abar gl dkg"><span class="tx"><b></b><span></span></span><button type="button"></button></div>');
     const bar = $('.abar', box), btn = $('button', bar); let added = false;
@@ -289,22 +381,28 @@
       });
       const can = items.filter((x) => x.p && x.p.a), on = can.filter((x) => x.on);
       $('b', bar).textContent = money(on.reduce((a, x) => a + x.p.p * packs(x), 0)); $('.tx span', bar).textContent = added ? 'Added to cart' : on.length + ' selected';
-      btn.disabled = !on.length; btn.textContent = added ? 'View cart' : on.length === can.length ? 'Add all to cart' : `Add ${on.length} to cart`;
+      btn.disabled = !on.length; btn.textContent = added ? 'View cart' : on.length === 1 ? 'Check 1 item' : `Check ${on.length} items`;
     };
     chat.addEventListener('click', (e) => {
+      const mx = e.target.closest('[data-k-mx]');
+      if (mx) {
+        const mxb = mx.closest('.mxb'), isScratch = mx.dataset.kMx === 'scratch';
+        mxb.classList.toggle('sc', isScratch);
+        $$('[data-k-mx]', mxb).forEach((b) => b.setAttribute('aria-pressed', b === mx ? 'true' : 'false'));
+        const bEl = $('.mxt b', mxb), sEl = $('.mxt small', mxb);
+        if (bEl) bEl.textContent = isScratch ? 'From scratch' : 'Use a ready curry mix';
+        if (sEl) sEl.textContent = isScratch ? 'All individual spices and powders included below.' : 'Third-party curry mix brand, or switch to From scratch for individual spices.';
+        return;
+      }
       const t = e.target.closest('.akt'), s = e.target.closest('.srv button');
       if (t) { const x = items[+t.dataset.i]; if (!x.p || !x.p.a) return; x.on = !x.on; added = false; paint(); }
       if (s) { setServes(+s.dataset.n); $$('.srv button', chat).forEach((b) => b.setAttribute('aria-pressed', b === s)); added = false; paint(); }
     });
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', () => {
       if (added) { location.href = root + 'cart'; return; }
       const on = items.filter((x) => x.on && x.p && x.p.a);
-      if (!on.length || btn.dataset.busy) return;
-      btn.dataset.busy = '1'; K.pour($$('.akt[aria-checked=true] .akp2', chat));
-      /* two ingredients can be the same product: one line, once */
-      const sum = new Map(); on.forEach((x) => sum.set(x.p.v, Math.max(sum.get(x.p.v) || 0, packs(x))));
-      try { await K.addMany([...sum].map(([id, n]) => ({ id, n }))); added = true; paint(); } catch (x) { K.say(x.message, true); }
-      delete btn.dataset.busy;
+      if (!on.length) return;
+      openCheckModal(dishTitle || 'Your recipe', items, packs, () => { added = true; paint(); });
     });
     paint();
   };
@@ -319,14 +417,14 @@
     const groups = ((out && out.groups) || []).filter((g) => g.items.length);
     if (!groups.length) {
       box.style.setProperty('--ckb', 'var(--page)');
-      chat.innerHTML = `<div class="me">${esc(text)}</div><div class="kb">${SPARK}<p>I don’t have a recipe for that yet. Here are the dishes I know.</p></div>${more(HERO, 'dsh')}`;
+      chat.innerHTML = `<div class="me">${esc(text)}</div><div class="kb">${SPARK}<p>I don’t have a recipe for that yet. Here are the dishes I know.</p></div>${more(HERO, 'dsh')}${ytBlock()}`;
       return;
     }
     const items = []; let html = '';
     groups.forEach((g) => { html += `<h4>${esc(g.title)}</h4><div class="akg">${g.items.map((p) => { const x = { k: '', name: p.title, g: 0, on: p.available, p: { v: p.variant, p: p.price, a: p.available, t: p.title, s: p.size, i: p.image } }; items.push(x); return tile(x, items.length - 1); }).join('')}</div>`; });
-    chat.innerHTML = hero('pot', (out && out.title) || text, '', shot) + `<div class="kb">${SPARK}<p>I found ${items.length} items for this in the store. Untick what you don’t need.</p></div>${html}<h4>Cook something else</h4>${more(POP.slice(0, 8), '')}`;
+    chat.innerHTML = hero('pot', (out && out.title) || text, '', shot) + `<div class="kb">${SPARK}<p>I found ${items.length} items for this in the store. Untick what you don’t need.</p></div>${html}<h4>Cook something else</h4>${more(POP.slice(0, 8), '')}${ytBlock()}`;
     $('.akx', chat).textContent = items.length + (items.length === 1 ? ' item' : ' items');
-    list(box, chat, items, () => 4, () => {});
+    list(box, chat, items, () => 4, () => {}, (out && out.title) || text);
   };
 
   K.kitchen = { open, close, wheel, load };

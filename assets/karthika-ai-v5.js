@@ -217,7 +217,7 @@
     if (el) return el;
     el = document.createElement('div');
     el.id = 'k-cook-v5';
-    el.className = 'cmk';
+    el.className = 'k cmk';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'Cook with me');
@@ -244,7 +244,7 @@
         <button class="cmq" type="button" data-cm-next>Next step</button>
       </div>
     `;
-    document.body.appendChild(el);
+    ($('.k.app') || document.body).appendChild(el);
 
     $('[data-cm-close]', el).addEventListener('click', closeCookMode);
     $('[data-cm-prev]', el).addEventListener('click', () => {
@@ -385,7 +385,7 @@
     if (el) return el;
     el = document.createElement('div');
     el.id = 'k-check-v5';
-    el.className = 'vfo';
+    el.className = 'k vfo';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'Check your list');
@@ -393,7 +393,7 @@
     el.innerHTML = `
       <button class="vfb" type="button" aria-label="Close" data-vf-close></button>
       <div class="vfx">
-        <header>
+        <header style="padding-left:20px">
           <img class="vfd ph" data-vf-img alt="" hidden>
           <div>
             <h2>Check your list</h2>
@@ -430,7 +430,7 @@
         </div>
       </div>
     `;
-    document.body.appendChild(el);
+    ($('.k.app') || document.body).appendChild(el);
 
     $$('[data-vf-close]', el).forEach((b) => b.addEventListener('click', closeCheckSheet));
     $('[data-vf-cook]', el).addEventListener('click', () => {
