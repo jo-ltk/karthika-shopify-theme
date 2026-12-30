@@ -802,13 +802,25 @@
     const line = t.closest('.ci0[data-line]');
     if (line && t.closest('button')) {
       const n = $('.sq b', line), now = +n.textContent, next = t.closest('.rm') ? 0 : now + (t.closest('[data-k-more]') ? 1 : -1);
+      const lineKey = line.dataset.line, variantId = line.dataset.variant;
       if (next > now) fly(t.closest('button'), $('.slot', line));
       if (next < 1) line.classList.add('gone'); else n.textContent = next;
-      clearTimeout(timers[line.dataset.line]);
-      timers[line.dataset.line] = setTimeout(() => {
+      clearTimeout(timers[lineKey]);
+      timers[lineKey] = setTimeout(() => {
         chain = chain.then(async () => {
-          try { const d = await send('cart/change.js', { id: line.dataset.line, quantity: next }); paintSections(d.sections); }
-          catch (x) { line.classList.remove('gone'); n.textContent = now; say(x.message, true); }
+          try {
+            let d;
+            try {
+              d = await send('cart/change.js', { id: lineKey, quantity: next });
+            } catch (firstErr) {
+              if (variantId) {
+                d = await send('cart/update.js', { updates: { [variantId]: next } });
+              } else {
+                throw firstErr;
+              }
+            }
+            paintSections(d.sections);
+          } catch (x) { line.classList.remove('gone'); n.textContent = now; say(x.message, true); }
         });
       }, next ? 260 : calm() ? 0 : 300);
       return;
